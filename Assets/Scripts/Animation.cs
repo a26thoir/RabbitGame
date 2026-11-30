@@ -1,22 +1,34 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 public class NewInputSystem : MonoBehaviour
 {
-    private Animator animator;
-    private AudioSource audio;
+    [SerializeField] Animator animator;
+    [SerializeField] private AudioSource audio;
+    
+    private bool running = false;
 
 
     void Start()
     {
-        animator = GetComponent<Animator>();
-        audio = GetComponent<AudioSource>();
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+        if (audio == null)
+        {
+            audio = GetComponent<AudioSource>();
+        }
     }
 
+    void Footsteps()
+    {
+            audio.Play();
+    }
 
     void Update()
     {
+        
         animator.SetBool("run", false);
 
         if (Keyboard.current[Key.D].IsPressed())
@@ -30,9 +42,5 @@ public class NewInputSystem : MonoBehaviour
             animator.SetBool("run", true);
         }
         
-        if animator.GetBool("run", true);
-        {
-            audio.PlayOneShot();
-        }
     }
 }

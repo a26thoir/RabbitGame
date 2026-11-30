@@ -51,7 +51,7 @@ AudioRandomContainer:
   m_Pitch: 0
   m_AutomaticTriggerTime: 0
   m_LoopCount: 1
-  m_VolumeRandomizationRange: {x: -15.774654, y: 0}
+  m_VolumeRandomizationRange: {x: 0, y: 0}
   m_PitchRandomizationRange: {x: -160.56332, y: 338.028}
   m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
   m_LoopCountRandomizationRange: {x: 0, y: 0}
@@ -60,8 +60,8 @@ AudioRandomContainer:
   - {fileID: -8540930686752600926}
   - {fileID: -3934712002382073875}
   - {fileID: 6252538034969810149}
-  m_AvoidRepeatingLast: 0
-  m_PlaybackMode: 0
+  m_AvoidRepeatingLast: 2
+  m_PlaybackMode: 2
   m_TriggerMode: 0
   m_AutomaticTriggerMode: 1
   m_LoopMode: 2
