@@ -4,12 +4,14 @@ using UnityEngine.InputSystem;
 
 public class NewInputSystem : MonoBehaviour
 {
-    Animator animator;
+    private Animator animator;
+    private AudioSource audio;
 
 
     void Start()
     {
         animator = GetComponent<Animator>();
+        audio = GetComponent<AudioSource>();
     }
 
 
@@ -26,6 +28,11 @@ public class NewInputSystem : MonoBehaviour
         {
             Debug.Log("A Is Pressed");
             animator.SetBool("run", true);
+        }
+        
+        if animator.GetBool("run", true);
+        {
+            audio.PlayOneShot();
         }
     }
 }

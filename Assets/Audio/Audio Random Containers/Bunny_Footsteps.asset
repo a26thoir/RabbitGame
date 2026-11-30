@@ -1,13 +1,43 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1233149941 &-2105439093343686062
+--- !u!1233149941 &-8540930686752600926
 AudioContainerElement:
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Foley_Bunny_Footsteps_With_Grass_01_{-2105439093343686062}
-  m_AudioClip: {fileID: 8300000, guid: 315edc64909c5c04cab37e19bb39f23f, type: 3}
+  m_Name: Foley_Bunny_Footsteps_With_Animation_02_{-8540930686752600926}
+  m_AudioClip: {fileID: 8300000, guid: bca7faeae67fa9b40bb6609e731002e2, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-3934712002382073875
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Bunny_Footsteps_With_Animation_03_{-3934712002382073875}
+  m_AudioClip: {fileID: 8300000, guid: 056b25ca09ddcd44f94b1946308a229e, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &3393098381622631343
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Bunny_Footsteps_With_Animation_01_{3393098381622631343}
+  m_AudioClip: {fileID: 8300000, guid: 3bc617f403b55be4493fb60470865dd6, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &6252538034969810149
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Bunny_Footsteps_With_Animation_04_{6252538034969810149}
+  m_AudioClip: {fileID: 8300000, guid: 823bec5c351906c4dadf6b1fd4a61d68, type: 3}
   m_Volume: 0
   m_Enabled: 1
 --- !u!1307931743 &6418180475301049370
@@ -26,7 +56,10 @@ AudioRandomContainer:
   m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
   m_LoopCountRandomizationRange: {x: 0, y: 0}
   m_Elements:
-  - {fileID: -2105439093343686062}
+  - {fileID: 3393098381622631343}
+  - {fileID: -8540930686752600926}
+  - {fileID: -3934712002382073875}
+  - {fileID: 6252538034969810149}
   m_AvoidRepeatingLast: 0
   m_PlaybackMode: 0
   m_TriggerMode: 0
