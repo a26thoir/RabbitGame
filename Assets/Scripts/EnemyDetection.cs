@@ -1,9 +1,13 @@
 
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 
 public class EnemyDetection : MonoBehaviour
 {
+    
     [Tooltip("This is where you insert the player/object you want detected")] [SerializeField]
     private GameObject player;
 
@@ -28,13 +32,15 @@ public class EnemyDetection : MonoBehaviour
 
     [SerializeField] private float wallRaycastCheckDistance = 0.6f;
 
+    [SerializeField] private float groundRayCheckDistance = 1.5f;
+
 
     [Tooltip("This is the object in which is the ¨vision¨ for the enemy(usually a cone or box)")] [SerializeField]
     private GameObject detectionZone;
 
     [SerializeField] private float outerDetectionRadius;
 
-    [SerializeField] private Transform test;
+    [FormerlySerializedAs("test")] [SerializeField] private Transform eyePosition;
 
     private Collider2D currenthitbox;
 
@@ -66,6 +72,7 @@ public class EnemyDetection : MonoBehaviour
 
     void Start()
     {
+        
         enemyBody = GetComponent<Rigidbody2D>();
 
         currentstate = EnemyStates.Patrol;
@@ -92,6 +99,20 @@ public class EnemyDetection : MonoBehaviour
             Physics2D.Raycast(rayOrigin, Vector3.right * direction, 2f, LayerMask.GetMask("Ground"));
 
         Debug.DrawRay(rayOrigin, (Vector3.right * direction) * 2f, wallCheck.collider ? Color.green : Color.red);
+        
+        RaycastGroundJump(out RaycastHit2D noGround);
+
+        if (!noGround.collider && isGrounded && !isJumping)
+        {
+            enemyBody.AddForce(
+                Vector2.up * jumpForce,
+                ForceMode2D.Impulse);
+
+            Debug.Log("Jump!!");
+
+            isJumping = true;
+            isGrounded = false;
+        }
 
         if (wallCheck.collider && isGrounded && !isJumping)
         {
@@ -112,13 +133,24 @@ public class EnemyDetection : MonoBehaviour
         enemyBody.linearVelocity = new Vector2(direction * speed, enemyBody.linearVelocityY);
     }
     
-    
+    void RaycastGroundJump(out RaycastHit2D hit)
+    {
+        Vector2 rayOrigin = new Vector2(eyePosition.position.x + direction * 0.3f, eyePosition.position.y);
+
+        Vector2 rayDir = new Vector2(direction, -1.5f).normalized;
+
+        RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, rayDir, groundRayCheckDistance, LayerMask.GetMask("Ground"));
+        
+        Debug.DrawRay(rayOrigin, rayDir * groundRayCheckDistance, rayHit.collider ? Color.green : Color.red);
+
+        hit = rayHit;
+    }
 
     void RaycastPlayer(Collider2D other)
     {
         if (other.tag == "Player")
         {
-            Vector2 rayOrigin = new Vector2(test.position.x, test.position.y);
+            Vector2 rayOrigin = new Vector2(eyePosition.position.x, eyePosition.position.y);
 
             Vector2 rayDir = ((Vector2)player.transform.position - rayOrigin).normalized;
 
@@ -170,7 +202,7 @@ public class EnemyDetection : MonoBehaviour
             && detectionholdupTime <= 0)
         {
             
-            Vector2 rayOrigin = new Vector2(test.position.x, test.position.y);
+            Vector2 rayOrigin = new Vector2(eyePosition.position.x, eyePosition.position.y);
 
             Vector2 rayDir = ((Vector2)player.transform.position - rayOrigin).normalized;
 
@@ -313,8 +345,13 @@ public class EnemyDetection : MonoBehaviour
 
         currenthitbox = runHitBox.isActiveAndEnabled ? runHitBox : idleHitBox;
         
+        Vector3 scale = transform.localScale;
 
-        //TODO: FLipX and all childobjects aswell?? and change position of hittboxes??
+        if ((int)scale.x == direction)
+        {
+            scale.x *= -1;
+            transform.localScale = scale;
+        }
         
         // Statecheck of the enemy, easy to add new functions and states
         switch (currentstate)
