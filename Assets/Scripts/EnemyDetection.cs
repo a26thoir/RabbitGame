@@ -70,6 +70,10 @@ public class EnemyDetection : MonoBehaviour
 
     private EnemyStates currentstate;
 
+    private float currentspeed;
+
+    private bool shouldJump;
+
     void Start()
     {
         
@@ -102,35 +106,17 @@ public class EnemyDetection : MonoBehaviour
         
         RaycastGroundJump(out RaycastHit2D noGround);
 
-        if (!noGround.collider && isGrounded && !isJumping)
+        if ((!noGround.collider || wallCheck.collider)
+            && isGrounded && !isJumping)
         {
-            enemyBody.AddForce(
-                Vector2.up * jumpForce,
-                ForceMode2D.Impulse);
-
-            Debug.Log("Jump!!");
-
-            isJumping = true;
-            isGrounded = false;
-        }
-
-        if (wallCheck.collider && isGrounded && !isJumping)
-        {
-            enemyBody.AddForce(
-                Vector2.up * jumpForce,
-                ForceMode2D.Impulse);
-
-            Debug.Log("Jump!!");
-
-            isJumping = true;
-            isGrounded = false;
+            shouldJump = true;
         }
     }
     
 
     private void Move(float speed)
     {
-        enemyBody.linearVelocity = new Vector2(direction * speed, enemyBody.linearVelocityY);
+        currentspeed = speed;
     }
     
     void RaycastGroundJump(out RaycastHit2D hit)
@@ -268,7 +254,6 @@ public class EnemyDetection : MonoBehaviour
             }
             huntTime -= Time.deltaTime;
         }
-        
 
         if (huntTime <= 0)
         {
@@ -285,6 +270,8 @@ public class EnemyDetection : MonoBehaviour
     private void Idle()
     {
         idleTimer -= Time.deltaTime;
+
+        Move(0);
 
         if (idleTimer <= 0)
         {
@@ -336,6 +323,19 @@ public class EnemyDetection : MonoBehaviour
         if (isGrounded)
         {
             isJumping = false;
+        }
+        
+        enemyBody.linearVelocity = new Vector2(direction * currentspeed, enemyBody.linearVelocityY);
+        
+        if (shouldJump && isGrounded && !isJumping)
+        {
+            enemyBody.AddForce(
+                Vector2.up * jumpForce,
+                ForceMode2D.Impulse
+            );
+
+            isJumping = true;
+            shouldJump = false;
         }
     }
 
