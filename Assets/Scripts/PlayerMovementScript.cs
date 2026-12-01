@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,10 +13,14 @@ public class PlayerMovementScript : MonoBehaviour
     public bool canMove { get; set; } = true; // Can set movement controls on/ off Reference: Canvas Customizable Script 
     private bool grounded;
     private bool hasBouncedOnWall = false;
+    
     private Vector2 inputDirection = Vector2.zero;
     private bool jumpInput = false;
+    private bool sprintInput = false;
+    private bool hasDashed = false;
     
     private bool jumping = false;
+    private bool sprinting = false;
     private Vector2 horizontalVelocity = Vector2.zero; 
     private Vector2 verticalVelocity = Vector2.zero; 
     private float timeSinceMoveInput = 1.0f; 
@@ -30,12 +37,23 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private LayerMask groundLayer = ~0;
     
     [Header("Movement Values")]
-    [SerializeField] private float maxSpeed = 15f;
+    [SerializeField] private float maxSprintSpeed = 20f;
+    [SerializeField] private float maxWalkSpeed = 8f;
     [SerializeField] private float walkAcceleration = 15f;
     [SerializeField] private float initalSpeed = 5f;
     [SerializeField] private float jumpForce = 10f;
     [SerializeField] private float groundedDeceleration = 0.05f;
     [SerializeField] private float aerialDeceleration = 0.5f;
+    [SerializeField] private float dashSpeed = 30f;
+    [SerializeField] private float dashDuration = 0.2f;
+    [SerializeField] private float dashCooldown = 0.75f;
+    
+    //This dictionary should contain all bools that should be reduced with time,
+    private Dictionary<string, float> tickReducedFloats = new Dictionary<string, float>()
+    {
+        {"dashDur",0f},
+        {"dashCD",0f},
+    };
     
     // Constructor
     
@@ -86,6 +104,24 @@ public class PlayerMovementScript : MonoBehaviour
         {
             hasBouncedOnWall = false;
         }
+
+        var floatsList = tickReducedFloats.Keys.ToList();
+        
+        //This loop reduces values in tickReducedFloats by Time.deltaTime
+        for (int i = 0; i < floatsList.Count; i++)
+        {
+            var keyName = floatsList[i];
+            var floatValue = tickReducedFloats[keyName];
+            
+            if (floatValue > 0f)
+            {
+                tickReducedFloats[keyName] -= Time.deltaTime;
+            }
+            else if (floatValue < 0f)
+            {
+                tickReducedFloats[keyName] = 0f;
+            }
+        }
         
         if (touchingWall)
         {
@@ -100,11 +136,52 @@ public class PlayerMovementScript : MonoBehaviour
             }
             
         }
+        
+        //Toggles sprinting and initiates dash
+        if (sprintInput && !sprinting && inputDirection.x != 0)
+        {
+            sprinting = true;
+            
 
+            if (tickReducedFloats["dashCD"] <= 0 && !hasDashed)
+            {
+                hasDashed = true;
+                tickReducedFloats["dashCD"] = dashCooldown;
+                tickReducedFloats["dashDur"] = dashDuration;
+                jumping = false;
+                
+                horizontalVelocity.x +=  inputDirection.normalized.x * dashSpeed;
+            }
+            
+        }
+        else if (!sprintInput && sprinting)
+        {
+            sprinting = false;
+        }
+        
+        //maxSpeed float controlls the maximum speed of the character
+        float maxSpeed = maxWalkSpeed;
+        if (tickReducedFloats["dashDur"] > 0)
+        {
+            maxSpeed = dashSpeed;
+        }
+        else if (sprinting)
+        {
+            if (jumping)
+            {
+                maxSpeed = jumpForce;
+            }
+            else
+            {
+                maxSpeed = maxSprintSpeed;
+            }
+            
+        }
+        
         if (hasBouncedOnWall) // If wall collision has occurred, character is less responsive while airborne. 
         {
             timeSinceMoveInput = 0; 
-            horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSpeed, Time.deltaTime);
+            horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSprintSpeed, Time.deltaTime);
             lastInputX = horizontalVelocity.x;
         }
         else if (inputDirection.x != 0) // If player moves horizontally, calculates and applies speed
@@ -120,6 +197,7 @@ public class PlayerMovementScript : MonoBehaviour
         else // If no horizontal player input is detected, velocity/ movement is decelerated
         {
             timeSinceMoveInput += Time.deltaTime;
+            sprinting = false;
             
             float decel = aerialDeceleration;
             if (grounded)
@@ -149,8 +227,13 @@ public class PlayerMovementScript : MonoBehaviour
             verticalVelocity.y = jumpForce;
             jumping = true;
             grounded = false;
+
+            if (sprinting && inputDirection.x != 0)
+            {
+                horizontalVelocity.x += jumpForce * inputDirection.normalized.x;
+            }
         }
-        //Stops jumping if the key is not held.
+        //Stops jumping if the key is not held. Or player is currently dashing
         else if (jumping && jumpInput == false)
         {
             jumping = false;
@@ -177,7 +260,11 @@ public class PlayerMovementScript : MonoBehaviour
     
     private void ApplyGravity()
     {
-        if (grounded && verticalVelocity.y < 0.0f)
+        if (tickReducedFloats["dashDur"] > 0 && verticalVelocity.y < 0)
+        {
+            verticalVelocity.y = 0;
+        }
+        else if (grounded && verticalVelocity.y < 0.0f)
         {
             verticalVelocity.y = -1.0f;
             timeSinceFalling = 0;
@@ -225,6 +312,19 @@ public class PlayerMovementScript : MonoBehaviour
         else if (context.canceled && controlEnabled)
         {
             jumpInput = false;
+        }
+    }
+
+    public void onSprint(InputAction.CallbackContext context)
+    {
+        if (context.started && controlEnabled)
+        {
+            sprintInput = true;
+            hasDashed = false;
+        }
+        else if (context.canceled && controlEnabled)
+        {
+            sprintInput = false;
         }
     }
 }
