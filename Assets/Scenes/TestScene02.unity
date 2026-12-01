@@ -499,7 +499,7 @@ Transform:
   m_GameObject: {fileID: 340370847}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 37.91, y: 1.16, z: 0}
+  m_LocalPosition: {x: 38.63, y: 0.29, z: 0}
   m_LocalScale: {x: 7.472182, y: 1.4176571, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -756,6 +756,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1912532440}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: onSprint
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerMovementScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[8].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Name
       value: PlayerObject
@@ -1772,6 +1800,17 @@ Transform:
   - {fileID: 1626019801}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1912532440 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 663698334385876202, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+  m_PrefabInstance: {fileID: 591510684}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcfeaf855d143c646996e303cf1aded8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementScript
 --- !u!1 &2041457510
 GameObject:
   m_ObjectHideFlags: 0

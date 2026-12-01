@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using Unity.Mathematics;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,10 +12,13 @@ public class PlayerMovementScript : MonoBehaviour
     public bool canMove { get; set; } = true; // Can set movement controls on/ off Reference: Canvas Customizable Script 
     private bool grounded;
     private bool hasBouncedOnWall = false;
+    
     private Vector2 inputDirection = Vector2.zero;
     private bool jumpInput = false;
+    private bool sprintInput = false;
     
     private bool jumping = false;
+    private bool sprinting = false;
     private Vector2 horizontalVelocity = Vector2.zero; 
     private Vector2 verticalVelocity = Vector2.zero; 
     private float timeSinceMoveInput = 1.0f; 
@@ -30,12 +35,23 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private LayerMask groundLayer = ~0;
     
     [Header("Movement Values")]
-    [SerializeField] private float maxSpeed = 15f;
+    [SerializeField] private float maxSprintSpeed = 20f;
+    [SerializeField] private float maxWalkSpeed = 8f;
     [SerializeField] private float walkAcceleration = 15f;
     [SerializeField] private float initalSpeed = 5f;
     [SerializeField] private float jumpForce = 10f;
     [SerializeField] private float groundedDeceleration = 0.05f;
     [SerializeField] private float aerialDeceleration = 0.5f;
+    [SerializeField] private float dashSpeed = 30f;
+    [SerializeField] private float dashDuration = 0.2f;
+    [SerializeField] private float dashCooldown = 0.75f;
+    
+    //This dictionary should contain all bools that should be reduced with time,
+    private Dictionary<string, float> tickReducedFloats = new Dictionary<string, float>()
+    {
+        {"dashDur",0f},
+        {"dashCD",0f},
+    };
     
     // Constructor
     
@@ -86,6 +102,18 @@ public class PlayerMovementScript : MonoBehaviour
         {
             hasBouncedOnWall = false;
         }
+
+        foreach (var element in tickReducedFloats)
+        {
+            if (element.Value > 0f)
+            {
+                tickReducedFloats[element.Key] -= Time.deltaTime;
+            }
+            else if (element.Value < 0f)
+            {
+                tickReducedFloats[element.Key] = 0f;
+            }
+        }
         
         if (touchingWall)
         {
@@ -101,10 +129,38 @@ public class PlayerMovementScript : MonoBehaviour
             
         }
 
+        if (sprintInput && !sprinting && inputDirection.x != 0)
+        {
+            sprinting = true;
+
+            if (tickReducedFloats["dashCD"] <= 0)
+            {
+                tickReducedFloats["dashCD"] = dashCooldown;
+                tickReducedFloats["dashDur"] = dashDuration;
+                
+                rigidbody.linearVelocityX +=  inputDirection.normalized.x * dashSpeed;
+            }
+            
+        }
+        else if (!sprintInput && sprinting)
+        {
+            sprinting = false;
+        }
+
+        float maxSpeed = maxWalkSpeed;
+        if (tickReducedFloats["dashDur"] > 0)
+        {
+            maxSpeed = dashSpeed;
+        }
+        else if (sprinting)
+        {
+            maxSpeed = maxSprintSpeed;
+        }
+        
         if (hasBouncedOnWall) // If wall collision has occurred, character is less responsive while airborne. 
         {
             timeSinceMoveInput = 0; 
-            horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSpeed, Time.deltaTime);
+            horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSprintSpeed, Time.deltaTime);
             lastInputX = horizontalVelocity.x;
         }
         else if (inputDirection.x != 0) // If player moves horizontally, calculates and applies speed
@@ -120,6 +176,7 @@ public class PlayerMovementScript : MonoBehaviour
         else // If no horizontal player input is detected, velocity/ movement is decelerated
         {
             timeSinceMoveInput += Time.deltaTime;
+            sprinting = false;
             
             float decel = aerialDeceleration;
             if (grounded)
@@ -225,6 +282,18 @@ public class PlayerMovementScript : MonoBehaviour
         else if (context.canceled && controlEnabled)
         {
             jumpInput = false;
+        }
+    }
+
+    public void onSprint(InputAction.CallbackContext context)
+    {
+        if (context.started && controlEnabled)
+        {
+            sprintInput = true;
+        }
+        else if (context.canceled && controlEnabled)
+        {
+            sprintInput = false;
         }
     }
 }
