@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine;
@@ -16,6 +17,7 @@ public class PlayerMovementScript : MonoBehaviour
     private Vector2 inputDirection = Vector2.zero;
     private bool jumpInput = false;
     private bool sprintInput = false;
+    private bool hasDashed = false;
     
     private bool jumping = false;
     private bool sprinting = false;
@@ -103,15 +105,20 @@ public class PlayerMovementScript : MonoBehaviour
             hasBouncedOnWall = false;
         }
 
-        foreach (var element in tickReducedFloats)
+        var floatsList = tickReducedFloats.Keys.ToList();
+        
+        for (int i = 0; i < floatsList.Count; i++)
         {
-            if (element.Value > 0f)
+            var keyName = floatsList[i];
+            var floatValue = tickReducedFloats[keyName];
+            
+            if (floatValue > 0f)
             {
-                tickReducedFloats[element.Key] -= Time.deltaTime;
+                tickReducedFloats[keyName] -= Time.deltaTime;
             }
-            else if (element.Value < 0f)
+            else if (floatValue < 0f)
             {
-                tickReducedFloats[element.Key] = 0f;
+                tickReducedFloats[keyName] = 0f;
             }
         }
         
@@ -132,13 +139,16 @@ public class PlayerMovementScript : MonoBehaviour
         if (sprintInput && !sprinting && inputDirection.x != 0)
         {
             sprinting = true;
+            
 
-            if (tickReducedFloats["dashCD"] <= 0)
+            if (tickReducedFloats["dashCD"] <= 0 && !hasDashed)
             {
+                hasDashed = true;
                 tickReducedFloats["dashCD"] = dashCooldown;
                 tickReducedFloats["dashDur"] = dashDuration;
+                jumping = false;
                 
-                rigidbody.linearVelocityX +=  inputDirection.normalized.x * dashSpeed;
+                horizontalVelocity.x +=  inputDirection.normalized.x * dashSpeed;
             }
             
         }
@@ -154,7 +164,15 @@ public class PlayerMovementScript : MonoBehaviour
         }
         else if (sprinting)
         {
-            maxSpeed = maxSprintSpeed;
+            if (jumping)
+            {
+                maxSpeed = jumpForce;
+            }
+            else
+            {
+                maxSpeed = maxSprintSpeed;
+            }
+            
         }
         
         if (hasBouncedOnWall) // If wall collision has occurred, character is less responsive while airborne. 
@@ -206,8 +224,13 @@ public class PlayerMovementScript : MonoBehaviour
             verticalVelocity.y = jumpForce;
             jumping = true;
             grounded = false;
+
+            if (sprinting && inputDirection.x != 0)
+            {
+                horizontalVelocity.x += jumpForce * inputDirection.normalized.x;
+            }
         }
-        //Stops jumping if the key is not held.
+        //Stops jumping if the key is not held. Or player is currently dashing
         else if (jumping && jumpInput == false)
         {
             jumping = false;
@@ -234,7 +257,11 @@ public class PlayerMovementScript : MonoBehaviour
     
     private void ApplyGravity()
     {
-        if (grounded && verticalVelocity.y < 0.0f)
+        if (tickReducedFloats["dashDur"] > 0 && verticalVelocity.y < 0)
+        {
+            verticalVelocity.y = 0;
+        }
+        else if (grounded && verticalVelocity.y < 0.0f)
         {
             verticalVelocity.y = -1.0f;
             timeSinceFalling = 0;
@@ -290,6 +317,7 @@ public class PlayerMovementScript : MonoBehaviour
         if (context.started && controlEnabled)
         {
             sprintInput = true;
+            hasDashed = false;
         }
         else if (context.canceled && controlEnabled)
         {
