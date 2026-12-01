@@ -1,6 +1,3 @@
-
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -32,7 +29,7 @@ public class EnemyDetection : MonoBehaviour
 
     [SerializeField] private float wallRaycastCheckDistance = 0.6f;
 
-    [SerializeField] private float groundRayCheckDistance = 1.5f;
+    [SerializeField] private float jumpRayCheckDistance = 1.5f;
 
 
     [Tooltip("This is the object in which is the ¨vision¨ for the enemy(usually a cone or box)")] [SerializeField]
@@ -62,7 +59,7 @@ public class EnemyDetection : MonoBehaviour
 
     private float detectionholdupTime = 1.0f;
 
-    private float huntTime = 2.0f;
+    private float huntTime = 4.0f;
 
     private bool spotted;
 
@@ -73,6 +70,19 @@ public class EnemyDetection : MonoBehaviour
     private float currentspeed;
 
     private bool shouldJump;
+
+    private bool shouldStop;
+
+    private bool playerRaycast;
+
+    private bool playerDetected;
+
+    private bool patrolRaycast;
+
+    private bool changeDirection;
+
+    private bool jumpCheckActive;
+    
 
     void Start()
     {
@@ -93,59 +103,32 @@ public class EnemyDetection : MonoBehaviour
             }
         }
     }
-    
-
-    private void JumpCheck()
-    {
-        Vector2 rayOrigin = (Vector2)transform.position + new Vector2(direction * raycastOffset, 0.3f);
-
-        RaycastHit2D wallCheck =
-            Physics2D.Raycast(rayOrigin, Vector3.right * direction, 2f, LayerMask.GetMask("Ground"));
-
-        Debug.DrawRay(rayOrigin, (Vector3.right * direction) * 2f, wallCheck.collider ? Color.green : Color.red);
-        
-        RaycastGroundJump(out RaycastHit2D noGround);
-
-        if ((!noGround.collider || wallCheck.collider)
-            && isGrounded && !isJumping)
-        {
-            shouldJump = true;
-        }
-    }
-    
 
     private void Move(float speed)
     {
         currentspeed = speed;
-    }
-    
-    void RaycastGroundJump(out RaycastHit2D hit)
-    {
-        Vector2 rayOrigin = new Vector2(eyePosition.position.x + direction * 0.3f, eyePosition.position.y);
 
-        Vector2 rayDir = new Vector2(direction, -1.5f).normalized;
-
-        RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, rayDir, groundRayCheckDistance, LayerMask.GetMask("Ground"));
-        
-        Debug.DrawRay(rayOrigin, rayDir * groundRayCheckDistance, rayHit.collider ? Color.green : Color.red);
-
-        hit = rayHit;
+        if (currentstate != EnemyStates.Patrol && speed == 0)
+        {
+            shouldStop = true;
+        }
+        else shouldStop = false;
     }
 
     void RaycastPlayer(Collider2D other)
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
             Vector2 rayOrigin = new Vector2(eyePosition.position.x, eyePosition.position.y);
 
             Vector2 rayDir = ((Vector2)player.transform.position - rayOrigin).normalized;
 
-            float rayDistance = Vector2.Distance(rayOrigin, other.transform.position);
+            float playerDistance = Vector2.Distance(rayOrigin, other.transform.position);
 
-            RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, rayDir, rayDistance,
+            RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, rayDir, playerDistance,
                 LayerMask.GetMask("Ground"));
 
-            Debug.DrawRay(rayOrigin, rayDir * rayDistance, rayHit.collider ? Color.green : Color.red);
+            Debug.DrawRay(rayOrigin, rayDir * playerDistance, rayHit.collider ? Color.green : Color.red);
 
             if (!rayHit.collider)
             {
@@ -181,27 +164,22 @@ public class EnemyDetection : MonoBehaviour
     {
         detectionholdupTime -= Time.deltaTime;
         
-        if (Vector3.Distance(player.transform.position, this.transform.position) <= outerDetectionRadius
-            && detectionholdupTime >= 0) return;
+        if (Vector3.Distance(player.transform.position, transform.position) <= outerDetectionRadius
+            && detectionholdupTime >= 0)
+        {
+            lastKnownPosition = player.transform.position;
+            Move(0);
+            return;
+        }
 
-        if (Vector3.Distance(player.transform.position, this.transform.position) <= outerDetectionRadius
+        if (Vector3.Distance(player.transform.position, transform.position) <= outerDetectionRadius
             && detectionholdupTime <= 0)
         {
-            
-            Vector2 rayOrigin = new Vector2(eyePosition.position.x, eyePosition.position.y);
 
-            Vector2 rayDir = ((Vector2)player.transform.position - rayOrigin).normalized;
+            playerRaycast = true;
 
-            float rayDistance = Vector2.Distance(rayOrigin, player.transform.position);
-
-            RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, rayDir, rayDistance,
-                LayerMask.GetMask("Ground"));
-
-            Debug.DrawRay(rayOrigin, rayDir * rayDistance, rayHit.collider ? Color.green : Color.red);
-
-            if (!rayHit.collider)
+            if (playerDetected)
             {
-                Debug.Log("detected");
                 
                 lastKnownPosition = player.transform.position;
                 
@@ -211,8 +189,8 @@ public class EnemyDetection : MonoBehaviour
                     direction = -1;
                 
                 Move(huntSpeed);
-                
-                JumpCheck();
+
+                jumpCheckActive = true;
 
                 huntTime = 2.0f;
             }
@@ -226,11 +204,12 @@ public class EnemyDetection : MonoBehaviour
                 if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.1f)
                 {
                     Move(huntSpeed);
-                    JumpCheck();
+                    jumpCheckActive = true;
                 }
                 else
                 {
                     Move(0);
+                    jumpCheckActive = false;
                 }
 
                 huntTime -= Time.deltaTime;
@@ -246,17 +225,20 @@ public class EnemyDetection : MonoBehaviour
             if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.1f)
             {
                 Move(huntSpeed);
-                JumpCheck();
+                jumpCheckActive = true;
             }
             else
             {
                 Move(0);
+                jumpCheckActive = false;
             }
             huntTime -= Time.deltaTime;
         }
 
         if (huntTime <= 0)
         {
+            jumpCheckActive = false;
+            playerRaycast = false;
             Debug.Log("not detected");
             ChangeState(EnemyStates.Idle);
             spotted = false;
@@ -286,24 +268,11 @@ public class EnemyDetection : MonoBehaviour
     {
         if (raycastOffset < 0.1 && raycastOffset > 0) idleToPatroltimer -= Time.deltaTime;
 
-        Vector2 rayOrigin = (Vector2)transform.position + new Vector2(direction * raycastOffset, 0.3f);
-
-        Vector2 rayWallOrigin = transform.position;
-
-        Vector2 wallDirection = direction * Vector2.right;
-
-        RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, Vector2.down, rayDistance, LayerMask.GetMask("Ground"));
-
-        RaycastHit2D rayHitWall =
-            Physics2D.Raycast(rayWallOrigin, wallDirection,wallRaycastCheckDistance , LayerMask.GetMask("Ground"));
+        patrolRaycast = true;
         
-        Debug.DrawRay(rayWallOrigin, wallDirection * wallRaycastCheckDistance, rayHitWall.collider ? Color.green : Color.red );
-
-        Debug.DrawRay(rayOrigin, Vector2.down * rayDistance, rayHit.collider ? Color.green : Color.red);
-
         if (idleToPatroltimer <= 0 || (raycastOffset < 0.1 && raycastOffset > 0))
         {
-            if (!rayHit.collider || rayHitWall.collider)
+            if (changeDirection)
             {
                 direction *= -1;
                 ChangeState(EnemyStates.Idle);
@@ -312,20 +281,98 @@ public class EnemyDetection : MonoBehaviour
 
         Move(patrolSpeed);
 
-        if (spotted) ChangeState(EnemyStates.Detect);
+        if (spotted)
+        {
+            patrolRaycast = false;
+            ChangeState(EnemyStates.Detect);
+        }
     }
 
     private void FixedUpdate()
     {
         isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance,
             LayerMask.GetMask("Ground"));
+
+        if (patrolRaycast)
+        {
+            Vector2 rayWallOrigin = transform.position;
+            Vector2 wallDirection = direction * Vector2.right;
+            RaycastHit2D rayHitWall =
+                Physics2D.Raycast(rayWallOrigin, wallDirection,wallRaycastCheckDistance , LayerMask.GetMask("Ground"));
+            
+            Vector2 rayOrigin = (Vector2)transform.position + new Vector2(direction * raycastOffset, 0.3f);
+            RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, Vector2.down, rayDistance, LayerMask.GetMask("Ground"));
+
+            Debug.DrawRay(rayOrigin, Vector2.down * rayDistance, rayHit.collider ? Color.green : Color.red);
+            Debug.DrawRay(rayWallOrigin, wallDirection * wallRaycastCheckDistance, rayHitWall.collider ? Color.green : Color.red );
+            if (!rayHit.collider || rayHitWall.collider)
+            {
+                changeDirection = true;
+            }
+            else
+            {
+                changeDirection = false;
+            }
+        }
+        
+        if (playerRaycast)
+        {
+            Vector2 rayOrigin = new Vector2(eyePosition.position.x, eyePosition.position.y);
+
+            Vector2 rayDir = ((Vector2)player.transform.position - rayOrigin).normalized;
+
+            float playerDistance = Vector2.Distance(rayOrigin, player.transform.position);
+
+            RaycastHit2D rayHit = Physics2D.Raycast(rayOrigin, rayDir, playerDistance,
+                LayerMask.GetMask("Ground"));
+
+            Debug.DrawRay(rayOrigin, rayDir * playerDistance, rayHit.collider ? Color.green : Color.red);
+
+            if (!rayHit.collider)
+            {
+                playerDetected = true;
+            }
+            else
+            {
+                playerDetected = false;
+            }
+        }
+
+        if (jumpCheckActive)
+        {
+            Vector2 rayOrigin = (Vector2)transform.position + new Vector2(direction * raycastOffset, 0.3f);
+
+            RaycastHit2D wallCheck =
+                Physics2D.Raycast(rayOrigin, Vector3.right * direction, 2f, LayerMask.GetMask("Ground"));
+
+            Debug.DrawRay(rayOrigin, (Vector3.right * direction) * 2f, wallCheck.collider ? Color.green : Color.red);
+            
+            Vector2 eyeOrigin = new Vector2(eyePosition.position.x + direction * 0.3f, eyePosition.position.y);
+
+            Vector2 rayDir = new Vector2(direction, -1.5f).normalized;
+
+            RaycastHit2D noGround = Physics2D.Raycast(eyeOrigin, rayDir, jumpRayCheckDistance, LayerMask.GetMask("Ground"));
+        
+            Debug.DrawRay(eyeOrigin, rayDir * jumpRayCheckDistance, noGround.collider ? Color.green : Color.red);
+            
+            if ((!noGround.collider || wallCheck.collider))
+            {
+                shouldJump = true;
+            }
+            
+            
+        }
         
         if (isGrounded)
         {
             isJumping = false;
         }
+
+
+        enemyBody.linearVelocity = !shouldStop
+            ? new Vector2(direction * currentspeed, enemyBody.linearVelocityY)
+            : new Vector2(0, enemyBody.linearVelocity.y);
         
-        enemyBody.linearVelocity = new Vector2(direction * currentspeed, enemyBody.linearVelocityY);
         
         if (shouldJump && isGrounded && !isJumping)
         {
@@ -370,7 +417,7 @@ public class EnemyDetection : MonoBehaviour
         }
     }
     
-    public enum EnemyStates
+    private enum EnemyStates
     {
         Idle,
         Patrol,
