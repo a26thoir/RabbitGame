@@ -107,6 +107,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         var floatsList = tickReducedFloats.Keys.ToList();
         
+        //This loop reduces values in tickReducedFloats by Time.deltaTime
         for (int i = 0; i < floatsList.Count; i++)
         {
             var keyName = floatsList[i];
@@ -135,7 +136,8 @@ public class PlayerMovementScript : MonoBehaviour
             }
             
         }
-
+        
+        //Toggles sprinting and initiates dash
         if (sprintInput && !sprinting && inputDirection.x != 0)
         {
             sprinting = true;
@@ -156,7 +158,8 @@ public class PlayerMovementScript : MonoBehaviour
         {
             sprinting = false;
         }
-
+        
+        //maxSpeed float controlls the maximum speed of the character
         float maxSpeed = maxWalkSpeed;
         if (tickReducedFloats["dashDur"] > 0)
         {
