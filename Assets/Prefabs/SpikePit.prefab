@@ -286,7 +286,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6976354608136985742}
   - component: {fileID: 8765839438139119327}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -377,7 +377,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4455378873921757424}
   - component: {fileID: 8642081979881365292}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -468,7 +468,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3209053299289610934}
   - component: {fileID: 9030645705631689957}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -560,7 +560,7 @@ GameObject:
   - component: {fileID: 7092886166616622223}
   - component: {fileID: 2500894672932802020}
   - component: {fileID: 9033089984633740131}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -697,7 +697,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4837273356818215887}
   - component: {fileID: 5588063357565336123}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -788,7 +788,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7384345904676052691}
   - component: {fileID: 1893575022506907163}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -879,7 +879,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3687155275792843300}
   - component: {fileID: 652734369281618109}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1151,7 +1151,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3992696143059029060}
   - component: {fileID: 2427551120181185692}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1242,7 +1242,7 @@ GameObject:
   m_Component:
   - component: {fileID: 277506652170670844}
   - component: {fileID: 2714238549006162239}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: w (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
