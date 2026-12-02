@@ -18,6 +18,7 @@ public class PlayerMovementScript : MonoBehaviour
     private bool jumpInput = false;
     private bool sprintInput = false;
     private bool hasDashed = false;
+    private bool airDashed = false;
     
     private bool jumping = false;
     private bool sprinting = false;
@@ -103,6 +104,7 @@ public class PlayerMovementScript : MonoBehaviour
         if (grounded)
         {
             hasBouncedOnWall = false;
+            airDashed = false;
         }
 
         var floatsList = tickReducedFloats.Keys.ToList();
@@ -143,7 +145,7 @@ public class PlayerMovementScript : MonoBehaviour
             sprinting = true;
             
 
-            if (tickReducedFloats["dashCD"] <= 0 && !hasDashed)
+            if (tickReducedFloats["dashCD"] <= 0 && !hasDashed && !airDashed)
             {
                 hasDashed = true;
                 tickReducedFloats["dashCD"] = dashCooldown;
@@ -151,6 +153,11 @@ public class PlayerMovementScript : MonoBehaviour
                 jumping = false;
                 
                 horizontalVelocity.x +=  inputDirection.normalized.x * dashSpeed;
+
+                if (!grounded)
+                {
+                    airDashed = true;
+                }
             }
             
         }
