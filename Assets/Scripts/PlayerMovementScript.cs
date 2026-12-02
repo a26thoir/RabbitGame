@@ -42,6 +42,7 @@ public class PlayerMovementScript : MonoBehaviour
     [Header("Audio Sources")]
     [SerializeField] private AudioSource jumpAudioSource;
     [SerializeField] private AudioSource wallBounceAudioSource;
+    [SerializeField] private AudioSource dashAudioSource;
     
     [Header("Movement Values")]
     [SerializeField] private float maxSprintSpeed = 20f;
@@ -161,21 +162,7 @@ public class PlayerMovementScript : MonoBehaviour
         {
             sprinting = true;
             
-
-            if (tickReducedFloats["dashCD"] <= 0 && !hasDashed && !airDashed)
-            {
-                hasDashed = true;
-                tickReducedFloats["dashCD"] = dashCooldown;
-                tickReducedFloats["dashDur"] = dashDuration;
-                jumping = false;
-                
-                horizontalVelocity.x +=  inputDirection.normalized.x * dashSpeed;
-
-                if (!grounded)
-                {
-                    airDashed = true;
-                }
-            }
+            DashFunction();
             
         }
         else if (!sprintInput && sprinting)
@@ -287,6 +274,26 @@ public class PlayerMovementScript : MonoBehaviour
     }
 
     // Calculates and applies gravity
+
+    private void DashFunction()
+    {
+        if (tickReducedFloats["dashCD"] <= 0 && !hasDashed && !airDashed)
+        {
+            hasDashed = true;
+            tickReducedFloats["dashCD"] = dashCooldown;
+            tickReducedFloats["dashDur"] = dashDuration;
+            jumping = false;
+                
+            horizontalVelocity.x +=  inputDirection.normalized.x * dashSpeed;
+
+            if (!grounded)
+            {
+                airDashed = true;
+            }
+                
+            dashAudioSource.Play();
+        }
+    }
     
     private void ApplyGravity()
     {
