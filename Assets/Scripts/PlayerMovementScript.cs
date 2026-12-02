@@ -37,6 +37,10 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private LayerMask groundLayer = ~0;
     
+    [Header("Audio Sources")]
+    [SerializeField] private AudioSource jumpAudioSource;
+    [SerializeField] private AudioSource wallBounceAudioSource;
+    
     [Header("Movement Values")]
     [SerializeField] private float maxSprintSpeed = 20f;
     [SerializeField] private float maxWalkSpeed = 8f;
@@ -125,18 +129,19 @@ public class PlayerMovementScript : MonoBehaviour
             }
         }
         
-        if (touchingWall)
+        if (touchingWall && !hasBouncedOnWall)
         {
             if (horizontalVelocity.magnitude > initalSpeed * 1.5) 
             {
-                hasBouncedOnWall = true;
+                wallBounceAudioSource.Play();
+                
                 horizontalVelocity.x *= -0.8f;
             }
             else if (horizontalVelocity.magnitude < initalSpeed / 2.5) 
             {
                 horizontalVelocity.x = 0;
             }
-            
+            hasBouncedOnWall = true;
         }
         
         //Toggles sprinting and initiates dash
@@ -239,6 +244,8 @@ public class PlayerMovementScript : MonoBehaviour
             {
                 horizontalVelocity.x += jumpForce * inputDirection.normalized.x;
             }
+            
+            jumpAudioSource.Play();
         }
         //Stops jumping if the key is not held. Or player is currently dashing
         else if (jumping && jumpInput == false)
