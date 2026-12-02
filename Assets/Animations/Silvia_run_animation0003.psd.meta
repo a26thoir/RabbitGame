@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2f76008b4e66f0843affc86ac9cfc1d2
+guid: 10237326db7df9848b9a9e20c8557180
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2425336755378303189
-    second: Silvia_run_animation_test0002_0
+      213: -8216914100156176491
+    second: Silvia_run_animation0003_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 300
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Silvia_run_animation_test0002_0
+      name: Silvia_run_animation0003_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1080
+        x: 229
+        y: 165
+        width: 844
+        height: 590
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b2f4afa2219775ed0800000000000000
-      internalID: -2425336755378303189
+      spriteID: 597ea463928a7fd80800000000000000
+      internalID: -8216914100156176491
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Silvia_run_animation_test0002_0: -2425336755378303189
+      Silvia_run_animation0003_0: -8216914100156176491
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

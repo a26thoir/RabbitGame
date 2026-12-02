@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: fc3d38f2fc584024d8e09089c2dfd7dd
+guid: 4b73d7fb7156ed5449c5c1da14e7b0a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2516123997225713831
-    second: Silvia_run_animation_test0005_0
+      213: 1037190998429281558
+    second: Silvia_run_animation_trying_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,13 +46,13 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 305, y: 105, z: 851, w: 318}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -126,23 +126,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Silvia_run_animation_test0005_0
+      name: Silvia_run_animation_trying_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1080
+        x: 330
+        y: 120
+        width: 719
+        height: 618
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 95f76863e8ee41dd0800000000000000
-      internalID: -2516123997225713831
+      spriteID: 61d2c91c7b7d46e00800000000000000
+      internalID: 1037190998429281558
       vertices: []
       indices: 
       edges: []
@@ -151,8 +151,8 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
-    internalID: 0
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Silvia_run_animation_test0005_0: -2516123997225713831
+      Silvia_run_animation_trying_0: 1037190998429281558
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

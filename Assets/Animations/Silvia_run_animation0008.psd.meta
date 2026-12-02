@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: bc06837cabd840742b1c208ae32e4cb2
+guid: e6e39f2ae19d06043a2b3313a7f5c2c1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8199996192997155559
-    second: Silvia_run_animation_test0004_0
+      213: -3351871351169373828
+    second: Silvia_run_animation0008_0
+  - first:
+      213: -1473962728862968150
+    second: Silvia_run_animation0008_1
+  - first:
+      213: -5579643953738859819
+    second: Silvia_run_animation0008_2
+  - first:
+      213: 57914937484234654
+    second: Silvia_run_animation0008_3
+  - first:
+      213: -8947396016233532128
+    second: Silvia_run_animation0008_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +58,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 300
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,13 +138,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Silvia_run_animation_test0004_0
+      name: Silvia_run_animation0008_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1920
-        height: 1080
+        x: 365
+        y: 123
+        width: 674
+        height: 592
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +153,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 91d59dc68e2c33e80800000000000000
-      internalID: -8199996192997155559
+      spriteID: c79adbcd3c2cb71d0800000000000000
+      internalID: -3351871351169373828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silvia_run_animation0008_1
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 104
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa615fd15be6b8be0800000000000000
+      internalID: -1473962728862968150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silvia_run_animation0008_2
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 107
+        width: 101
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da3d34e26f1192b0800000000000000
+      internalID: -5579643953738859819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silvia_run_animation0008_3
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 84
+        width: 54
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9fcfeb2451cdc000800000000000000
+      internalID: 57914937484234654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Silvia_run_animation0008_4
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 93
+        width: 36
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025b7a38ab674d380800000000000000
+      internalID: -8947396016233532128
       vertices: []
       indices: 
       edges: []
@@ -151,7 +251,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +261,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Silvia_run_animation_test0004_0: -8199996192997155559
+      Silvia_run_animation0008_0: -3351871351169373828
+      Silvia_run_animation0008_1: -1473962728862968150
+      Silvia_run_animation0008_2: -5579643953738859819
+      Silvia_run_animation0008_3: 57914937484234654
+      Silvia_run_animation0008_4: -8947396016233532128
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
