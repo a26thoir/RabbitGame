@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -46,6 +47,8 @@ public class EnemyDetection : MonoBehaviour
     private Collider2D runHitBox;
 
     [SerializeField] private float jumpForce = 2.0f;
+
+    [SerializeField] private float playerBelowOffset = 0.5f;
 
     private Vector3 lastKnownPosition = Vector3.zero;
 
@@ -354,14 +357,13 @@ public class EnemyDetection : MonoBehaviour
             RaycastHit2D noGround = Physics2D.Raycast(eyeOrigin, rayDir, jumpRayCheckDistance, LayerMask.GetMask("Ground"));
         
             Debug.DrawRay(eyeOrigin, rayDir * jumpRayCheckDistance, noGround.collider ? Color.green : Color.red);
-            
-            if ((!noGround.collider || wallCheck.collider))
-            {
-                shouldJump = true;
-            }
-            
-            
+
+            shouldJump = !noGround.collider || wallCheck.collider;
         }
+
+        bool wasPlayerBelow = lastKnownPosition.y < transform.position.y - playerBelowOffset;
+
+        if (wasPlayerBelow) shouldJump = false;
         
         if (isGrounded)
         {
@@ -394,7 +396,7 @@ public class EnemyDetection : MonoBehaviour
         
         Vector3 scale = transform.localScale;
 
-        if ((int)scale.x == direction)
+        if (MathF.Sign(scale.x) == direction)
         {
             scale.x *= -1;
             transform.localScale = scale;
