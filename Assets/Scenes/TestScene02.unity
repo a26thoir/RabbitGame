@@ -748,11 +748,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!82 &503091162 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 3605722046874399611, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-  m_PrefabInstance: {fileID: 591510684}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &591510684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -761,10 +756,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 663698334385876202, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: wallBounceAudioSource
-      value: 
-      objectReference: {fileID: 503091162}
     - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Name
       value: PlayerObject

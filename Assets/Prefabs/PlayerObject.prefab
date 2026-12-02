@@ -685,6 +685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementScript
   rigidbody: {fileID: 0}
+  transform: {fileID: 0}
   groundCollider: {fileID: 8770628840037530201}
   wallCollider: {fileID: 9171181842330653706}
   spriteRenderer: {fileID: 0}
@@ -692,7 +693,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   jumpAudioSource: {fileID: 1620594551421287303}
-  wallBounceAudioSource: {fileID: 0}
+  wallBounceAudioSource: {fileID: 3605722046874399611}
   maxSprintSpeed: 20
   maxWalkSpeed: 8
   walkAcceleration: 15
