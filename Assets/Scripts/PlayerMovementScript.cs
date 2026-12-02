@@ -27,11 +27,13 @@ public class PlayerMovementScript : MonoBehaviour
     private float timeSinceMoveInput = 1.0f; 
     private float lastInputX = 0.0f;
     private float timeSinceFalling = 0.0f;
+    private Vector3 lastPos = Vector3.zero;
 
     public bool controlEnabled { get; set; } = true;
     
     [Header("Components")]
     [SerializeField] private Rigidbody2D rigidbody;
+    [SerializeField] private Transform transform;
     [SerializeField] private CapsuleCollider2D groundCollider;
     [SerializeField] private CapsuleCollider2D wallCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -67,6 +69,7 @@ public class PlayerMovementScript : MonoBehaviour
     private void Awake()
     {
         rigidbody = GetComponent<Rigidbody2D>();
+        transform = GetComponent<Transform>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         
         rigidbody.gravityScale = 0f;
@@ -129,9 +132,18 @@ public class PlayerMovementScript : MonoBehaviour
             }
         }
         
+        if (math.abs(lastPos.x - transform.position.x) <= 0 && touchingWall && horizontalVelocity.x != 0)
+        {
+            horizontalVelocity.x = 0;
+        }
+        if (math.abs(lastPos.y - transform.position.y) <= 0 && grounded && verticalVelocity.y != 0)
+        {
+            verticalVelocity.y = 0;
+        }
+        
         if (touchingWall && !hasBouncedOnWall)
         {
-            if (horizontalVelocity.magnitude > initalSpeed * 1.5) 
+            if (horizontalVelocity.magnitude > initalSpeed + walkAcceleration) 
             {
                 wallBounceAudioSource.Play();
                 
@@ -139,7 +151,7 @@ public class PlayerMovementScript : MonoBehaviour
             }
             else if (horizontalVelocity.magnitude < initalSpeed / 2.5) 
             {
-                horizontalVelocity.x = 0;
+                //horizontalVelocity.x *= -1f;
             }
             hasBouncedOnWall = true;
         }
@@ -253,7 +265,11 @@ public class PlayerMovementScript : MonoBehaviour
             jumping = false;
         }
 
+        
+        
         rigidbody.linearVelocity = new Vector2(horizontalVelocity.x,verticalVelocity.y);
+
+        lastPos = transform.position;
     }
 
     // Checks collision with ground

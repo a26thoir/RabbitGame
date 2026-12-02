@@ -692,6 +692,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   jumpAudioSource: {fileID: 1620594551421287303}
+  wallBounceAudioSource: {fileID: 0}
   maxSprintSpeed: 20
   maxWalkSpeed: 8
   walkAcceleration: 15
@@ -847,7 +848,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 3fc8b96c776e1e8469580dcc7576a157, type: 3}
+  m_Resource: {fileID: 6418180475301049370, guid: 41d1e182ceda89e458ae0a0abac603c8, type: 2}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
