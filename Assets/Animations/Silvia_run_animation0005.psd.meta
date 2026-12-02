@@ -75,7 +75,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 300
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -120,32 +120,6 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -153,8 +127,8 @@ TextureImporter:
       name: Silvia_run_animation0005_0
       rect:
         serializedVersion: 2
-        x: 233
-        y: 127
+        x: 582
+        y: 51
         width: 757
         height: 640
       alignment: 0
@@ -175,8 +149,8 @@ TextureImporter:
       name: Silvia_run_animation0005_1
       rect:
         serializedVersion: 2
-        x: 304
-        y: 123
+        x: 653
+        y: 47
         width: 57
         height: 33
       alignment: 0
@@ -197,8 +171,8 @@ TextureImporter:
       name: Silvia_run_animation0005_2
       rect:
         serializedVersion: 2
-        x: 344
-        y: 105
+        x: 693
+        y: 29
         width: 31
         height: 24
       alignment: 0
@@ -219,8 +193,8 @@ TextureImporter:
       name: Silvia_run_animation0005_3
       rect:
         serializedVersion: 2
-        x: 417
-        y: 108
+        x: 766
+        y: 32
         width: 34
         height: 21
       alignment: 0
@@ -241,8 +215,8 @@ TextureImporter:
       name: Silvia_run_animation0005_4
       rect:
         serializedVersion: 2
-        x: 453
-        y: 115
+        x: 802
+        y: 39
         width: 29
         height: 39
       alignment: 0
@@ -263,8 +237,8 @@ TextureImporter:
       name: Silvia_run_animation0005_5
       rect:
         serializedVersion: 2
-        x: 495
-        y: 125
+        x: 844
+        y: 49
         width: 28
         height: 21
       alignment: 0
@@ -285,8 +259,8 @@ TextureImporter:
       name: Silvia_run_animation0005_6
       rect:
         serializedVersion: 2
-        x: 519
-        y: 105
+        x: 868
+        y: 29
         width: 21
         height: 23
       alignment: 0
@@ -307,8 +281,8 @@ TextureImporter:
       name: Silvia_run_animation0005_7
       rect:
         serializedVersion: 2
-        x: 374
-        y: 90
+        x: 723
+        y: 14
         width: 35
         height: 31
       alignment: 0
@@ -329,8 +303,8 @@ TextureImporter:
       name: Silvia_run_animation0005_8
       rect:
         serializedVersion: 2
-        x: 553
-        y: 98
+        x: 902
+        y: 22
         width: 47
         height: 25
       alignment: 0
