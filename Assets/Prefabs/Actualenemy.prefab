@@ -184,15 +184,15 @@ MonoBehaviour:
   player: {fileID: 0}
   raycastOffset: 0.1
   rayDistance: 3
-  patrolSpeed: 2
-  huntSpeed: 6
+  patrolSpeed: 3
+  huntSpeed: 9
   direction: -1
   groundCheck: {fileID: 1449791129322009997}
   groundCheckDistance: 0.1
   wallRaycastCheckDistance: 0.7
   jumpRayCheckDistance: 1.5
   detectionZone: {fileID: 5659530611540626577}
-  outerDetectionRadius: 7
+  outerDetectionRadius: 9
   eyePosition: {fileID: 6114105042749489441}
   jumpForce: 8
   playerBelowOffset: 0.5
