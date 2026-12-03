@@ -42,5 +42,11 @@ public class Health : MonoBehaviour
     void Update()
     {
         invFrame -= Time.deltaTime;
+        
+        if (health <= 0)
+        {
+            health = 0;
+            Application.Quit();
+        }
     }
 }
