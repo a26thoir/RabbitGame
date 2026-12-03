@@ -9,6 +9,9 @@ public class OutOfBounds : MonoBehaviour
     [SerializeField]
     private Health health;
 
+    [SerializeField]
+    private GameObject blood;
+
 
     private void Awake()
     {
@@ -34,6 +37,19 @@ public class OutOfBounds : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             Debug.Log("Player is going to respawn");
+            GameObject bloody = Instantiate(blood, player.transform.position, Quaternion.identity);
+            
+            ParticleSystem bloodparticle = bloody.GetComponentInChildren<ParticleSystem>();
+            
+            Debug.Log(bloody.transform.position);
+            Debug.Log(player.transform.position);
+            
+            bloody.gameObject.GetComponent<AudioSource>().Play();
+            
+            bloodparticle.Play();
+            
+            Destroy(bloody, 10);
+            
             health.OnDamage();
         }
         

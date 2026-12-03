@@ -40,11 +40,11 @@ public class EnemyDetection : MonoBehaviour
 
     [FormerlySerializedAs("test")] [SerializeField] private Transform eyePosition;
 
-    private Collider2D currenthitbox;
+    //private Collider2D currenthitbox;
 
-    private Collider2D idleHitBox;
+    //private Collider2D idleHitBox;
 
-    private Collider2D runHitBox;
+    //private Collider2D runHitBox;
 
     [SerializeField] private float jumpForce = 2.0f;
 
@@ -94,7 +94,7 @@ public class EnemyDetection : MonoBehaviour
 
         currentstate = EnemyStates.Patrol;
 
-        foreach (var detectBox in player.GetComponentsInChildren<Collider2D>(true))
+        /*foreach (var detectBox in player.GetComponentsInChildren<Collider2D>(true))
         {
             if (detectBox.name == "IdleBox")
             {
@@ -104,7 +104,7 @@ public class EnemyDetection : MonoBehaviour
             {
                 runHitBox = detectBox;
             }
-        }
+        }*/
     }
 
     private void Move(float speed)
@@ -392,7 +392,7 @@ public class EnemyDetection : MonoBehaviour
     void Update()
     {
 
-        currenthitbox = runHitBox.isActiveAndEnabled ? runHitBox : idleHitBox;
+        //currenthitbox = runHitBox.isActiveAndEnabled ? runHitBox : idleHitBox;
         
         Vector3 scale = transform.localScale;
 
