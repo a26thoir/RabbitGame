@@ -471,17 +471,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 663698334385876202, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: groundLayer.m_Bits
-      value: 64
-      objectReference: {fileID: 0}
     - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Name
       value: PlayerObject
-      objectReference: {fileID: 0}
-    - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_TagString
-      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5392712508681063218, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -522,10 +514,6 @@ PrefabInstance:
     - target: {fileID: 5392712508681063218, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5911616257715261777, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_TagString
-      value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

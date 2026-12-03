@@ -209,7 +209,7 @@ GameObject:
   - component: {fileID: 5392712508681063218}
   m_Layer: 0
   m_Name: PlayerObject
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -513,7 +513,7 @@ GameObject:
   - component: {fileID: 9138076000900007240}
   m_Layer: 0
   m_Name: PlayerCharacter
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -609,7 +609,7 @@ CapsuleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -821,7 +821,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 243
+    m_Bits: 64
   animator: {fileID: 0}
   jumpAudioSource: {fileID: 1620594551421287303}
   wallBounceAudioSource: {fileID: 3605722046874399611}
