@@ -1,0 +1,46 @@
+using UnityEngine;
+
+public class Health : MonoBehaviour
+{
+
+    [SerializeField] public int health = 3;
+    
+    public Vector3 respawnPoint;
+
+    [SerializeField] private float invFrame = 0.5f;
+
+    void Awake()
+    {
+        {
+            respawnPoint = transform.position;
+        }
+    }
+
+    public void OnDamage()
+    {
+        if (invFrame <= 0)
+        {
+            health--;
+            transform.position = respawnPoint;
+        }
+    }
+
+
+    public void AddHealth(int amount)
+    {
+        health += amount;
+    }
+    
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        invFrame -= Time.deltaTime;
+    }
+}
