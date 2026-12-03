@@ -140,6 +140,8 @@ public class PlayerMovementScript : MonoBehaviour
         }
         
         animator.SetBool("Running",running);
+        
+        //mainCamera.transform.position = Vector3.Lerp(mainCamera.transform.position,)
     }
 
     private void FixedUpdate()

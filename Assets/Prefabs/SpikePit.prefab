@@ -423,7 +423,7 @@ GameObject:
   - component: {fileID: 2500894672932802020}
   - component: {fileID: 9033089984633740131}
   - component: {fileID: 838028644594833734}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Square (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
