@@ -37,13 +37,14 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private CapsuleCollider2D groundCollider;
     [SerializeField] private CapsuleCollider2D wallCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private LayerMask groundLayer = ~0;
+    [SerializeField] private LayerMask groundLayer = 6;
     [SerializeField] private Animator animator;
     
     [Header("Audio Sources")]
     [SerializeField] private AudioSource jumpAudioSource;
     [SerializeField] private AudioSource wallBounceAudioSource;
     [SerializeField] private AudioSource dashAudioSource;
+    [SerializeField] private AudioSource footstepAudioSource;
     
     [Header("Movement Values")]
     [SerializeField] private float maxSprintSpeed = 20f;
@@ -62,6 +63,7 @@ public class PlayerMovementScript : MonoBehaviour
     {
         {"dashDur",0f},
         {"dashCD",0f},
+        //{"stepSoundDebounce",0f}
     };
     
     // Constructor
@@ -302,6 +304,13 @@ public class PlayerMovementScript : MonoBehaviour
     private bool isGrounded()
     {
         return groundCollider.IsTouchingLayers(groundLayer);
+        /*Vector2 rayOrigin = transform.position;}
+        Vector2 rayDir = Vector2.down;
+
+        RaycastHit2D groundRay = Physics2D.Raycast(rayOrigin, rayDir, 1,groundLayer);
+
+        return (groundRay.collider);
+        */
     }
 
     // Checks collision with wall
@@ -363,6 +372,16 @@ public class PlayerMovementScript : MonoBehaviour
 
             verticalVelocity.y = math.clamp(verticalVelocity.y + (Physics2D.gravity.y * deceleration * Time.deltaTime),-25f,50);
             
+        }
+    }
+
+    public void onFootstep()
+    {
+        if (grounded)
+        {
+            footstepAudioSource.pitch = math.abs(horizontalVelocity.x) / 8;
+                    
+            footstepAudioSource.Play();
         }
     }
 
