@@ -39,6 +39,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private LayerMask groundLayer = 6;
     [SerializeField] private Animator animator;
+    [SerializeField] private Camera mainCamera;
     
     [Header("Audio Sources")]
     [SerializeField] private AudioSource jumpAudioSource;
