@@ -14,7 +14,7 @@ public class OutOfBounds : MonoBehaviour
     {
         if (player == null)
         {
-            player = GameObject.FindGameObjectWithTag("Player");
+            player = GameObject.Find("PlayerCharacter");
         }
 
         if (health == null)

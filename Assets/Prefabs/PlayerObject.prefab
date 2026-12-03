@@ -511,6 +511,8 @@ GameObject:
   - component: {fileID: 1565070378660556545}
   - component: {fileID: 663698334385876202}
   - component: {fileID: 9138076000900007240}
+  - component: {fileID: 8222763914919427576}
+  - component: {fileID: 6470029108065718949}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Player
@@ -859,6 +861,34 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8222763914919427576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5911616257715261777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ab7f2220635024c8f4242e82620811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  health: 3
+  respawnPoint: {x: 0, y: 0, z: 0}
+  invFrame: 0.5
+--- !u!114 &6470029108065718949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5911616257715261777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bf0331d164250a479c2e2a17e1be9cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RespawnOnDamage
+  health: {fileID: 8222763914919427576}
 --- !u!1 &6285025815696300882
 GameObject:
   m_ObjectHideFlags: 0
