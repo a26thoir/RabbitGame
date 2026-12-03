@@ -44,6 +44,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private AudioSource jumpAudioSource;
     [SerializeField] private AudioSource wallBounceAudioSource;
     [SerializeField] private AudioSource dashAudioSource;
+    [SerializeField] private AudioSource footstepAudioSource;
     
     [Header("Movement Values")]
     [SerializeField] private float maxSprintSpeed = 20f;
@@ -62,6 +63,7 @@ public class PlayerMovementScript : MonoBehaviour
     {
         {"dashDur",0f},
         {"dashCD",0f},
+        //{"stepSoundDebounce",0f}
     };
     
     // Constructor
@@ -363,6 +365,16 @@ public class PlayerMovementScript : MonoBehaviour
 
             verticalVelocity.y = math.clamp(verticalVelocity.y + (Physics2D.gravity.y * deceleration * Time.deltaTime),-25f,50);
             
+        }
+    }
+
+    public void onFootstep()
+    {
+        if (grounded)
+        {
+            footstepAudioSource.pitch = math.abs(horizontalVelocity.x) / 8;
+                    
+            footstepAudioSource.Play();
         }
     }
 
