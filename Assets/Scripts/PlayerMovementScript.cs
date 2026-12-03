@@ -37,7 +37,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private CapsuleCollider2D groundCollider;
     [SerializeField] private CapsuleCollider2D wallCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private LayerMask groundLayer = ~0;
+    [SerializeField] private LayerMask groundLayer = 6;
     [SerializeField] private Animator animator;
     
     [Header("Audio Sources")]
@@ -304,6 +304,13 @@ public class PlayerMovementScript : MonoBehaviour
     private bool isGrounded()
     {
         return groundCollider.IsTouchingLayers(groundLayer);
+        /*Vector2 rayOrigin = transform.position;}
+        Vector2 rayDir = Vector2.down;
+
+        RaycastHit2D groundRay = Physics2D.Raycast(rayOrigin, rayDir, 1,groundLayer);
+
+        return (groundRay.collider);
+        */
     }
 
     // Checks collision with wall
