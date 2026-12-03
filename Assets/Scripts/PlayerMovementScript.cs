@@ -38,6 +38,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private CapsuleCollider2D wallCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private LayerMask groundLayer = ~0;
+    [SerializeField] private Animator animator;
     
     [Header("Audio Sources")]
     [SerializeField] private AudioSource jumpAudioSource;
@@ -72,6 +73,7 @@ public class PlayerMovementScript : MonoBehaviour
         rigidbody = GetComponent<Rigidbody2D>();
         transform = GetComponent<Transform>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
         
         rigidbody.gravityScale = 0f;
         controlEnabled = true;
@@ -91,6 +93,8 @@ public class PlayerMovementScript : MonoBehaviour
         {
             horizAnimationVelocity = horizontalVelocity;
         }
+
+        bool running = inputDirection.x != 0;
         
         if (horizAnimationVelocity.x > 0)
         {
@@ -100,6 +104,39 @@ public class PlayerMovementScript : MonoBehaviour
         {
             spriteRenderer.flipX = false;
         }
+
+
+
+
+        if (grounded)
+        {
+            
+            if (running)
+            {
+                animator.speed = math.abs(horizontalVelocity.x) / 8;
+            }
+            else
+            {
+                animator.speed = 1f;
+            }
+        }
+        else
+        {
+
+            if (verticalVelocity.y > 0)
+            {
+                animator.speed = 0f;
+                animator.Play("Running", 0, 0.35f);
+            }
+            else
+            {
+                animator.speed = 0f;
+                animator.Play("Running", 0, 0.5f);
+            }
+                
+        }
+        
+        animator.SetBool("Running",running);
     }
 
     private void FixedUpdate()
@@ -133,13 +170,14 @@ public class PlayerMovementScript : MonoBehaviour
             }
         }
         
-        if (math.abs(lastPos.x - transform.position.x) <= 0 && touchingWall && horizontalVelocity.x != 0)
+        if (math.abs(lastPos.x - transform.position.x) <= 0.1f && touchingWall && horizontalVelocity.x != 0)
         {
-            horizontalVelocity.x = 0;
+            horizontalVelocity.x = inputDirection.normalized.x;
         }
-        if (math.abs(lastPos.y - transform.position.y) <= 0 && grounded && verticalVelocity.y != 0)
+        if (math.abs(lastPos.y - transform.position.y) <= 0.1f && !grounded && verticalVelocity.y > 0)
         {
             verticalVelocity.y = 0;
+            jumping = false;
         }
         
         if (touchingWall && !hasBouncedOnWall)
