@@ -1126,26 +1126,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 663698334385876202, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: mainCamera
-      value: 
-      objectReference: {fileID: 1595533725}
-    - target: {fileID: 703410733742887941, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -70
-      objectReference: {fileID: 0}
-    - target: {fileID: 1226581619709462926, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: orthographic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1226581619709462926, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: field of view
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 1226581619709462926, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: near clip plane
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Name
       value: PlayerObject
@@ -9456,11 +9436,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
---- !u!20 &1595533725 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 1226581619709462926, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-  m_PrefabInstance: {fileID: 225765386}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1617213854
 GameObject:
   m_ObjectHideFlags: 0
