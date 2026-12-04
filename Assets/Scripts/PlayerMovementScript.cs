@@ -113,7 +113,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         if (grounded)
         {
-            
+            animator.SetBool("Airborne",false);
             if (running)
             {
                 animator.speed = math.abs(horizontalVelocity.x) / 8;
@@ -125,18 +125,27 @@ public class PlayerMovementScript : MonoBehaviour
         }
         else
         {
-
-            if (verticalVelocity.y > 0)
+            animator.SetBool("Airborne",true);
+            animator.speed = 0f;
+            
+            
+            if (sprinting)
             {
-                animator.speed = 0f;
-                animator.Play("Running", 0, 0.35f);
+                if (verticalVelocity.y > 0)
+                {
+                    animator.Play("Running", 0, 0.35f);
+                }
+                else
+                {
+                    animator.Play("Running", 0, 0.5f);
+                }
             }
             else
             {
-                animator.speed = 0f;
-                animator.Play("Running", 0, 0.5f);
+                float verticalClamp = math.pow(math.clamp(verticalVelocity.y * -1f,-jumpForce,jumpForce),1);
+                float verticalPercent = (verticalClamp + jumpForce) / (jumpForce * 2);
+                animator.Play("Jumping",0,verticalPercent);
             }
-                
         }
         
         animator.SetBool("Running",running);
