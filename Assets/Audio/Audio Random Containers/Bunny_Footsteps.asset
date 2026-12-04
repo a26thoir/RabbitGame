@@ -1,55 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1233149941 &-6718307652908352828
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Foley_Bunny_Steps_01_{-6718307652908352828}
-  m_AudioClip: {fileID: 8300000, guid: 6c212b5d2706cb04d8632c6d6d3da546, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &-3971367072579671345
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Foley_Bunny_Footsteps_With_Animation_02_{-3971367072579671345}
-  m_AudioClip: {fileID: 8300000, guid: bca7faeae67fa9b40bb6609e731002e2, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &-405591815563144425
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Foley_Bunny_New_02_{-405591815563144425}
-  m_AudioClip: {fileID: 8300000, guid: d8e7c68dcc9ec62459d2113b40c16621, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &5038764065794343721
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Foley_Bunny_Footsteps_With_Animation_01_{5038764065794343721}
-  m_AudioClip: {fileID: 8300000, guid: 3bc617f403b55be4493fb60470865dd6, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
---- !u!1233149941 &5502331724505320505
-AudioContainerElement:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Foley_Bunny_Footsteps_With_Animation_04_{5502331724505320505}
-  m_AudioClip: {fileID: 8300000, guid: 823bec5c351906c4dadf6b1fd4a61d68, type: 3}
-  m_Volume: 0
-  m_Enabled: 1
 --- !u!1307931743 &6418180475301049370
 AudioRandomContainer:
   m_ObjectHideFlags: 0
@@ -58,20 +8,16 @@ AudioRandomContainer:
   m_PrefabAsset: {fileID: 0}
   m_Name: Bunny_Footsteps
   m_Volume: 0
-  m_Pitch: -230
+  m_Pitch: -469
   m_AutomaticTriggerTime: 0
   m_LoopCount: 1
   m_VolumeRandomizationRange: {x: -2.2535324, y: 0}
-  m_PitchRandomizationRange: {x: -219.71822, y: 0}
+  m_PitchRandomizationRange: {x: -270.42227, y: 202.81647}
   m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
   m_LoopCountRandomizationRange: {x: 0, y: 0}
   m_Elements:
-  - {fileID: -6718307652908352828}
-  - {fileID: 5038764065794343721}
-  - {fileID: -3971367072579671345}
-  - {fileID: 5502331724505320505}
-  - {fileID: -405591815563144425}
-  m_AvoidRepeatingLast: 2
+  - {fileID: 8037703697953246681}
+  m_AvoidRepeatingLast: 0
   m_PlaybackMode: 2
   m_TriggerMode: 0
   m_AutomaticTriggerMode: 1
@@ -80,3 +26,13 @@ AudioRandomContainer:
   m_PitchRandomizationEnabled: 1
   m_AutomaticTriggerTimeRandomizationEnabled: 0
   m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &8037703697953246681
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Bunny_Shortsteps_Grass_02_{8037703697953246681}
+  m_AudioClip: {fileID: 8300000, guid: facbd6fb1be4893458902bcf5c3f42b9, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
