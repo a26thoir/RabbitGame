@@ -242,6 +242,7 @@ public class PlayerMovementScript : MonoBehaviour
         {
             maxSpeed = dashSpeed;
         }
+        
         else if (sprinting)
         {
             if (jumping)
@@ -261,6 +262,7 @@ public class PlayerMovementScript : MonoBehaviour
             horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSprintSpeed, Time.deltaTime);
             lastInputX = horizontalVelocity.x;
         }
+        
         else if (inputDirection.x != 0) // If player moves horizontally, calculates and applies speed
         {
             timeSinceMoveInput = 0;
@@ -272,8 +274,9 @@ public class PlayerMovementScript : MonoBehaviour
             horizontalVelocity =
                 Vector2.ClampMagnitude(horizontalVelocity + (walkAcceleration * Time.deltaTime * inputDirection),
                     maxSpeed);
-            lastInputX = horizontalVelocity.x;
+            lastInputX = horizontalVelocity.x; 
         }
+        
         else // If no horizontal player input is detected, velocity/ movement is decelerated
         {
             timeSinceMoveInput += Time.deltaTime;
@@ -290,14 +293,13 @@ public class PlayerMovementScript : MonoBehaviour
                 decel *= decel;
             }
 
-            horizontalVelocity.x = lastInputX * math.pow(decel, timeSinceMoveInput * 2);
+            horizontalVelocity.x = lastInputX * math.pow(decel, timeSinceMoveInput * 2); 
 
             if (horizontalVelocity.magnitude < initalSpeed / 1.5)
             {
                 horizontalVelocity = Vector2.zero;
             }
-
-
+            
         }
 
 
