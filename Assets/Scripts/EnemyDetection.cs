@@ -167,6 +167,44 @@ public class EnemyDetection : MonoBehaviour
     {
         RaycastPlayer(other);
     }
+
+    void FollowPlayerDirection()
+    {
+        if (Vector3.Distance(player.transform.position, transform.position) <= outerDetectionRadius
+            && detectionholdupTime <= 0)
+        {
+            if (playerDetected)
+            {
+                if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
+                {
+                    if (lastKnownPosition.x > transform.position.x)
+                        direction = 1;
+                    else if (lastKnownPosition.x < transform.position.x)
+                        direction = -1;
+                }
+            }
+            else
+            {
+                if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
+                {
+                    if (lastKnownPosition.x > transform.position.x)
+                        direction = 1;
+                    else if (lastKnownPosition.x < transform.position.x)
+                        direction = -1;
+                }
+            }
+        }
+        else if (detectionholdupTime <= 0)
+        {
+            if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && (!isJumping && isGrounded))
+            {
+                if (lastKnownPosition.x > transform.position.x)
+                    direction = 1;
+                else if (lastKnownPosition.x < transform.position.x)
+                    direction = -1;
+            }
+        }
+    }
     
     
     private void Detect()
@@ -192,13 +230,7 @@ public class EnemyDetection : MonoBehaviour
                 
                 lastKnownPosition = player.transform.position;
                 
-                if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
-                {
-                    if (lastKnownPosition.x > transform.position.x)
-                        direction = 1;
-                    else if (lastKnownPosition.x < transform.position.x)
-                        direction = -1;
-                }
+                
                 
                 Move(huntSpeed);
 
@@ -208,13 +240,7 @@ public class EnemyDetection : MonoBehaviour
             }
             else
             {
-                if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
-                {
-                    if (lastKnownPosition.x > transform.position.x)
-                        direction = 1;
-                    else if (lastKnownPosition.x < transform.position.x)
-                        direction = -1;
-                }
+                
                 
                 if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
                 {
@@ -232,13 +258,7 @@ public class EnemyDetection : MonoBehaviour
         }
         else if (detectionholdupTime <= 0)
         {
-            if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && (!isJumping && isGrounded))
-            {
-                if (lastKnownPosition.x > transform.position.x)
-                    direction = 1;
-                else if (lastKnownPosition.x < transform.position.x)
-                    direction = -1;
-            }
+            
 
             if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
             {
@@ -315,13 +335,7 @@ public class EnemyDetection : MonoBehaviour
         isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance,
             LayerMask.GetMask("Ground"));
         
-        Vector3 scale = transform.localScale;
-
-        if (MathF.Sign(scale.x) == direction)
-        {
-            scale.x *= -1;
-            transform.localScale = scale;
-        }
+        
 
         if (patrolRaycast)
         {
@@ -367,6 +381,8 @@ public class EnemyDetection : MonoBehaviour
                 playerDetected = false;
             }
         }
+        
+        FollowPlayerDirection();
         
         if (isGrounded)
         {
@@ -429,7 +445,13 @@ public class EnemyDetection : MonoBehaviour
 
         //currenthitbox = runHitBox.isActiveAndEnabled ? runHitBox : idleHitBox;
         
-        
+        Vector3 scale = transform.localScale;
+
+        if (MathF.Sign(scale.x) == direction)
+        {
+            scale.x *= -1;
+            transform.localScale = scale;
+        }
         
         // Statecheck of the enemy, easy to add new functions and states
         switch (currentstate)
