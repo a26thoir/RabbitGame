@@ -85,6 +85,12 @@ public class EnemyDetection : MonoBehaviour
     private bool changeDirection;
 
     private bool jumpCheckActive;
+
+    private readonly float coyoteTimer = 0.2f;
+
+    private float coyoteCounter;
+    
+    
     
 
     void Start()
@@ -161,6 +167,44 @@ public class EnemyDetection : MonoBehaviour
     {
         RaycastPlayer(other);
     }
+
+    void FollowPlayerDirection()
+    {
+        if (Vector3.Distance(player.transform.position, transform.position) <= outerDetectionRadius
+            && detectionholdupTime <= 0)
+        {
+            if (playerDetected)
+            {
+                if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
+                {
+                    if (lastKnownPosition.x > transform.position.x)
+                        direction = 1;
+                    else if (lastKnownPosition.x < transform.position.x)
+                        direction = -1;
+                }
+            }
+            else
+            {
+                if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
+                {
+                    if (lastKnownPosition.x > transform.position.x)
+                        direction = 1;
+                    else if (lastKnownPosition.x < transform.position.x)
+                        direction = -1;
+                }
+            }
+        }
+        else if (detectionholdupTime <= 0)
+        {
+            if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && (!isJumping && isGrounded))
+            {
+                if (lastKnownPosition.x > transform.position.x)
+                    direction = 1;
+                else if (lastKnownPosition.x < transform.position.x)
+                    direction = -1;
+            }
+        }
+    }
     
     
     private void Detect()
@@ -186,10 +230,7 @@ public class EnemyDetection : MonoBehaviour
                 
                 lastKnownPosition = player.transform.position;
                 
-                if (player.transform.position.x > transform.position.x)
-                    direction = 1;
-                else if (player.transform.position.x < transform.position.x)
-                    direction = -1;
+                
                 
                 Move(huntSpeed);
 
@@ -199,17 +240,14 @@ public class EnemyDetection : MonoBehaviour
             }
             else
             {
-                if (lastKnownPosition.x > transform.position.x)
-                    direction = 1;
-                else if (lastKnownPosition.x < transform.position.x)
-                    direction = -1;
                 
-                if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.1f)
+                
+                if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
                 {
                     Move(huntSpeed);
                     jumpCheckActive = true;
                 }
-                else
+                else if (!isJumping && isGrounded)
                 {
                     Move(0);
                     jumpCheckActive = false;
@@ -220,17 +258,14 @@ public class EnemyDetection : MonoBehaviour
         }
         else if (detectionholdupTime <= 0)
         {
-            if (lastKnownPosition.x > transform.position.x)
-                direction = 1;
-            else if (lastKnownPosition.x < transform.position.x)
-                direction = -1;
+            
 
-            if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.1f)
+            if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
             {
                 Move(huntSpeed);
                 jumpCheckActive = true;
             }
-            else
+            else if (!isJumping && isGrounded)
             {
                 Move(0);
                 jumpCheckActive = false;
@@ -242,13 +277,17 @@ public class EnemyDetection : MonoBehaviour
         {
             jumpCheckActive = false;
             playerRaycast = false;
-            Debug.Log("not detected");
-            ChangeState(EnemyStates.Idle);
-            spotted = false;
-            detectionholdupTime = 1.0f;
-            huntTime = 2.0f;
+            
+            
+            if (isGrounded && !isJumping)
+            {
+                Debug.Log("not detected");
+                ChangeState(EnemyStates.Idle);
+                spotted = false;
+                detectionholdupTime = 1.0f;
+                huntTime = 2.0f;
+            }
         }
-        
     }
     
     
@@ -295,6 +334,8 @@ public class EnemyDetection : MonoBehaviour
     {
         isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance,
             LayerMask.GetMask("Ground"));
+        
+        
 
         if (patrolRaycast)
         {
@@ -340,8 +381,17 @@ public class EnemyDetection : MonoBehaviour
                 playerDetected = false;
             }
         }
+        
+        FollowPlayerDirection();
+        
+        if (isGrounded)
+        {
+            isJumping = false;
+            coyoteCounter = coyoteTimer;
+        }
+        else coyoteCounter -= Time.deltaTime;
 
-        if (jumpCheckActive)
+        if (jumpCheckActive && !isJumping && isGrounded)
         {
             Vector2 rayOrigin = (Vector2)transform.position + new Vector2(direction * raycastOffset, 0.3f);
 
@@ -365,18 +415,11 @@ public class EnemyDetection : MonoBehaviour
 
         if (wasPlayerBelow) shouldJump = false;
         
-        if (isGrounded)
-        {
-            isJumping = false;
-        }
-
-
         enemyBody.linearVelocity = !shouldStop
             ? new Vector2(direction * currentspeed, enemyBody.linearVelocityY)
             : new Vector2(0, enemyBody.linearVelocity.y);
         
-        
-        if (shouldJump && isGrounded && !isJumping)
+        if (shouldJump && isGrounded && !isJumping && coyoteCounter > 0f)
         {
             enemyBody.AddForce(
                 Vector2.up * jumpForce,
@@ -385,12 +428,20 @@ public class EnemyDetection : MonoBehaviour
 
             isJumping = true;
             shouldJump = false;
+            coyoteCounter = 0f;
         }
+        
+        
+        
     }
 
     // Update is called once per frame
     void Update()
     {
+        
+        
+        
+        
 
         //currenthitbox = runHitBox.isActiveAndEnabled ? runHitBox : idleHitBox;
         
