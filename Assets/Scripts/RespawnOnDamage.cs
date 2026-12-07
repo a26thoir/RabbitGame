@@ -1,11 +1,13 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class RespawnOnDamage : MonoBehaviour
 {
     private GameObject player;
-    
-    private Collider2D respawnHitbox;
+    [SerializeField] private GameObject pointOverwrite;
+
+    [SerializeField] private Collider2D[] colliders;
     
     public Health health;
 
@@ -16,15 +18,13 @@ public class RespawnOnDamage : MonoBehaviour
         {
             player = GameObject.FindGameObjectWithTag("Player");
         }
+
+        if (pointOverwrite == null)
+        {
+            pointOverwrite = GameObject.Find("PointOverwrite");
+        }
         
-        if (respawnHitbox == null && GetComponent<Collider2D>() != null)
-        {
-            respawnHitbox = GetComponent<Collider2D>();
-        }
-        else if (respawnHitbox == null && GetComponent<Collider2D>() == null)
-        {
-            gameObject.AddComponent<BoxCollider2D>();
-        }
+        colliders = GetComponents<Collider2D>();
         if (health == null && player.GetComponentInChildren<Health>() != null)
         {
             health = player.GetComponentInChildren<Health>();
@@ -33,17 +33,22 @@ public class RespawnOnDamage : MonoBehaviour
         {
             player.gameObject.AddComponent<Health>();
         }
+
+        foreach (Collider2D colliderBox in colliders)
+        {
+            colliderBox.isTrigger = true;
+        }
     }
-
-
+    
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            health.respawnPoint = respawnHitbox.transform.position;
+            health.respawnPoint = pointOverwrite.transform.position;
             Debug.Log("this is a new respawn point" + health.respawnPoint);
         }
     }
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
