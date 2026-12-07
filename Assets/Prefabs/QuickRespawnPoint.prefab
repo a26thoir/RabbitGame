@@ -92,6 +92,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf0331d164250a479c2e2a17e1be9cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnOnDamage
+  pointOverwrite: {fileID: 2099492985752608483}
   colliders: []
   health: {fileID: 0}
 --- !u!1 &3791789671409030481

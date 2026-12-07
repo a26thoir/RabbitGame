@@ -5,7 +5,7 @@ using UnityEngine;
 public class RespawnOnDamage : MonoBehaviour
 {
     private GameObject player;
-    [SerializeField] private GameObject pointOverwrite;
+    [SerializeField] private Transform pointOverwrite;
 
     [SerializeField] private Collider2D[] colliders;
     
@@ -21,7 +21,7 @@ public class RespawnOnDamage : MonoBehaviour
 
         if (pointOverwrite == null)
         {
-            pointOverwrite = GameObject.Find("PointOverwrite");
+            pointOverwrite = GetComponentInChildren<Transform>();
         }
         
         colliders = GetComponents<Collider2D>();
@@ -44,7 +44,7 @@ public class RespawnOnDamage : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            health.respawnPoint = pointOverwrite.transform.position;
+            health.respawnPoint = pointOverwrite.position;
             Debug.Log("this is a new respawn point" + health.respawnPoint);
         }
     }
