@@ -444,7 +444,6 @@ GameObject:
   - component: {fileID: 8359625725272561084}
   - component: {fileID: 9138076000900007240}
   - component: {fileID: 8222763914919427576}
-  - component: {fileID: 6470029108065718949}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Player
@@ -765,7 +764,7 @@ MonoBehaviour:
   groundedDeceleration: 0.05
   aerialDeceleration: 0.3
   dashSpeed: 25
-  dashDuration: 0.1
+  dashDuration: 0.12
   dashCooldown: 0.6
 --- !u!114 &8359625725272561084
 MonoBehaviour:
@@ -823,19 +822,6 @@ MonoBehaviour:
   health: 3
   respawnPoint: {x: 0, y: 0, z: 0}
   invFrame: 0.5
---- !u!114 &6470029108065718949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5911616257715261777}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bf0331d164250a479c2e2a17e1be9cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RespawnOnDamage
-  health: {fileID: 8222763914919427576}
 --- !u!1 &6842561604427773856
 GameObject:
   m_ObjectHideFlags: 0
