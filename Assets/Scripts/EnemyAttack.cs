@@ -16,6 +16,12 @@ public class EnemyAttack : MonoBehaviour
     
     [SerializeField] AudioSource hurtSound;
 
+    [SerializeField] private float attackCooldown = 1.5f;
+
+    [SerializeField] private GameObject playerDamageZone;
+
+    private float attackCooldownTimer;
+
 
     private void Awake()
     {   
@@ -49,12 +55,18 @@ public class EnemyAttack : MonoBehaviour
         }
     }
 
-    public void TryAttack()
+    public void TryAttackPlayer()
     {
-        animator.SetTrigger("Attack");
+        if(attackCooldownTimer <= 0) 
+            animator.SetTrigger("Attack");
     }
 
-    public void OnHit(int damage)
+    public void DoAttackPlayer()
+    {
+        
+    }
+
+    void PlayerOnHit(int damage)
     {
         //Insert HurtSFX
         //Insert HurtParticleSpawn
@@ -71,5 +83,6 @@ public class EnemyAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        attackCooldownTimer -= Time.deltaTime;
     }
 }
