@@ -1,74 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2498070696745518277
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8544166432826007672}
-  - component: {fileID: 9171181842330653706}
-  m_Layer: 0
-  m_Name: WallCollider
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8544166432826007672
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2498070696745518277}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3295356707099418601}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &9171181842330653706
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2498070696745518277}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.05, y: -0.3}
-  m_Size: {x: 1.5, y: 0.5}
-  m_Direction: 1
 --- !u!1 &2757071318087426075
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,6 +441,7 @@ GameObject:
   - component: {fileID: 2796002295747005404}
   - component: {fileID: 1565070378660556545}
   - component: {fileID: 663698334385876202}
+  - component: {fileID: 8359625725272561084}
   - component: {fileID: 9138076000900007240}
   - component: {fileID: 8222763914919427576}
   - component: {fileID: 6470029108065718949}
@@ -534,8 +466,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 703410733742887941}
-  - {fileID: 9016599855445972347}
-  - {fileID: 8544166432826007672}
   - {fileID: 998711861694448885}
   m_Father: {fileID: 5392712508681063218}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -818,12 +748,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementScript
   rigidbody: {fileID: 0}
   transform: {fileID: 0}
-  groundCollider: {fileID: 8770628840037530201}
-  wallCollider: {fileID: 9171181842330653706}
+  gravityScript: {fileID: 0}
   spriteRenderer: {fileID: 0}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
   animator: {fileID: 0}
   mainCamera: {fileID: 1226581619709462926}
   jumpAudioSource: {fileID: 1620594551421287303}
@@ -840,6 +766,25 @@ MonoBehaviour:
   dashSpeed: 28.5
   dashDuration: 0.15
   dashCooldown: 0.6
+--- !u!114 &8359625725272561084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5911616257715261777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb9269be62bc9dc4cab5f31d8823bdac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityScript
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  hipHeight: -1
+  characterWidth: 2.5
+  coyoteTimeDuration: 0.15
+  characterCollider: {fileID: 0}
 --- !u!95 &9138076000900007240
 Animator:
   serializedVersion: 7
@@ -890,75 +835,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnOnDamage
   health: {fileID: 8222763914919427576}
---- !u!1 &6285025815696300882
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 9016599855445972347}
-  - component: {fileID: 8770628840037530201}
-  m_Layer: 0
-  m_Name: GroundChecker
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &9016599855445972347
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6285025815696300882}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3295356707099418601}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &8770628840037530201
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6285025815696300882}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.16560268, y: -0.85}
-  m_Size: {x: 0.9456085, y: 0.489608}
-  m_Direction: 1
 --- !u!1 &6842561604427773856
 GameObject:
   m_ObjectHideFlags: 0
