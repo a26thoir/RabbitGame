@@ -50,7 +50,7 @@ public class OutOfBounds : MonoBehaviour
             
             Destroy(bloody, 10);
             
-            health.OnDamage();
+            health.OnDamage(1);
         }
         
     }
