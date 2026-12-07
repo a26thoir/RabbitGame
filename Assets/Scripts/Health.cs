@@ -16,11 +16,21 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void OnDamage()
+    public void OnDamage(int amount)
+    {
+        if (invFrame <= 0)
+        {
+            health -= amount;
+            invFrame = 0.5f;
+        }
+    }
+
+    public void OutofBounds()
     {
         if (invFrame <= 0)
         {
             health--;
+            invFrame = 0.5f;
             transform.position = respawnPoint;
         }
     }

@@ -1,10 +1,19 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 
 public class EnemyDetection : MonoBehaviour
 {
+    
+    private enum EnemyStates
+    {
+        Idle,
+        Patrol,
+        Detect,
+        Attack
+    }
     
     [Tooltip("This is where you insert the player/object you want detected")] [SerializeField]
     private GameObject player;
@@ -23,6 +32,8 @@ public class EnemyDetection : MonoBehaviour
 
     [Tooltip("Insert which way the sprite is facing at default (-1 = left, 1 = right) NEVER 0")] [SerializeField]
     private int direction;
+    
+    private Vector2 directionVector;
 
     [SerializeField] private Transform groundCheck;
 
@@ -89,6 +100,8 @@ public class EnemyDetection : MonoBehaviour
     private readonly float coyoteTimer = 0.2f;
 
     private float coyoteCounter;
+
+    private readonly float attackDistance = 1.0f;
     
     
     
@@ -148,6 +161,14 @@ public class EnemyDetection : MonoBehaviour
         }
     }
 
+    void TryAttackPlayer()
+    {
+        if (Vector3.Distance(player.transform.position, transform.position) <= attackDistance)
+        {
+            Move(0);
+        }
+    }
+
 
     private void ChangeState(EnemyStates nextState)
     {
@@ -177,20 +198,16 @@ public class EnemyDetection : MonoBehaviour
             {
                 if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
                 {
-                    if (lastKnownPosition.x > transform.position.x)
-                        direction = 1;
-                    else if (lastKnownPosition.x < transform.position.x)
-                        direction = -1;
+                    directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
+                    direction = directionVector.x > 0 ? 1 : -1;
                 }
             }
             else
             {
                 if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isJumping && isGrounded)
                 {
-                    if (lastKnownPosition.x > transform.position.x)
-                        direction = 1;
-                    else if (lastKnownPosition.x < transform.position.x)
-                        direction = -1;
+                    directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
+                    direction = directionVector.x > 0 ? 1 : -1;
                 }
             }
         }
@@ -198,10 +215,8 @@ public class EnemyDetection : MonoBehaviour
         {
             if (MathF.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && (!isJumping && isGrounded))
             {
-                if (lastKnownPosition.x > transform.position.x)
-                    direction = 1;
-                else if (lastKnownPosition.x < transform.position.x)
-                    direction = -1;
+                directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
+                direction = directionVector.x > 0 ? 1 : -1;
             }
         }
     }
@@ -230,8 +245,6 @@ public class EnemyDetection : MonoBehaviour
                 
                 lastKnownPosition = player.transform.position;
                 
-                
-                
                 Move(huntSpeed);
 
                 jumpCheckActive = true;
@@ -240,7 +253,6 @@ public class EnemyDetection : MonoBehaviour
             }
             else
             {
-                
                 
                 if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
                 {
@@ -258,9 +270,7 @@ public class EnemyDetection : MonoBehaviour
         }
         else if (detectionholdupTime <= 0)
         {
-            
-
-            if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
+            if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.1f)
             {
                 Move(huntSpeed);
                 jumpCheckActive = true;
@@ -384,6 +394,14 @@ public class EnemyDetection : MonoBehaviour
         
         FollowPlayerDirection();
         
+        Vector3 scale = transform.localScale;
+
+        if (MathF.Sign(scale.x) == direction)
+        {
+            scale.x *= -1;
+            transform.localScale = scale;
+        }
+        
         if (isGrounded)
         {
             isJumping = false;
@@ -421,14 +439,18 @@ public class EnemyDetection : MonoBehaviour
         
         if (shouldJump && isGrounded && !isJumping && coyoteCounter > 0f)
         {
-            enemyBody.AddForce(
-                Vector2.up * jumpForce,
-                ForceMode2D.Impulse
-            );
+            directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
+            if (Mathf.Approximately(directionVector.x, direction))
+            {
+                enemyBody.AddForce(
+                    Vector2.up * jumpForce,
+                    ForceMode2D.Impulse
+                );
 
-            isJumping = true;
-            shouldJump = false;
-            coyoteCounter = 0f;
+                isJumping = true;
+                shouldJump = false;
+                coyoteCounter = 0f; 
+            }
         }
         
         
@@ -438,20 +460,7 @@ public class EnemyDetection : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
-        
-        
-        
-
         //currenthitbox = runHitBox.isActiveAndEnabled ? runHitBox : idleHitBox;
-        
-        Vector3 scale = transform.localScale;
-
-        if (MathF.Sign(scale.x) == direction)
-        {
-            scale.x *= -1;
-            transform.localScale = scale;
-        }
         
         // Statecheck of the enemy, easy to add new functions and states
         switch (currentstate)
@@ -467,14 +476,13 @@ public class EnemyDetection : MonoBehaviour
             case EnemyStates.Detect:
                 Detect();
                 break;
+            
+            case EnemyStates.Attack:
+                break;
+                
         }
     }
     
-    private enum EnemyStates
-    {
-        Idle,
-        Patrol,
-        Detect
-    }
+    
 }
 
