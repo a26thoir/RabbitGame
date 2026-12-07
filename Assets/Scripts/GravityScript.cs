@@ -38,7 +38,7 @@ public class GravityScript : MonoBehaviour
     public bool isGrounded()
     {
         
-        Vector2 rayOrigin = transform.position;
+        Vector2 rayOrigin = characterCollider.transform.position;
         Vector2 rayDir = Vector2.down;
         
         float relevantHipHeight = hipHeight;

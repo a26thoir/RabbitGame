@@ -17,8 +17,8 @@ public class PlayerMovementScript : MonoBehaviour
     private Vector2 inputDirection = Vector2.zero;
     private bool jumpInput = false;
     private bool sprintInput = false;
-    private bool hasDashed = false;
-    private bool airDashed = false;
+    private bool dashInput = false; 
+    private bool airDashed = false; // Dashed in air?
     
     private bool jumping = false;
     private bool sprinting = false;
@@ -44,6 +44,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private AudioSource wallBounceAudioSource;
     [SerializeField] private AudioSource dashAudioSource;
     [SerializeField] private AudioSource footstepAudioSource;
+    [SerializeField] private AudioSource groundSplat;
     
     [Header("Movement Values")]
     [SerializeField] private float maxSprintSpeed = 20f;
@@ -314,23 +315,20 @@ public class PlayerMovementScript : MonoBehaviour
 
         lastPos = transform.position;
     }
-
-    
-    
     
 
     
-
+    
     private void DashFunction()
     {
-        if (tickReducedFloats["dashCD"] <= 0 && !hasDashed && !airDashed)
+        if (tickReducedFloats["dashCD"] <= 0 && !dashInput && !airDashed)
         {
-            hasDashed = true;
+            dashInput = true;
             tickReducedFloats["dashCD"] = dashCooldown;
             tickReducedFloats["dashDur"] = dashDuration;
             jumping = false;
                 
-            horizontalVelocity.x +=  inputDirection.normalized.x * dashSpeed;
+            horizontalVelocity.x += inputDirection.normalized.x * dashSpeed;
 
             if (!grounded)
             {
@@ -342,6 +340,7 @@ public class PlayerMovementScript : MonoBehaviour
     }
     
     
+    // Triggers when the player is grounded to play footstep sounds
 
     public void onFootstep()
     {
@@ -377,12 +376,14 @@ public class PlayerMovementScript : MonoBehaviour
         }
     }
 
+    // Registers when player is pressing dash/ sprint button
+    
     public void onSprint(InputAction.CallbackContext context)
     {
         if (context.started && controlEnabled)
         {
             sprintInput = true;
-            hasDashed = false;
+            dashInput = false;
         }
         else if (context.canceled && controlEnabled)
         {

@@ -756,15 +756,16 @@ MonoBehaviour:
   wallBounceAudioSource: {fileID: 3605722046874399611}
   dashAudioSource: {fileID: 4845946416679389438}
   footstepAudioSource: {fileID: 7910210893963801661}
+  groundSplat: {fileID: 0}
   maxSprintSpeed: 20
-  maxWalkSpeed: 8
+  maxWalkSpeed: 10
   walkAcceleration: 15
   initalSpeed: 6.5
   jumpForce: 15
   groundedDeceleration: 0.05
   aerialDeceleration: 0.3
-  dashSpeed: 28.5
-  dashDuration: 0.15
+  dashSpeed: 25
+  dashDuration: 0.1
   dashCooldown: 0.6
 --- !u!114 &8359625725272561084
 MonoBehaviour:
