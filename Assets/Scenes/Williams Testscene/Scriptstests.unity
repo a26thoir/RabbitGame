@@ -1333,6 +1333,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1660271326}
+    - target: {fileID: 1801656516574990276, guid: bd709445cbae4ef47879f7321e688bd2, type: 3}
+      propertyPath: outerDetectionRadius
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6006651914791712213, guid: bd709445cbae4ef47879f7321e688bd2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.508
