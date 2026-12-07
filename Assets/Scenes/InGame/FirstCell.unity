@@ -453,6 +453,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 855392710}
     m_Modifications:
+    - target: {fileID: 2099492985752608483, guid: f320276a9ab829142b6fb19d25cb7cdc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2099492985752608483, guid: f320276a9ab829142b6fb19d25cb7cdc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2601781299706389273, guid: f320276a9ab829142b6fb19d25cb7cdc, type: 3}
       propertyPath: m_Name
       value: QuickRespawnPoint
