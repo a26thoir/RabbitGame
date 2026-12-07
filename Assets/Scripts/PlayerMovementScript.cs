@@ -26,7 +26,7 @@ public class PlayerMovementScript : MonoBehaviour
     private Vector2 verticalVelocity = Vector2.zero; 
     private float timeSinceMoveInput = 1.0f; 
     private float lastInputX = 0.0f;
-    private float timeSinceFalling = 0.0f;
+    
     private Vector3 lastPos = Vector3.zero;
 
     public bool controlEnabled { get; set; } = true;
@@ -34,10 +34,8 @@ public class PlayerMovementScript : MonoBehaviour
     [Header("Components")]
     [SerializeField] private Rigidbody2D rigidbody;
     [SerializeField] private Transform transform;
-    [SerializeField] private CapsuleCollider2D groundCollider;
-    [SerializeField] private CapsuleCollider2D wallCollider;
+    [SerializeField] private GravityScript gravityScript;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private LayerMask groundLayer = 6;
     [SerializeField] private Animator animator;
     [SerializeField] private Camera mainCamera;
     
@@ -77,6 +75,7 @@ public class PlayerMovementScript : MonoBehaviour
         transform = GetComponent<Transform>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        gravityScript =  GetComponent<GravityScript>();
         
         rigidbody.gravityScale = 0f;
         controlEnabled = true;
@@ -110,8 +109,11 @@ public class PlayerMovementScript : MonoBehaviour
 
 
 
-
-        if (grounded)
+        if (tickReducedFloats["dashDur"] > 0)
+        {
+            animator.Play("Dashing", 0, 0f);
+        }
+        else if (grounded)
         {
             animator.SetBool("Airborne",false);
             if (running)
@@ -149,16 +151,17 @@ public class PlayerMovementScript : MonoBehaviour
         }
         
         animator.SetBool("Running",running);
+        animator.SetBool("Dashing",tickReducedFloats["dashDur"] > 0);
         
         //mainCamera.transform.position = Vector3.Lerp(mainCamera.transform.position,)
     }
 
     private void FixedUpdate()
     {
-        grounded = isGrounded();
-        ApplyGravity();
+        grounded = gravityScript.isGrounded();
+        verticalVelocity = gravityScript.ApplyGravity(grounded,verticalVelocity,jumping,tickReducedFloats["dashDur"] > 0);
 
-        bool touchingWall = isTouchingWall();
+        bool touchingWall = gravityScript.isTouchingWall();
 
         if (grounded)
         {
@@ -311,28 +314,11 @@ public class PlayerMovementScript : MonoBehaviour
         lastPos = transform.position;
     }
 
-    // Checks collision with ground
     
-    private bool isGrounded()
-    {
-        return groundCollider.IsTouchingLayers(groundLayer);
-        /*Vector2 rayOrigin = transform.position;}
-        Vector2 rayDir = Vector2.down;
-
-        RaycastHit2D groundRay = Physics2D.Raycast(rayOrigin, rayDir, 1,groundLayer);
-
-        return (groundRay.collider);
-        */
-    }
-
-    // Checks collision with wall
     
-    private bool isTouchingWall()
-    {
-        return wallCollider.IsTouchingLayers(groundLayer);
-    }
+    
 
-    // Calculates and applies gravity
+    
 
     private void DashFunction()
     {
@@ -354,38 +340,7 @@ public class PlayerMovementScript : MonoBehaviour
         }
     }
     
-    private void ApplyGravity()
-    {
-        if (tickReducedFloats["dashDur"] > 0 && verticalVelocity.y < 0)
-        {
-            verticalVelocity.y = 0;
-        }
-        else if (grounded && verticalVelocity.y < 0.0f)
-        {
-            verticalVelocity.y = -1.0f;
-            timeSinceFalling = 0;
-        }
-        else
-        {
-            timeSinceFalling += Time.deltaTime;
-            float deceleration = 5f;
-            if (verticalVelocity.y > 0.0f) // If traveling upward
-            {
-                if (jumping)
-                {
-                    deceleration = 2f;
-                }
-                else
-                {
-                    deceleration = 40f;
-                }
-                
-            }
-
-            verticalVelocity.y = math.clamp(verticalVelocity.y + (Physics2D.gravity.y * deceleration * Time.deltaTime),-25f,50);
-            
-        }
-    }
+    
 
     public void onFootstep()
     {
