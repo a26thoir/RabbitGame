@@ -288,8 +288,9 @@ public class PlayerMovementScript : MonoBehaviour
         
         
         //Where jumping actually happens
-        if (jumpInput && grounded)
+        if (jumpInput && grounded || jumpInput && gravityScript.CoyoteTimeActive())
         {
+            gravityScript.RemoveCoyoteTime();
             verticalVelocity.y = jumpForce;
             jumping = true;
             grounded = false;

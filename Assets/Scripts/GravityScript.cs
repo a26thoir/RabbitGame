@@ -1,15 +1,18 @@
 using System;
 using UnityEngine;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 
 public class GravityScript : MonoBehaviour
 {
     private float timeSinceFalling = 0.0f;
+    private float coyoteTime = 0.0f;
     
     [Header("Fields")]
     [SerializeField] private LayerMask groundLayer = 6;
     [SerializeField] private float hipHeight = 2.0f;
     [SerializeField] private float characterWidth = 2.5f;
+    [SerializeField] private float coyoteTimeDuration = 0f;
     
     [Header("Components")]
     [SerializeField] Collider2D characterCollider;
@@ -34,20 +37,44 @@ public class GravityScript : MonoBehaviour
     // Checks collision with ground
     public bool isGrounded()
     {
+        
         Vector2 rayOrigin = transform.position;
         Vector2 rayDir = Vector2.down;
         
         float relevantHipHeight = hipHeight;
         if (hipHeight < 0)
         {
-            relevantHipHeight = characterCollider.bounds.extents.y / 2f;
-            //TODO Thor här försöker jag (men misslyckas) att göra hip height beroende av collidern.
+            relevantHipHeight = characterCollider.bounds.extents.y + 0.1f;
+            rayOrigin = characterCollider.bounds.center;
         }
 
         RaycastHit2D groundRay = Physics2D.Raycast(rayOrigin, rayDir, relevantHipHeight,groundLayer);
-
+        Debug.DrawRay(rayOrigin, rayDir * relevantHipHeight, Color.chartreuse);
+        
         return (groundRay.collider);
         
+    }
+
+    private void FixedUpdate()
+    {
+        if (isGrounded())
+        {
+            coyoteTime = coyoteTimeDuration;
+        }
+        else if (coyoteTime > 0)
+        {
+            coyoteTime -= Time.deltaTime;
+        }
+    }
+
+    public bool CoyoteTimeActive()
+    {
+        return (coyoteTime > 0);
+    }
+
+    public void RemoveCoyoteTime()
+    {
+        coyoteTime = 0f;
     }
 
     // Checks collision with wall
