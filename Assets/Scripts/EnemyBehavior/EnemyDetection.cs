@@ -176,6 +176,8 @@ public class EnemyDetection : MonoBehaviour
 
     void Attack()
     {
+        Move(0);
+        
         attackScript.TryAttackPlayer();
         
         ChangeState(EnemyStates.Detect);
@@ -472,9 +474,6 @@ public class EnemyDetection : MonoBehaviour
                 coyoteCounter = 0f; 
             }
         }
-        
-        
-        
     }
 
     // Update is called once per frame
@@ -503,7 +502,4 @@ public class EnemyDetection : MonoBehaviour
                 
         }
     }
-    
-    
 }
-
