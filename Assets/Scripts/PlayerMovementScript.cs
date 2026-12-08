@@ -26,6 +26,7 @@ public class PlayerMovementScript : MonoBehaviour
     private bool sprinting = false;
     private Vector2 horizontalVelocity = Vector2.zero;
     private Vector2 verticalVelocity = Vector2.zero;
+    private Vector2 currentlyFacing = new(1, 0); // Dictates direction character faces
     private float timeSinceMoveInput = 1.0f;
     private float lastInputX = 0.0f;
     private float timeSinceGrounded = 0.0f; // Allows for adjusting min Jump height
@@ -93,13 +94,13 @@ public class PlayerMovementScript : MonoBehaviour
     void Update()
     {
         //Animation
-        Vector2 horizAnimationVelocity = inputDirection;
+        Vector2 horizAnimationVelocity = currentlyFacing; // Changed from "inputDirection" to "currentlyFacing"
         if (hasBouncedOnWall)
         {
             horizAnimationVelocity = horizontalVelocity;
         }
 
-        bool running = inputDirection.x != 0;
+        bool running = currentlyFacing.x != 0;
 
         if (horizAnimationVelocity.x > 0)
         {
@@ -354,7 +355,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     // Triggers when the player is grounded to play footstep sounds
 
-    public void onFootstep()
+    public void OnFootstep()
     {
         if (grounded)
         {
@@ -366,17 +367,18 @@ public class PlayerMovementScript : MonoBehaviour
 
     // Player moves with correct button inputs
 
-public void onMove(InputAction.CallbackContext context)
+public void OnMove(InputAction.CallbackContext context)
     {
         if (controlEnabled)
         {
             inputDirection = context.ReadValue<Vector2>().normalized;
+            currentlyFacing = inputDirection;
         }
     }
 
     // Registers when player is pressing jump button
     
-    public void onJump(InputAction.CallbackContext context)
+    public void OnJump(InputAction.CallbackContext context)
     {
         if (context.started && controlEnabled)
         {
@@ -390,7 +392,7 @@ public void onMove(InputAction.CallbackContext context)
 
     // Registers when player is pressing dash/ sprint button
     
-    public void onSprint(InputAction.CallbackContext context)
+    public void OnSprint(InputAction.CallbackContext context)
     {
         if (context.started && controlEnabled)
         {
@@ -403,11 +405,11 @@ public void onMove(InputAction.CallbackContext context)
         }
     }
 
-    public void onTurn(InputAction.CallbackContext context)
+    public void OnTurn(InputAction.CallbackContext context)
     {
         if (context.started && controlEnabled)
         {
-            
+            currentlyFacing = context.ReadValue<Vector2>().normalized;
         }
     }
 }
