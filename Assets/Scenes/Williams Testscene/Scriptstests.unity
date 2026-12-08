@@ -303,6 +303,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf0331d164250a479c2e2a17e1be9cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnOnDamage
+  pointOverwrite: {fileID: 0}
+  colliders: []
   health: {fileID: 0}
 --- !u!61 &310043706
 BoxCollider2D:
@@ -914,6 +916,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf0331d164250a479c2e2a17e1be9cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnOnDamage
+  pointOverwrite: {fileID: 0}
+  colliders: []
   health: {fileID: 0}
 --- !u!61 &2064080383
 BoxCollider2D:
@@ -1077,63 +1081,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e41b4d098b4871b49b61f27fe51a1ab6, type: 3}
---- !u!1001 &4862805354971683008
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4731746937789278312, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7116012552672858271, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
-      propertyPath: m_Name
-      value: RespawnPoint
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4c06f8386d594b246869ea2feb889d9e, type: 3}
 --- !u!1001 &5456607404901911480
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1389,7 +1336,6 @@ SceneRoots:
   - {fileID: 1226537712}
   - {fileID: 7840683981327224008}
   - {fileID: 5456607404901911480}
-  - {fileID: 4862805354971683008}
   - {fileID: 613867612}
   - {fileID: 1722018310}
   - {fileID: 8490227042991496768}

@@ -9,12 +9,12 @@ public class EnemyAttack : MonoBehaviour
     [SerializeField] private GameObject player;
     
     [SerializeField] EnemyDetection detectionScript;
+
+    [SerializeField] private DetectionZone detectZoneScript;
     
     [SerializeField] Health health;
 
     [SerializeField] private GameObject hurtParticle;
-    
-    [SerializeField] AudioSource hurtSound;
 
     [SerializeField] private float attackCooldown = 1.5f;
 
@@ -48,41 +48,42 @@ public class EnemyAttack : MonoBehaviour
         {
             Debug.Log(gameObject.name + " has no hurt particle attached");
         }
-
-        if (hurtSound == null)
-        {
-            Debug.Log(gameObject.name + " has no hurt sound attached");
-        }
+    }
+    
+    void Update()
+    {
+        attackCooldownTimer -= Time.deltaTime;
+        
     }
 
     public void TryAttackPlayer()
     {
-        if(attackCooldownTimer <= 0) 
-            animator.SetTrigger("Attack");
-    }
-
-    public void DoAttackPlayer()
-    {
-        
+        if (attackCooldownTimer <= 0)
+        {
+            animator.SetBool("Attack", true);
+            attackCooldownTimer = attackCooldown;
+        }
     }
 
     void PlayerOnHit(int damage)
     {
-        //Insert HurtSFX
-        //Insert HurtParticleSpawn
-        //Insert HurtAnimation
-        health.OnDamage(damage);
-    }
+        if (Physics2D.OverlapCircle(transform.position, 1f, 7))
+        {
+            GameObject hurtParticleGameObject = Instantiate(hurtParticle, player.transform.position, Quaternion.identity);
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
+            ParticleSystem hurtParticleSystem = hurtParticleGameObject.GetComponentInChildren<ParticleSystem>();
         
-    }
+            hurtParticleSystem.Play();
+        
+            hurtParticleSystem.GetComponent<AudioSource>().Play();
+        
+            health.OnDamage(damage);
 
-    // Update is called once per frame
-    void Update()
-    {
-        attackCooldownTimer -= Time.deltaTime;
+            Animator playerAnimator = player.GetComponent<Animator>();
+        
+            playerAnimator.SetTrigger("Hurt");
+        
+            Destroy(hurtParticleSystem, 10);
+        }
     }
 }

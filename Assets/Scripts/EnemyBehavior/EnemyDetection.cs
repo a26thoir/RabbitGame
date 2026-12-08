@@ -51,6 +51,20 @@ public class EnemyDetection : MonoBehaviour
 
     [FormerlySerializedAs("test")] [SerializeField] private Transform eyePosition;
 
+    [SerializeField] public DetectionZone attackDetection;
+
+    [SerializeField] public EnemyAttack attackScript;
+
+    [SerializeField] public Animator animator;
+
+    public bool _hasTarget = false;
+    
+    public bool HasTarget
+    {
+        get => _hasTarget;
+        set => _hasTarget = value;
+    }
+    
     //private Collider2D currenthitbox;
 
     //private Collider2D idleHitBox;
@@ -101,16 +115,15 @@ public class EnemyDetection : MonoBehaviour
 
     private float coyoteCounter;
 
-    private readonly float attackDistance = 1.0f;
-    
-    
-    
+
+    private void Awake()
+    {
+        enemyBody = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+    }
 
     void Start()
     {
-        
-        enemyBody = GetComponent<Rigidbody2D>();
-
         currentstate = EnemyStates.Patrol;
 
         /*foreach (var detectBox in player.GetComponentsInChildren<Collider2D>(true))
@@ -161,12 +174,11 @@ public class EnemyDetection : MonoBehaviour
         }
     }
 
-    void TryAttackPlayer()
+    void Attack()
     {
-        if (Vector3.Distance(player.transform.position, transform.position) <= attackDistance)
-        {
-            Move(0);
-        }
+        attackScript.TryAttackPlayer();
+        
+        ChangeState(EnemyStates.Detect);
     }
 
 
@@ -250,6 +262,8 @@ public class EnemyDetection : MonoBehaviour
                 jumpCheckActive = true;
 
                 huntTime = 2.0f;
+
+                HasTarget = attackDetection.collidersDetected.Count > 0;
             }
             else
             {
@@ -297,6 +311,12 @@ public class EnemyDetection : MonoBehaviour
                 detectionholdupTime = 1.0f;
                 huntTime = 2.0f;
             }
+        }
+
+        if (HasTarget)
+        {
+            detectionholdupTime = 0;
+            ChangeState(EnemyStates.Attack);
         }
     }
     
@@ -478,6 +498,7 @@ public class EnemyDetection : MonoBehaviour
                 break;
             
             case EnemyStates.Attack:
+                Attack();
                 break;
                 
         }
