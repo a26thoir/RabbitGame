@@ -9964,6 +9964,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.size
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[19].m_ActionId
+      value: 11c6fb7c-349e-4c46-808b-106bdc2e25e5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[19].m_ActionName
+      value: 'Player/Turn[/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[19].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[19].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[19].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 102900000, guid: 7d1f7d85749e8084694580068d69cea4, type: 3}
+    - target: {fileID: 1565070378660556545, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: m_ActionEvents.Array.data[19].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Name
       value: PlayerObject

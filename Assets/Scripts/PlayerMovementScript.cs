@@ -90,12 +90,6 @@ public class PlayerMovementScript : MonoBehaviour
         controlEnabled = true;
     }
 
-    void Start()
-    {
-
-    }
-
-
     void Update()
     {
         //Animation
@@ -372,11 +366,6 @@ public class PlayerMovementScript : MonoBehaviour
 
     // Player moves with correct button inputs
 
-    public void HoldingButton(InputAction.CallbackContext context)
-    {
-        
-    }
-
 public void onMove(InputAction.CallbackContext context)
     {
         if (controlEnabled)
@@ -411,6 +400,14 @@ public void onMove(InputAction.CallbackContext context)
         else if (context.canceled && controlEnabled)
         {
             sprintInput = false;
+        }
+    }
+
+    public void onTurn(InputAction.CallbackContext context)
+    {
+        if (context.started && controlEnabled)
+        {
+            
         }
     }
 }
