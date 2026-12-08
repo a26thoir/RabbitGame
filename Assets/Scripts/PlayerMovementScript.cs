@@ -28,6 +28,7 @@ public class PlayerMovementScript : MonoBehaviour
     private Vector2 verticalVelocity = Vector2.zero;
     private float timeSinceMoveInput = 1.0f;
     private float lastInputX = 0.0f;
+    private float timeSinceGrounded = 0.0f; // Allows for adjusting min Jump height
 
     private Vector3 lastPos = Vector3.zero;
 
@@ -48,7 +49,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private AudioSource wallBounceAudioSource;
     [SerializeField] private AudioSource dashAudioSource;
     [SerializeField] private AudioSource footstepAudioSource;
-    [SerializeField] private AudioSource groundSplat; // Plays when falling from high distance, might not be implemented
+    [SerializeField] private AudioSource groundSplat; // Currently Not Used
 
     [Header("Movement Values")] [SerializeField]
     private float maxSprintSpeed = 20f;
@@ -68,8 +69,8 @@ public class PlayerMovementScript : MonoBehaviour
     {
         { "dashDur", 0f },
         { "dashCD", 0f },
-        { "walkPressed", 0f},
-        { "jumpPressed", 0f}
+        { "walkPressed", 0f}, // Currently Not Used
+        { "jumpPressed", 0f} // Currently Not Used
         //{"stepSoundDebounce",0f}
     };
 
@@ -166,6 +167,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void FixedUpdate()
     {
+        timeSinceGrounded += Time.deltaTime; 
         grounded = gravityScript.isGrounded();
         verticalVelocity =
             gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
@@ -181,6 +183,7 @@ public class PlayerMovementScript : MonoBehaviour
         var floatsList = tickReducedFloats.Keys.ToList();
 
         //This loop reduces values in tickReducedFloats by Time.deltaTime
+        
         for (int i = 0; i < floatsList.Count; i++)
         {
             var keyName = floatsList[i];
@@ -310,21 +313,21 @@ public class PlayerMovementScript : MonoBehaviour
             verticalVelocity.y = jumpForce;
             jumping = true;
             grounded = false;
-
-            if (sprinting && inputDirection.x != 0)
-            {
-                horizontalVelocity.x += jumpForce * inputDirection.normalized.x;
-            }
+            timeSinceGrounded = 0.0f; 
+            
+            // THOR/ Nothing noteable changes when removed?
+            //if (sprinting && inputDirection.x != 0) 
+            //{
+            // horizontalVelocity.x += jumpForce * inputDirection.normalized.x; 
+            // }
 
             jumpAudioSource.Play();
         }
         //Stops jumping if the key is not held. Or player is currently dashing
-        else if (jumping && jumpInput == false)
+        else if (jumping && jumpInput == false && timeSinceGrounded >= 0.15f)
         {
             jumping = false;
         }
-
-
 
         rigidbody.linearVelocity = new Vector2(horizontalVelocity.x, verticalVelocity.y);
 

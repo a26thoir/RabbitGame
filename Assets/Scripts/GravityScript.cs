@@ -7,15 +7,21 @@ public class GravityScript : MonoBehaviour
 {
     private float timeSinceFalling = 0.0f;
     private float coyoteTime = 0.0f;
-    
-    [Header("Fields")]
-    [SerializeField] private LayerMask groundLayer = 6;
+
+    [Header("Fields")] [SerializeField] private LayerMask groundLayer = 6;
     [SerializeField] private float hipHeight = 2.0f;
     [SerializeField] private float characterWidth = 2.5f;
     [SerializeField] private float coyoteTimeDuration = 0f;
+
+    [Header("Components")] [SerializeField]
+    Collider2D characterCollider;
+
+    //Awake is called before start
     
-    [Header("Components")]
-    [SerializeField] Collider2D characterCollider;
+    private void Awake()
+    {
+        characterCollider = GetComponent<Collider2D>();
+    }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,11 +33,6 @@ public class GravityScript : MonoBehaviour
     void Update()
     {
         
-    }
-
-    private void Awake()
-    {
-        characterCollider = GetComponent<Collider2D>();
     }
 
     // Checks collision with ground
@@ -90,6 +91,7 @@ public class GravityScript : MonoBehaviour
     }
     
     // Calculates and applies gravity
+    
     public Vector2 ApplyGravity(bool grounded,Vector2 verticalVelocity,bool jumping,bool noFall)
     {
         if (noFall && verticalVelocity.y < 0)
@@ -109,7 +111,7 @@ public class GravityScript : MonoBehaviour
             {
                 if (jumping)
                 {
-                    deceleration = 2f;
+                    deceleration = 2f; 
                 }
                 else
                 {
