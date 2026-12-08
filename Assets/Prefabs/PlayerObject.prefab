@@ -763,7 +763,7 @@ MonoBehaviour:
   jumpForce: 15
   groundedDeceleration: 0.05
   aerialDeceleration: 0.3
-  dashSpeed: 25
+  dashSpeed: 30
   dashDuration: 0.12
   dashCooldown: 0.6
 --- !u!114 &8359625725272561084
