@@ -12,7 +12,7 @@ AudioRandomContainer:
   m_AutomaticTriggerTime: 0
   m_LoopCount: 1
   m_VolumeRandomizationRange: {x: -2.2535324, y: 0}
-  m_PitchRandomizationRange: {x: -270.42227, y: 202.81647}
+  m_PitchRandomizationRange: {x: -33.802773, y: 321.12628}
   m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
   m_LoopCountRandomizationRange: {x: 0, y: 0}
   m_Elements:
