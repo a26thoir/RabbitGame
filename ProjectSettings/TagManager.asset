@@ -9,13 +9,13 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - TriggerLayer
+  - WorldTriggerLayer
   - Water
   - UI
   - Ground
-  - Player
-  - EnemyHitbox
-  - 
+  - PlayerLayer
+  - EnemyAttackHitbox
+  - EnemyGroundcheck
   - 
   - 
   - 

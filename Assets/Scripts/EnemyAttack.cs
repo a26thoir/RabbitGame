@@ -18,7 +18,7 @@ public class EnemyAttack : MonoBehaviour
 
     [SerializeField] private float attackCooldown = 1.5f;
 
-    [SerializeField] private GameObject playerDamageZone;
+    //[SerializeField] private GameObject playerDamageZone;
 
     private float attackCooldownTimer;
 
@@ -26,11 +26,11 @@ public class EnemyAttack : MonoBehaviour
     private void Awake()
     {   
         if (animator == null)
-            animator = GetComponent<Animator>();
-        else if (GetComponent<Animator>() == null)
+            animator = GetComponentInChildren<Animator>();
+        else if (GetComponentInChildren<Animator>() == null)
         {
-            gameObject.AddComponent<Animator>();
-            animator = GetComponent<Animator>();
+            gameObject.GetComponentInChildren<SpriteRenderer>().gameObject.GetComponent<Animator>();
+            animator = GetComponentInChildren<Animator>();
         }
         if (player == null)
             player = GameObject.FindWithTag("Player");
@@ -42,7 +42,7 @@ public class EnemyAttack : MonoBehaviour
             detectionScript = GetComponent<EnemyDetection>();
         }
         if (health == null)
-            health = player.GetComponent<Health>();
+            health = player.GetComponentInChildren<Health>();
 
         if (hurtParticle == null)
         {
