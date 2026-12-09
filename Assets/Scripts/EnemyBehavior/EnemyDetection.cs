@@ -15,9 +15,11 @@ public class EnemyDetection : MonoBehaviour
         Attack
     }
     
+    [Header("Components")]
     [Tooltip("This is where you insert the player/object you want detected")] [SerializeField]
     private GameObject player;
 
+    [Header("Offsets")]
     [Tooltip("This is the offset how far ahead the raycast should check for ground")] [SerializeField]
     private float raycastOffset;
 
@@ -43,7 +45,7 @@ public class EnemyDetection : MonoBehaviour
 
     [SerializeField] private float jumpRayCheckDistance = 1.5f;
 
-
+    [Header("Detection Variables")]
     [Tooltip("This is the object in which is the ¨vision¨ for the enemy(usually a cone or box)")] [SerializeField]
     private GameObject detectionZone;
 
@@ -51,6 +53,7 @@ public class EnemyDetection : MonoBehaviour
 
     [FormerlySerializedAs("test")] [SerializeField] private Transform eyePosition;
 
+    [Header("Scripts")]
     [SerializeField] public DetectionZone attackDetection;
 
     [SerializeField] public EnemyAttack attackScript;
