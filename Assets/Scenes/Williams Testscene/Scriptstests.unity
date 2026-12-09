@@ -6041,22 +6041,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FoxHound
       objectReference: {fileID: 0}
-    - target: {fileID: 205101416730244109, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3639272999783830275, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1660271326}
-    - target: {fileID: 4641582436863849027, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7076237937353041313, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
-      propertyPath: m_Icon
-      value: 
-      objectReference: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
     - target: {fileID: 8167745954367733128, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
       propertyPath: health
       value: 
