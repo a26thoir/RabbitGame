@@ -15,8 +15,12 @@ public class ShadowZone : MonoBehaviour
     [Header("Values")]
     [SerializeField] private float inAlpha = 0.0f;
     [SerializeField] private float outAlpha = 1.0f;
+    [SerializeField] private float fadeTime = 0.5f;
     
     private Color tileColor;
+    private float changeTime = 1f;
+    private float lerpGoal;
+    private float lerpProgress;
     
     void Start()
     {
@@ -34,14 +38,19 @@ public class ShadowZone : MonoBehaviour
         tileColor.a = outAlpha;
 
         collider.isTrigger = true;
+
+        lerpGoal = outAlpha;
+        lerpProgress = lerpGoal;
     }
 
     // Update is called once per frame
     void Update()
     {
+        changeTime = math.clamp(changeTime + (Time.deltaTime / fadeTime), 0f, 1f);
+        
         Color actualColor = tilemap.color;
 
-        actualColor.a = math.lerp(actualColor.a, tileColor.a, Time.deltaTime);
+        actualColor.a = math.lerp(lerpProgress, lerpGoal, changeTime);
         
         tilemap.color = actualColor;
     }
@@ -50,7 +59,9 @@ public class ShadowZone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            tileColor.a = inAlpha;
+            lerpGoal = inAlpha;
+            lerpProgress = outAlpha;
+            changeTime = 0f;
         }
     }
 
@@ -58,7 +69,9 @@ public class ShadowZone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            tileColor.a = outAlpha;
+            lerpGoal = outAlpha;
+            lerpProgress = inAlpha;
+            changeTime = 0f;
         }
     }
 }
