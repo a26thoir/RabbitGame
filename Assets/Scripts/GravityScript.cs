@@ -88,6 +88,8 @@ public class GravityScript : MonoBehaviour
         RaycastHit2D leftRay = Physics2D.Raycast(rayOrigin, Vector2.left, 1,groundLayer);
 
         return (rightRay.collider || leftRay.collider);
+
+        //return (false);
     }
     
     // Calculates and applies gravity
