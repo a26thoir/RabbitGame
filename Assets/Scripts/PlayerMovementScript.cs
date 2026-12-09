@@ -162,6 +162,9 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void FixedUpdate()
     {
+        horizontalVelocity.x = rigidbody.linearVelocity.x;
+        //verticalVelocity.y = rigidbody.linearVelocity.y;
+        
         timeSinceGrounded += Time.deltaTime; 
         grounded = gravityScript.isGrounded();
         verticalVelocity =
@@ -196,7 +199,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         if (math.abs(lastPos.x - transform.position.x) <= 0.1f && touchingWall && horizontalVelocity.x != 0)
         {
-            horizontalVelocity.x = inputDirection.normalized.x;
+            //horizontalVelocity.x = inputDirection.normalized.x;
         }
 
         if (math.abs(lastPos.y - transform.position.y) <= 0.1f && !grounded && verticalVelocity.y > 0)
