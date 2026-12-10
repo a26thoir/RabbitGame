@@ -5,9 +5,12 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/InGame/Room1.unity
+  - enabled: 0
+    path: Assets/Scenes/InGame/FirstCell.unity
     guid: 717ea88584355b3459e1052a22ec65ed
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 9df6c0bbd77f24b44a3455fefb2d78b4
   - enabled: 1
     path: Assets/Scenes/InGame/Room2.unity
     guid: 90ec2ff7daedfd845a7ef30405df4db9

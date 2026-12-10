@@ -326,8 +326,6 @@ public class PlayerMovementScript : MonoBehaviour
             //{
             // horizontalVelocity.x += jumpForce * inputDirection.normalized.x; 
             // }
-
-            jumpAudioSource.Play();
         }
         //Stops jumping if the key is not held. Or player is currently dashing
         else if (jumping && jumpInput == false && timeSinceGrounded >= 0.15f)
@@ -361,6 +359,21 @@ public class PlayerMovementScript : MonoBehaviour
                 airDashed = true;
             }
 
+        }
+    }
+
+    public void OnJump()
+    {
+        if (!jumpAudioSource.isPlaying)
+        {
+            jumpAudioSource.Play();
+        }
+    }
+
+    public void OnDash()
+    {
+        if (!dashAudioSource.isPlaying)
+        {
             dashAudioSource.Play();
         }
     }
