@@ -13,17 +13,17 @@ public class PlayerMovementScript : MonoBehaviour
     public bool canMove { get; set; } =
         true; // Can set movement controls on/ off Reference: Canvas Customizable Script 
     
-    private bool grounded;
-    private bool hasBouncedOnWall = false;
+    public bool grounded;
+    public bool hasBouncedOnWall = false;
 
     private Vector2 inputDirection = Vector2.zero;
     private bool jumpInput = false;
     private bool sprintInput = false;
     private bool dashInput = false;
-    private bool airDashed = false; // Dashed in air?
+    public bool airDashed = false; // Dashed in air?
 
-    private bool jumping = false;
-    private bool sprinting = false;
+    public bool jumping = false;
+    public bool sprinting = false;
     private Vector2 horizontalVelocity = Vector2.zero;
     private Vector2 verticalVelocity = Vector2.zero;
     private Vector2 currentlyFacing = new(1, 0); // Dictates direction character faces
@@ -163,7 +163,10 @@ public class PlayerMovementScript : MonoBehaviour
     private void FixedUpdate()
     {
         horizontalVelocity.x = rigidbody.linearVelocity.x;
-        //verticalVelocity.y = rigidbody.linearVelocity.y;
+        if (!grounded)
+        {
+            verticalVelocity.y = rigidbody.linearVelocity.y;
+        }
         
         timeSinceGrounded += Time.deltaTime; 
         grounded = gravityScript.isGrounded();
