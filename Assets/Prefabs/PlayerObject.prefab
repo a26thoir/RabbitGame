@@ -341,7 +341,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 5161155024098808385, guid: b0b8df454c9b78c4fafedfe670d70a51, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: de8f259044b9ba34791c6a3b7fcd111f, type: 3}
+  m_Resource: {fileID: 6418180475301049370, guid: 2ca1dc270cf0a15449a4d9b525b47804, type: 2}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -761,6 +761,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcfeaf855d143c646996e303cf1aded8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementScript
+  grounded: 0
+  hasBouncedOnWall: 0
+  airDashed: 0
+  inAirStream: 0
+  jumping: 0
+  sprinting: 0
+  horizontalVelocity: {x: 0, y: 0}
+  verticalVelocity: {x: 0, y: 0}
   rigidbody: {fileID: 0}
   transform: {fileID: 0}
   gravityScript: {fileID: 0}

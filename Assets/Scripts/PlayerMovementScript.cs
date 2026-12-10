@@ -362,7 +362,7 @@ public class PlayerMovementScript : MonoBehaviour
         }
     }
 
-    public void OnJump()
+    public void OnJumpAnimation()
     {
         if (!jumpAudioSource.isPlaying)
         {
