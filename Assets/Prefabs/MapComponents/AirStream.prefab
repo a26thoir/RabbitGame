@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1260864494207351295}
   - component: {fileID: 5272907771331348726}
   - component: {fileID: 4135277472218340449}
+  - component: {fileID: 8152593727492883670}
   - component: {fileID: 3152446044648889536}
   - component: {fileID: 722794497140783158}
   m_Layer: 0
@@ -101,6 +102,18 @@ AreaEffector2D:
   m_ForceTarget: 0
   m_LinearDamping: 0
   m_AngularDamping: 0
+--- !u!114 &8152593727492883670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8201324579533495648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de6d6cbfd8549c04db6ce047fc4d9b6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AirStreamScript
 --- !u!198 &3152446044648889536
 ParticleSystem:
   m_ObjectHideFlags: 0
