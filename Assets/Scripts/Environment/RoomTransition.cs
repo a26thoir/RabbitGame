@@ -27,6 +27,11 @@ public class RoomTransition : MonoBehaviour
         
     }
 
+    public void NextScene()
+    {
+        SceneManager.LoadScene(targetSceneName);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
