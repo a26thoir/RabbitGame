@@ -24,6 +24,18 @@ public class AirStreamScript : MonoBehaviour
             plrMoveScript.airDashed = false;
             plrMoveScript.jumping = false;
             plrMoveScript.sprinting = false;
+
+            plrMoveScript.inAirStream = true;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            PlayerMovementScript plrMoveScript = other.gameObject.GetComponent<PlayerMovementScript>();
+
+            plrMoveScript.inAirStream = false;
         }
     }
 }
