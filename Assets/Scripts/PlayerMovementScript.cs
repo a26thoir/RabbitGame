@@ -51,7 +51,8 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private AudioSource wallBounceAudioSource;
     [SerializeField] private AudioSource dashAudioSource;
     [SerializeField] private AudioSource footstepAudioSource;
-    [SerializeField] private AudioSource groundSplat; // Currently Not Used
+    [SerializeField] private AudioSource groundSplatAudioSource; // Currently Not Used
+    [SerializeField] private AudioSource driftAudioSource; // Currently Not Used
 
     [Header("Movement Values")] [SerializeField]
     private float maxSprintSpeed = 20f;
@@ -214,7 +215,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         if (touchingWall && !hasBouncedOnWall)
         {
-            if (horizontalVelocity.magnitude > initalSpeed + walkAcceleration)
+            if (Math.Abs(horizontalVelocity.magnitude) >= 15f) // Changed from "> initalSpeed + walkAcceleration" to ">= 15f"
             {
                 wallBounceAudioSource.Play();
 
@@ -385,6 +386,13 @@ public class PlayerMovementScript : MonoBehaviour
             dashAudioSource.Play();
         }
     }
+    
+    // For Audio, currently Not Used
+    
+    // public void OnDrift()
+    // {
+    // if (!driftAudioSource.isPlaying) driftAudioSource.isPlaying;
+    // }
 
     // Checks if player is trying to move Sylwia in the direction opposite of what she's facing, whilst grounded
     public bool RabbitDrift()
