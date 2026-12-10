@@ -13326,6 +13326,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8359625725272561084, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+      propertyPath: characterCollider
+      value: 
+      objectReference: {fileID: 1199942718}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17666,6 +17670,11 @@ PrefabInstance:
 --- !u!1 &1199942711 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5911616257715261777, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
+  m_PrefabInstance: {fileID: 225765386}
+  m_PrefabAsset: {fileID: 0}
+--- !u!70 &1199942718 stripped
+CapsuleCollider2D:
+  m_CorrespondingSourceObject: {fileID: 7363155539817126490, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
   m_PrefabInstance: {fileID: 225765386}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1203105445
