@@ -20,7 +20,7 @@ public class PlayerMovementScript : MonoBehaviour
     private bool jumpInput = false;
     private bool sprintInput = false;
     private bool dashInput = false;
-    public bool airDashed = false; // Dashed in air?
+    public bool airDashed = false;
     public bool inAirStream = false;
 
     public bool jumping = false;
@@ -30,7 +30,7 @@ public class PlayerMovementScript : MonoBehaviour
     private Vector2 currentlyFacing = new(1, 0); // Dictates direction character faces
     private float timeSinceMoveInput = 1.0f;
     private float lastInputX = 0.0f;
-    private float timeSinceGrounded = 0.0f; // Allows for adjusting min Jump height
+    private float timeSinceGrounded = 0.0f; // Allows for adjusting minimum Jump height
 
     private Vector3 lastPos = Vector3.zero;
 
@@ -95,13 +95,13 @@ public class PlayerMovementScript : MonoBehaviour
     void Update()
     {
         //Animation
-        Vector2 horizAnimationVelocity = currentlyFacing; // Changed from "inputDirection" to "currentlyFacing"
+        Vector2 horizAnimationVelocity = inputDirection; // Changed from "currentlyFacing" to "inputDirection"
         if (hasBouncedOnWall)
         {
             horizAnimationVelocity = horizontalVelocity;
         }
 
-        bool running = currentlyFacing.x != 0;
+        bool running = inputDirection.x != 0;
 
         if (horizAnimationVelocity.x > 0)
         {
@@ -241,7 +241,7 @@ public class PlayerMovementScript : MonoBehaviour
             sprinting = false;
         }
 
-        //maxSpeed float controlls the maximum speed of the character
+        //maxSpeed float controls the maximum speed of the character
         float maxSpeed = maxWalkSpeed;
         if (tickReducedFloats["dashDur"] > 0)
         {
@@ -255,7 +255,7 @@ public class PlayerMovementScript : MonoBehaviour
                 maxSpeed = jumpForce;
             }
             else
-            {
+            { 
                 maxSpeed = maxSprintSpeed;
             }
 
@@ -271,13 +271,17 @@ public class PlayerMovementScript : MonoBehaviour
         else if (inputDirection.x != 0) // If player moves horizontally, calculates and applies speed
         {
             timeSinceMoveInput = 0;
+            float actualSpeed = walkAcceleration;
+            
             if (math.abs(horizontalVelocity.x) < initalSpeed && grounded)
             {
                 horizontalVelocity.x = inputDirection.x * initalSpeed;
             }
 
+            if (RabbitDrift()) actualSpeed = walkAcceleration * 4.5f;
+
             horizontalVelocity =
-                Vector2.ClampMagnitude(horizontalVelocity + (walkAcceleration * Time.deltaTime * inputDirection),
+                Vector2.ClampMagnitude(horizontalVelocity + (actualSpeed * Time.deltaTime * inputDirection), // Changed "walkAcceleration" to "actualSpeed"
                     maxSpeed);
             lastInputX = horizontalVelocity.x; 
         }
@@ -362,6 +366,8 @@ public class PlayerMovementScript : MonoBehaviour
         }
     }
 
+    
+    // For audio 
     public void OnJumpAnimation()
     {
         if (!jumpAudioSource.isPlaying)
@@ -370,12 +376,26 @@ public class PlayerMovementScript : MonoBehaviour
         }
     }
 
+    
+    // For audio 
     public void OnDash()
     {
         if (!dashAudioSource.isPlaying)
         {
             dashAudioSource.Play();
         }
+    }
+
+    // Checks if player is trying to move Sylwia in the direction opposite of what she's facing, whilst grounded
+    public bool RabbitDrift()
+    {
+        // if the directions are conflicting, the distribution will always be one negative and one positive value,
+        // thus a multiplication of the two will always result in a negative; sub zero = RabbitDrift
+        if (grounded & rigidbody.linearVelocity.x * currentlyFacing.x < 0)  
+        {
+            return true;
+        }
+        else return false;
     }
 
 
