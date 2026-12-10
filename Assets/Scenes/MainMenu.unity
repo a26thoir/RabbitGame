@@ -474,7 +474,7 @@ MonoBehaviour:
   m_text: Settings
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
-  m_sharedMaterial: {fileID: 8311619493289089749, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
+  m_sharedMaterial: {fileID: -1998808083096804686, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1475,7 +1475,7 @@ MonoBehaviour:
   m_text: New Game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
-  m_sharedMaterial: {fileID: 8311619493289089749, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
+  m_sharedMaterial: {fileID: -1998808083096804686, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1885,7 +1885,7 @@ MonoBehaviour:
   m_text: Sylwia
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8d385bbcb2ac9af4ebcb252d22a2b7aa, type: 2}
-  m_sharedMaterial: {fileID: 32977984214058242, guid: 8d385bbcb2ac9af4ebcb252d22a2b7aa, type: 2}
+  m_sharedMaterial: {fileID: 5873694697744716702, guid: 8d385bbcb2ac9af4ebcb252d22a2b7aa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2374,7 +2374,7 @@ MonoBehaviour:
   m_text: Quit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
-  m_sharedMaterial: {fileID: 8311619493289089749, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
+  m_sharedMaterial: {fileID: -1998808083096804686, guid: 5690a2a95229071449a9783ba49951bb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
