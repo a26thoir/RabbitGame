@@ -21,11 +21,12 @@ public class PlayerMovementScript : MonoBehaviour
     private bool sprintInput = false;
     private bool dashInput = false;
     public bool airDashed = false; // Dashed in air?
+    public bool inAirStream = false;
 
     public bool jumping = false;
     public bool sprinting = false;
-    private Vector2 horizontalVelocity = Vector2.zero;
-    private Vector2 verticalVelocity = Vector2.zero;
+    public Vector2 horizontalVelocity = Vector2.zero;
+    public Vector2 verticalVelocity = Vector2.zero;
     private Vector2 currentlyFacing = new(1, 0); // Dictates direction character faces
     private float timeSinceMoveInput = 1.0f;
     private float lastInputX = 0.0f;
@@ -308,7 +309,11 @@ public class PlayerMovementScript : MonoBehaviour
 
 
         //Where jumping actually happens
-        if (jumpInput && grounded || jumpInput && gravityScript.CoyoteTimeActive())
+        if (inAirStream)
+        {
+            jumping = false;
+        }
+        else if (jumpInput && grounded || jumpInput && gravityScript.CoyoteTimeActive())
         {
             gravityScript.RemoveCoyoteTime();
             verticalVelocity.y = jumpForce;
@@ -330,6 +335,8 @@ public class PlayerMovementScript : MonoBehaviour
             jumping = false;
         }
 
+        
+        
         rigidbody.linearVelocity = new Vector2(horizontalVelocity.x, verticalVelocity.y);
 
         lastPos = transform.position;
