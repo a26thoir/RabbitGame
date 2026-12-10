@@ -157644,11 +157644,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2759383115755491885, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -266.29938
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2759383115755491885, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -34.56898
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2759383115755491885, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
       propertyPath: m_LocalPosition.z
@@ -157683,16 +157683,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4453808627506359233, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453808627506359233, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 0.4433962
       objectReference: {fileID: 0}
     - target: {fileID: 4453808627506359233, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
       propertyPath: m_Color.g
-      value: 0
+      value: 0.4433962
       objectReference: {fileID: 0}
     - target: {fileID: 4453808627506359233, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 0.4433962
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453808627506359233, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4453808627506359233, guid: b2bd920a0c658814b929a1d07c7b4304, type: 3}
       propertyPath: m_LightOrder
