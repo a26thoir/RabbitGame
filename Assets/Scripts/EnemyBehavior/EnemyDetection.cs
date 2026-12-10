@@ -370,11 +370,9 @@ public class EnemyDetection : MonoBehaviour
         isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance,
             LayerMask.GetMask("Ground"));
         
-        
-
         if (patrolRaycast)
         {
-            Vector2 rayWallOrigin = transform.position;
+            Vector2 rayWallOrigin = eyePosition.position;
             Vector2 wallDirection = direction * Vector2.right;
             RaycastHit2D rayHitWall =
                 Physics2D.Raycast(rayWallOrigin, wallDirection,wallRaycastCheckDistance , LayerMask.GetMask("Ground"));
@@ -436,7 +434,7 @@ public class EnemyDetection : MonoBehaviour
 
         if (jumpCheckActive && !isJumping && isGrounded)
         {
-            Vector2 rayOrigin = (Vector2)transform.position + new Vector2(direction * raycastOffset, 0.3f);
+            Vector2 rayOrigin = (Vector2)eyePosition.position;
 
             RaycastHit2D wallCheck =
                 Physics2D.Raycast(rayOrigin, Vector3.right * direction, 2f, LayerMask.GetMask("Ground"));

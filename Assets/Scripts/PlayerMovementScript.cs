@@ -168,7 +168,7 @@ public class PlayerMovementScript : MonoBehaviour
         timeSinceGrounded += Time.deltaTime; 
         grounded = gravityScript.isGrounded();
         verticalVelocity =
-            gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
+            gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0, false);
 
         bool touchingWall = gravityScript.isTouchingWall();
 

@@ -13,14 +13,14 @@ public class GravityScript : MonoBehaviour
     [SerializeField] private float characterWidth = 2.5f;
     [SerializeField] private float coyoteTimeDuration = 0f;
 
-    [Header("Components")] [SerializeField]
-    Collider2D characterCollider;
+    [Header("Components")] 
+    [SerializeField] Collider2D characterCollider;
 
     //Awake is called before start
     
     private void Awake()
     {
-        characterCollider = GetComponent<Collider2D>();
+        //characterCollider = GetComponent<Collider2D>();
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -50,7 +50,7 @@ public class GravityScript : MonoBehaviour
         }
 
         RaycastHit2D groundRay = Physics2D.Raycast(rayOrigin, rayDir, relevantHipHeight,groundLayer);
-        Debug.DrawRay(rayOrigin, rayDir * relevantHipHeight, Color.chartreuse);
+        Debug.DrawRay(rayOrigin, rayDir * relevantHipHeight, groundRay.collider ? Color.green : Color.red);
         
         return (groundRay.collider);
         
@@ -94,7 +94,7 @@ public class GravityScript : MonoBehaviour
     
     // Calculates and applies gravity
     
-    public Vector2 ApplyGravity(bool grounded,Vector2 verticalVelocity,bool jumping,bool noFall)
+    public Vector2 ApplyGravity(bool grounded,Vector2 verticalVelocity,bool jumping,bool noFall, bool isAI)
     {
         if (noFall && verticalVelocity.y < 0)
         {
@@ -114,6 +114,10 @@ public class GravityScript : MonoBehaviour
                 if (jumping)
                 {
                     deceleration = 2f; 
+                }
+                else if (isAI)
+                {
+                    deceleration = 40f;
                 }
                 else
                 {

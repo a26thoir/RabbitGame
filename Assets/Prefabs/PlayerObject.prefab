@@ -797,10 +797,10 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  hipHeight: -1
+  hipHeight: 1
   characterWidth: 2.5
   coyoteTimeDuration: 0.15
-  characterCollider: {fileID: 0}
+  characterCollider: {fileID: 7363155539817126490}
 --- !u!95 &9138076000900007240
 Animator:
   serializedVersion: 7
