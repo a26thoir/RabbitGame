@@ -155,7 +155,7 @@ public class PlayerMovementScript : MonoBehaviour
                 animator.Play("Jumping", 0, verticalPercent);
             }
         }
-
+        
         animator.SetBool("Running", running);
         animator.SetBool("Dashing", tickReducedFloats["dashDur"] > 0);
 
@@ -387,7 +387,19 @@ public class PlayerMovementScript : MonoBehaviour
         }
     }
     
-    // For Audio, currently Not Used
+    // For audio
+
+    public void OnFootstep()
+    {
+        if (grounded)
+        {
+            footstepAudioSource.pitch = math.abs(horizontalVelocity.x) / 8;
+
+            footstepAudioSource.Play();
+        }
+    }
+    
+    // For audio, currently Not Used
     
     // public void OnDrift()
     // {
@@ -406,19 +418,16 @@ public class PlayerMovementScript : MonoBehaviour
         else return false;
     }
 
-
-    // Triggers when the player is grounded to play footstep sounds
-
-    public void OnFootstep()
+    // Triggers when player is tapping the movement buttons
+    
+    public void OnTurn(InputAction.CallbackContext context)
     {
-        if (grounded)
+        if (context.started && controlEnabled)
         {
-            footstepAudioSource.pitch = math.abs(horizontalVelocity.x) / 8;
-
-            footstepAudioSource.Play();
+            currentlyFacing = context.ReadValue<Vector2>().normalized;
         }
     }
-
+    
     // Player moves with correct button inputs
 
 public void OnMove(InputAction.CallbackContext context)
@@ -458,12 +467,5 @@ public void OnMove(InputAction.CallbackContext context)
             sprintInput = false;
         }
     }
-
-    public void OnTurn(InputAction.CallbackContext context)
-    {
-        if (context.started && controlEnabled)
-        {
-            currentlyFacing = context.ReadValue<Vector2>().normalized;
-        }
-    }
+    
 }
