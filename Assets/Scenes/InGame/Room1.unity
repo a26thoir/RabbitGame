@@ -17284,18 +17284,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2068137126}
     m_Modifications:
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_FalloffIntensity
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_PointLightOuterRadius
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Name
       value: PlayerObject
@@ -17339,10 +17327,6 @@ PrefabInstance:
     - target: {fileID: 5392712508681063218, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8120319096392911009, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
