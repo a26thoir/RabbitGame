@@ -5988,10 +5988,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeWall
       objectReference: {fileID: 0}
-    - target: {fileID: 4445560620744293913, guid: 073c6dc5f55aeb845ab403dbcd180529, type: 3}
-      propertyPath: m_Layer
-      value: 6
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
