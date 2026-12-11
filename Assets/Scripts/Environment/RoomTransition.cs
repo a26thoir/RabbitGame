@@ -7,13 +7,18 @@ public class RoomTransition : MonoBehaviour
     [Header("IMPORTANT")]
     [SerializeField] private string targetSceneName;
 
+    [SerializeField] private int targetSceneIndex;
+
     [Header("Components")]
     [SerializeField] private Collider2D exitCollider;
+    
+    [SerializeField] private Animator animator;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Awake()
@@ -21,22 +26,32 @@ public class RoomTransition : MonoBehaviour
         exitCollider = GetComponent<Collider2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void AnimationTrigger()
     {
-        
+        animator.SetTrigger("FadeOut");
     }
 
     public void NextScene()
     {
-        SceneManager.LoadScene(targetSceneName);
+        if (SceneManager.GetActiveScene().name != targetSceneName)
+        {
+            SceneManager.LoadScene(targetSceneName);
+        }
+        else
+        {
+            int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
+            if (nextSceneIndex <= SceneManager.sceneCountInBuildSettings)
+            {
+                SceneManager.LoadScene(nextSceneIndex);
+            }
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            SceneManager.LoadScene(targetSceneName);
+            animator.SetTrigger("FadeOut");
         }
     }
 }

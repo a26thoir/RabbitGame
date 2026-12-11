@@ -94,7 +94,7 @@ public class GravityScript : MonoBehaviour
     
     // Calculates and applies gravity
     
-    public Vector2 ApplyGravity(bool grounded,Vector2 verticalVelocity,bool jumping,bool noFall, bool isAI)
+    public Vector2 ApplyGravity(bool grounded,Vector2 verticalVelocity,bool jumping,bool noFall)
     {
         if (noFall && verticalVelocity.y < 0)
         {
@@ -114,10 +114,6 @@ public class GravityScript : MonoBehaviour
                 if (jumping)
                 {
                     deceleration = 2f; 
-                }
-                else if (isAI)
-                {
-                    deceleration = 40f;
                 }
                 else
                 {

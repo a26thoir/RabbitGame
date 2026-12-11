@@ -173,7 +173,7 @@ public class PlayerMovementScript : MonoBehaviour
         timeSinceGrounded += Time.deltaTime; 
         grounded = gravityScript.isGrounded();
         verticalVelocity =
-            gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0, false);
+            gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
 
         bool touchingWall = gravityScript.isTouchingWall();
 
@@ -411,11 +411,11 @@ public class PlayerMovementScript : MonoBehaviour
     {
         // if the directions are conflicting, the distribution will always be one negative and one positive value,
         // thus a multiplication of the two will always result in a negative; sub zero = RabbitDrift
-        if (grounded & rigidbody.linearVelocity.x * currentlyFacing.x < 0)  
+        if (grounded && rigidbody.linearVelocity.x * currentlyFacing.x < 0)  
         {
             return true;
         }
-        else return false;
+        return false;
     }
 
     // Triggers when player is tapping the movement buttons
