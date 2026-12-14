@@ -45,15 +45,13 @@ public class RoomTransition : MonoBehaviour
                 SceneManager.LoadScene(nextSceneIndex);
             }  
         }
-        
-        
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            animator.SetTrigger("FadeOut");
+            AnimationTrigger();
         }
     }
 }
