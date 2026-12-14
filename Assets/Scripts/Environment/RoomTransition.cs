@@ -17,8 +17,7 @@ public class RoomTransition : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        DontDestroyOnLoad(gameObject);
-        DontDestroyOnLoad(gameObject);
+        
     }
 
     private void Awake()
@@ -33,18 +32,21 @@ public class RoomTransition : MonoBehaviour
 
     public void NextScene()
     {
-        if (SceneManager.GetActiveScene().name != targetSceneName)
+        int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
+
+        if (nextSceneIndex <= SceneManager.sceneCountInBuildSettings)
         {
-            SceneManager.LoadScene(targetSceneName);
-        }
-        else
-        {
-            int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
-            if (nextSceneIndex <= SceneManager.sceneCountInBuildSettings)
+            if (SceneManager.GetActiveScene().name != targetSceneName && SceneManager.GetActiveScene().buildIndex < nextSceneIndex)
+            {
+                SceneManager.LoadScene(targetSceneName);
+            }
+            else if (SceneManager.GetActiveScene().buildIndex != targetSceneIndex)
             {
                 SceneManager.LoadScene(nextSceneIndex);
-            }
+            }  
         }
+        
+        
     }
 
     private void OnTriggerEnter2D(Collider2D other)
