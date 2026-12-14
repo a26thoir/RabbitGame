@@ -30,6 +30,7 @@ public class PlayerMovementScript : MonoBehaviour
     private Vector2 currentlyFacing = new(1, 0); // Dictates direction character faces
     private float timeSinceMoveInput = 1.0f;
     private float lastInputX = 0.0f;
+    private float dashDirectionX = 1.0f;
     private float timeSinceGrounded = 0.0f; // Allows for adjusting minimum Jump height
 
     private Vector3 lastPos = Vector3.zero;
@@ -162,6 +163,14 @@ public class PlayerMovementScript : MonoBehaviour
         //mainCamera.transform.position = Vector3.Lerp(mainCamera.transform.position,)
     }
 
+    private void UpdateLastInputX()
+    {
+        if (horizontalVelocity.x != 0)
+        {
+            lastInputX = horizontalVelocity.x;
+        }
+    }
+
     private void FixedUpdate()
     {
         horizontalVelocity.x = rigidbody.linearVelocity.x;
@@ -230,11 +239,11 @@ public class PlayerMovementScript : MonoBehaviour
         }
 
         //Toggles sprinting and initiates dash
-        if (sprintInput && !sprinting && inputDirection.x != 0)
+        if (sprintInput && !sprinting)
         {
             sprinting = true;
 
-            DashFunction();
+            
 
         }
         else if (!sprintInput && sprinting)
@@ -242,6 +251,8 @@ public class PlayerMovementScript : MonoBehaviour
             sprinting = false;
         }
 
+        DashFunction();
+        
         //maxSpeed float controls the maximum speed of the character
         float maxSpeed = maxWalkSpeed;
         if (tickReducedFloats["dashDur"] > 0)
@@ -262,11 +273,15 @@ public class PlayerMovementScript : MonoBehaviour
 
         }
 
-        if (hasBouncedOnWall) // If wall collision has occurred, character is less responsive while airborne. 
+        if (tickReducedFloats["dashDur"] > 0)
+        {
+            
+        }
+        else if (hasBouncedOnWall) // If wall collision has occurred, character is less responsive while airborne. 
         {
             timeSinceMoveInput = 0;
             horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSprintSpeed, Time.deltaTime);
-            lastInputX = horizontalVelocity.x;
+            UpdateLastInputX();
         }
         
         else if (inputDirection.x != 0) // If player moves horizontally, calculates and applies speed
@@ -284,7 +299,7 @@ public class PlayerMovementScript : MonoBehaviour
             horizontalVelocity =
                 Vector2.ClampMagnitude(horizontalVelocity + (actualSpeed * Time.deltaTime * inputDirection), // Changed "walkAcceleration" to "actualSpeed"
                     maxSpeed);
-            lastInputX = horizontalVelocity.x; 
+            UpdateLastInputX();
         }
         
         else // If no horizontal player input is detected, velocity/ movement is decelerated
@@ -318,7 +333,7 @@ public class PlayerMovementScript : MonoBehaviour
         {
             jumping = false;
         }
-        else if (jumpInput && grounded || jumpInput && gravityScript.CoyoteTimeActive())
+        else if ((jumpInput && grounded) || (jumpInput && gravityScript.CoyoteTimeActive()))
         {
             gravityScript.RemoveCoyoteTime();
             verticalVelocity.y = jumpForce;
@@ -357,7 +372,7 @@ public class PlayerMovementScript : MonoBehaviour
             tickReducedFloats["dashDur"] = dashDuration;
             jumping = false;
 
-            horizontalVelocity.x += inputDirection.normalized.x * dashSpeed;
+            horizontalVelocity.x += dashDirectionX * dashSpeed;
 
             if (!grounded)
             {
@@ -371,9 +386,10 @@ public class PlayerMovementScript : MonoBehaviour
     // For audio 
     public void OnJumpAnimation()
     {
-        
-        jumpAudioSource.Play();
-        
+        if (!jumpAudioSource.isPlaying)
+        {
+            jumpAudioSource.Play();
+        }
     }
 
     
@@ -424,6 +440,7 @@ public class PlayerMovementScript : MonoBehaviour
         if (context.started && controlEnabled)
         {
             currentlyFacing = context.ReadValue<Vector2>().normalized;
+            UpdateLastInputX();
         }
     }
     
@@ -435,6 +452,14 @@ public void OnMove(InputAction.CallbackContext context)
         {
             inputDirection = context.ReadValue<Vector2>().normalized;
             currentlyFacing = inputDirection;
+            if (inputDirection.x > 0)
+            {
+                dashDirectionX = 1;
+            }
+            else if (inputDirection.x < 0)
+            {
+                dashDirectionX = -1;
+            }
         }
     }
 
