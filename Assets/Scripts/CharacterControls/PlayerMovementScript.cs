@@ -371,10 +371,9 @@ public class PlayerMovementScript : MonoBehaviour
     // For audio 
     public void OnJumpAnimation()
     {
-        if (!jumpAudioSource.isPlaying)
-        {
-            jumpAudioSource.Play();
-        }
+        
+        jumpAudioSource.Play();
+        
     }
 
     
