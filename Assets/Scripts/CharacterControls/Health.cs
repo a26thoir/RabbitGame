@@ -34,6 +34,7 @@ public class Health : MonoBehaviour
         {
             health--;
             invFrame = 0.5f;
+            
             transform.position = respawnPoint;
         }
     }

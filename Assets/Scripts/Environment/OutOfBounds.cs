@@ -31,19 +31,18 @@ public class OutOfBounds : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            Debug.Log("Player is going to respawn");
             GameObject bloody = Instantiate(blood, player.transform.position, Quaternion.identity);
             
             ParticleSystem bloodparticle = bloody.GetComponentInChildren<ParticleSystem>();
-            
-            Debug.Log(bloody.transform.position);
-            Debug.Log(player.transform.position);
             
             bloody.gameObject.GetComponent<AudioSource>().Play();
             
             bloodparticle.Play();
             
             Destroy(bloody, 10);
+            
+            player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            player.GetComponent<Rigidbody2D>().angularVelocity = 0;
             
             health.OutofBounds();
         }

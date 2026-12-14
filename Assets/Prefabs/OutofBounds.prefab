@@ -153,6 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutOfBounds
   player: {fileID: 0}
   health: {fileID: 0}
+  blood: {fileID: 7469302409481432872, guid: e41b4d098b4871b49b61f27fe51a1ab6, type: 3}
 --- !u!1 &4962259531289976917
 GameObject:
   m_ObjectHideFlags: 0
