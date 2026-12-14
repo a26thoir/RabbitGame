@@ -3,6 +3,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
 
+    [SerializeField] public int maxHealth = 3;
     [SerializeField] public int health = 3;
     
     public Vector3 respawnPoint;
@@ -13,6 +14,8 @@ public class Health : MonoBehaviour
     {
         {
             respawnPoint = transform.position;
+            
+            //health = maxHealth;
         }
     }
 
