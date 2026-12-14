@@ -6,6 +6,8 @@ public class CoinManager : MonoBehaviour
 
     public int coinCount = 0;
 
+    public int herbCount = 0;
+
     void Awake()
     {
         if (Coinmanager == null)
@@ -22,6 +24,11 @@ public class CoinManager : MonoBehaviour
     public void Addcoins(int amount)
     {
         coinCount += amount;
+    }
+    
+    public void Addherbs(int amount)
+    {
+        herbCount += amount;
     }
 
 }

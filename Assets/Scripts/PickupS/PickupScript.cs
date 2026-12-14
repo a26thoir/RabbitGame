@@ -13,6 +13,9 @@ public class PickupScript : MonoBehaviour
          case "Coin":
             other.GetComponent<Coin>().Collect();
             break;
+         case "HerbScript":
+            other.GetComponent<HerbScript>().Collect();
+            break;
       }
    }
 }
