@@ -35431,54 +35431,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2068137126}
     m_Modifications:
-    - target: {fileID: 437404305380999046, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 728979058909559959, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_Intensity
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_LightOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_ShadowSoftness
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_BlendStyleIndex
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_ShadowIntensity
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_NormalMapQuality
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_OverlapOperation
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_NormalMapDistance
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_PointLightOuterRadius
-      value: 18
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_ShadowSoftnessFalloffIntensity
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2797697599954368421, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Name
       value: PlayerObject
@@ -35521,10 +35473,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5392712508681063218, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8120319096392911009, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
-      propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
