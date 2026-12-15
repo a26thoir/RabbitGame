@@ -51,21 +51,21 @@ MonoBehaviour:
   raycastOffset: 1.5
   rayDistance: 4
   patrolSpeed: 4
-  huntSpeed: 10
+  huntSpeed: 13
   direction: -1
   groundCheck: {fileID: 8787331124565983004}
   groundCheckDistance: 1
   wallRaycastCheckDistance: 1
   jumpRayCheckDistance: 3
   detectionZone: {fileID: 0}
-  outerDetectionRadius: 8
+  outerDetectionRadius: 10
   eyePosition: {fileID: 2720597016377578695}
   attackDetection: {fileID: 1348399766849190543}
   attackScript: {fileID: 8167745954367733128}
   animator: {fileID: 8624937044000768399}
-  _hasTarget: 1
   jumpForce: 3
-  playerBelowOffset: 2.25
+  playerBelowOffset: 1.75
+  isAttacking: 0
 --- !u!50 &7370170963574138437
 Rigidbody2D:
   serializedVersion: 5
@@ -81,7 +81,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 2.5
+  m_GravityScale: 3
   m_Material: {fileID: 6200000, guid: 27c8297b2ad0ae24ab264136c963ecc0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -100,7 +100,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 205101416730244109}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 34dea051c459cc04589930422bcb5740, type: 3}
   m_Name: 
@@ -140,8 +140,8 @@ Transform:
   m_GameObject: {fileID: 1019008665682722227}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.70710677, w: 0.7071068}
-  m_LocalPosition: {x: -1.89, y: -1.37, z: 0}
-  m_LocalScale: {x: 6.8014235, y: 8.000414, z: 1}
+  m_LocalPosition: {x: -3.678404, y: -1.7975165, z: 0}
+  m_LocalScale: {x: 6.801423, y: 8.000414, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8323660676905132557}
@@ -282,8 +282,8 @@ Transform:
   m_GameObject: {fileID: 1790060175937953613}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.9, y: -4.37, z: 0}
-  m_LocalScale: {x: 6.41, y: 0.76, z: 1}
+  m_LocalPosition: {x: -1.2612957, y: -4.877575, z: 0}
+  m_LocalScale: {x: 6.41, y: 0.75999993, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8323660676905132557}
@@ -418,7 +418,7 @@ Transform:
   m_GameObject: {fileID: 3396338611261002678}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.81, y: -2.36, z: 0}
+  m_LocalPosition: {x: -6.5984035, y: -2.7788575, z: 0}
   m_LocalScale: {x: 1.8825301, y: 1.9432569, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -450,7 +450,7 @@ Transform:
   m_GameObject: {fileID: 7076237937353041313}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.69, y: -1.19, z: 0}
+  m_LocalPosition: {x: -4.22, y: -1.6012436, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -467,6 +467,7 @@ GameObject:
   - component: {fileID: 8323660676905132557}
   - component: {fileID: 9042760653714914430}
   - component: {fileID: 8624937044000768399}
+  - component: {fileID: 6447809940633382858}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Enemy
@@ -483,7 +484,7 @@ Transform:
   m_GameObject: {fileID: 7425843549526784503}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.95, y: 0.22, z: 0}
   m_LocalScale: {x: 0.5312, y: 0.5146, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -542,7 +543,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1791904589581890566, guid: 9de1b6e813be6c948b397ec15771c31d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e235063c571071b4aba5132e84877008, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -562,7 +563,7 @@ Animator:
   m_GameObject: {fileID: 7425843549526784503}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 782f25c660defad409d7fed7f9e17ce5, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -574,6 +575,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6447809940633382858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7425843549526784503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 286f807c96a174c4f82a683b0e0faa07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationTriggerEnemy
+  enemyAttackscript: {fileID: 8167745954367733128}
+  detection: {fileID: 3639272999783830275}
 --- !u!1 &8551895218344405092
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,8 +616,8 @@ Transform:
   m_GameObject: {fileID: 8551895218344405092}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.0000002, y: 0, z: 0}
-  m_LocalScale: {x: 11.500066, y: 4.000265, z: 1}
+  m_LocalPosition: {x: 2, y: 0, z: 0}
+  m_LocalScale: {x: 11.500065, y: 4.000265, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1520735834969279610}

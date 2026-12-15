@@ -60,14 +60,8 @@ public class EnemyDetection : MonoBehaviour
 
     [SerializeField] public Animator animator;
 
-    public bool _hasTarget = false;
-    
-    public bool HasTarget
-    {
-        get => _hasTarget;
-        set => _hasTarget = value;
-    }
-    
+    public bool HasTarget { get; set; } = false;
+
     //private Collider2D currenthitbox;
 
     //private Collider2D idleHitBox;
@@ -114,9 +108,11 @@ public class EnemyDetection : MonoBehaviour
 
     private bool jumpCheckActive;
 
-    private readonly float coyoteTimer = 0.2f;
+    private const float CoyoteTimer = 0.2f;
 
     private float coyoteCounter;
+
+    public bool isAttacking = false;
 
 
     private void Awake()
@@ -141,7 +137,7 @@ public class EnemyDetection : MonoBehaviour
         }*/
     }
 
-    private void Move(float speed)
+    public void Move(float speed)
     {
         currentspeed = speed;
 
@@ -179,12 +175,16 @@ public class EnemyDetection : MonoBehaviour
 
     void Attack()
     {
-        Move(0);
         
-        animator.SetTrigger("Attack");
-        
-        attackScript.TryAttackPlayer();
-        
+        if (!isAttacking)
+        {
+            isAttacking = true;
+            Debug.Log("im trying to attack");
+            attackScript.TryAttackPlayer();
+            
+        }
+        Debug.Log("i tried");
+        Debug.Log(isAttacking);
     }
 
     public void ContinueHunt()
@@ -277,7 +277,7 @@ public class EnemyDetection : MonoBehaviour
         
         HasTarget = attackDetection.collidersDetected.Count > 0;
         
-        if (HasTarget)
+        if (HasTarget && playerDetected)
         {
             Move(0);
             detectionholdupTime = 0;
@@ -285,7 +285,7 @@ public class EnemyDetection : MonoBehaviour
             return;
         }
         
-        if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
+        if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f && !isAttacking)
         {
             Move(huntSpeed);
             jumpCheckActive = true;
@@ -425,7 +425,7 @@ public class EnemyDetection : MonoBehaviour
         if (isGrounded)
         {
             isJumping = false;
-            coyoteCounter = coyoteTimer;
+            coyoteCounter = CoyoteTimer;
         }
         else coyoteCounter -= Time.deltaTime;
 

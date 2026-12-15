@@ -54,11 +54,19 @@ public class EnemyAttack : MonoBehaviour
     {
         if (attackCooldownTimer <= 0)
         {
+            Debug.Log("i attacked");
+            animator.SetTrigger("Attack");
+            detectionScript.Move(0);
             attackCooldownTimer = attackCooldown;
+        }
+        else
+        {
+            detectionScript.ContinueHunt();
+            detectionScript.isAttacking = false;
         }
     }
 
-    void PlayerOnHit(int damage)
+    public void PlayerOnHit(int damage)
     {
         if (Physics2D.OverlapCircle(transform.position, 1f, 7))
         {
@@ -78,10 +86,7 @@ public class EnemyAttack : MonoBehaviour
         
             Destroy(hurtParticleSystem, 10);
             
-            
         }
-        
-        animator.SetBool("isHunt", true);
         
     }
 }
