@@ -45,9 +45,14 @@ public class GravityScript : MonoBehaviour
 
         RaycastHit2D groundRay = Physics2D.Raycast(rayOrigin, rayDir, relevantHipHeight,groundLayer);
         Debug.DrawRay(rayOrigin, rayDir * relevantHipHeight, groundRay.collider ? Color.green : Color.red);
-        
-        return (groundRay.collider);
-        
+
+        if (groundRay.collider)
+        {
+            return (!groundRay.collider.gameObject.CompareTag("NotGround"));
+        }
+
+        return (false);
+
     }
 
     private void FixedUpdate()

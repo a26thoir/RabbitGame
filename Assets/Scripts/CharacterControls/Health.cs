@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Health : MonoBehaviour
 {
@@ -60,7 +61,8 @@ public class Health : MonoBehaviour
         if (health <= 0)
         {
             health = 0;
-            Application.Quit();
+            Scene scene = SceneManager.GetActiveScene();
+            SceneManager.LoadScene(scene.name);
         }
     }
 }

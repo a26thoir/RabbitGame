@@ -226487,9 +226487,13 @@ PrefabInstance:
       value: Background_Music
       objectReference: {fileID: 0}
     - target: {fileID: 7417829581893473823, guid: 98ff818b4eb4040489d930a2530ad3ef, type: 3}
+      propertyPath: Loop
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7417829581893473823, guid: 98ff818b4eb4040489d930a2530ad3ef, type: 3}
       propertyPath: m_Resource
       value: 
-      objectReference: {fileID: 8300000, guid: ebf32fc7960a9ca4792a643497b594c7, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 7417829581893473823, guid: 98ff818b4eb4040489d930a2530ad3ef, type: 3}
       propertyPath: OutputAudioMixerGroup
       value: 
@@ -226497,7 +226501,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6502922892228609328, guid: 98ff818b4eb4040489d930a2530ad3ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2083656041}
   m_SourcePrefab: {fileID: 100100000, guid: 98ff818b4eb4040489d930a2530ad3ef, type: 3}
 --- !u!114 &1372410439 stripped
 MonoBehaviour:
@@ -246704,6 +246711,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1260864494207351295, guid: 6f21465dc392730489c45c85bf59d4c2, type: 3}
   m_PrefabInstance: {fileID: 2028933426}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2029383068 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6502922892228609328, guid: 98ff818b4eb4040489d930a2530ad3ef, type: 3}
+  m_PrefabInstance: {fileID: 1360176041}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2041711065
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -246918,6 +246930,35 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6175583585999987075, guid: 98ff818b4eb4040489d930a2530ad3ef, type: 3}
   m_PrefabInstance: {fileID: 1360176041}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2083656041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029383068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60708040025cf94882f0f914319c007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioPlay
+  dontDestroyOnLoad: 1
+  persistentId: Music
+  playOnStart: 1
+  oneShot: 0
+  startDelay: 0
+  playWithFade: 0
+  targetVolume: 1
+  fadeSpeed: 1
+  clipsToPlay:
+  - {fileID: 8300000, guid: ebf32fc7960a9ca4792a643497b594c7, type: 3}
+  - {fileID: 8300000, guid: 0810c81344618ac44bb18fcdcc46a930, type: 3}
+  minTime: 5
+  maxTime: 5
+  minVolume: 1
+  maxVolume: 1
+  minPitch: 1
+  maxPitch: 1
 --- !u!4 &2090496108 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1793687684528732944, guid: 8e937c4285bacf143a1e49769e93e937, type: 3}

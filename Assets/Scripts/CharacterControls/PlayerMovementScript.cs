@@ -17,9 +17,9 @@ public class PlayerMovementScript : MonoBehaviour
     public bool hasBouncedOnWall = false;
 
     private Vector2 inputDirection = Vector2.zero;
-    private bool jumpInput = false;
+    public bool jumpInput = false;
     private bool sprintInput = false;
-    private bool dashInput = false;
+    private bool dashInput = true;
     public bool airDashed = false;
     public bool inAirStream = false;
 
@@ -32,6 +32,7 @@ public class PlayerMovementScript : MonoBehaviour
     private float lastInputX = 0.0f;
     private float dashDirectionX = 1.0f;
     private float timeSinceGrounded = 0.0f; // Allows for adjusting minimum Jump height
+    private bool alreadyJumped = false;
 
     private Vector3 lastPos = Vector3.zero;
 
@@ -163,13 +164,7 @@ public class PlayerMovementScript : MonoBehaviour
         //mainCamera.transform.position = Vector3.Lerp(mainCamera.transform.position,)
     }
 
-    private void UpdateLastInputX()
-    {
-        if (horizontalVelocity.x != 0)
-        {
-            lastInputX = horizontalVelocity.x;
-        }
-    }
+    
 
     private void FixedUpdate()
     {
@@ -281,10 +276,10 @@ public class PlayerMovementScript : MonoBehaviour
         {
             timeSinceMoveInput = 0;
             horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSprintSpeed, Time.deltaTime);
-            UpdateLastInputX();
+            lastInputX = horizontalVelocity.x;
         }
         
-        else if (inputDirection.x != 0) // If player moves horizontally, calculates and applies speed
+        else if (inputDirection.x != 0 && sprinting) // If player moves horizontally, calculates and applies speed
         {
             timeSinceMoveInput = 0;
             float actualSpeed = walkAcceleration;
@@ -299,7 +294,15 @@ public class PlayerMovementScript : MonoBehaviour
             horizontalVelocity =
                 Vector2.ClampMagnitude(horizontalVelocity + (actualSpeed * Time.deltaTime * inputDirection), // Changed "walkAcceleration" to "actualSpeed"
                     maxSpeed);
-            UpdateLastInputX();
+            lastInputX = horizontalVelocity.x;
+        }
+        
+        else if (inputDirection.x != 0)
+        {
+            print(inputDirection);
+            horizontalVelocity.x = inputDirection.x * maxWalkSpeed;
+            timeSinceMoveInput = 0;
+            lastInputX = horizontalVelocity.x;
         }
         
         else // If no horizontal player input is detected, velocity/ movement is decelerated
@@ -335,11 +338,15 @@ public class PlayerMovementScript : MonoBehaviour
         }
         else if ((jumpInput && grounded) || (jumpInput && gravityScript.CoyoteTimeActive()))
         {
-            gravityScript.RemoveCoyoteTime();
-            verticalVelocity.y = jumpForce;
-            jumping = true;
-            grounded = false;
-            timeSinceGrounded = 0.0f; 
+            if (!alreadyJumped)
+            {
+                alreadyJumped = true;
+                gravityScript.RemoveCoyoteTime();
+                verticalVelocity.y = jumpForce;
+                jumping = true;
+                grounded = false;
+                timeSinceGrounded = 0.0f; 
+            }
             
             // THOR/ Nothing noteable changes when removed?
             //if (sprinting && inputDirection.x != 0) 
@@ -440,7 +447,6 @@ public class PlayerMovementScript : MonoBehaviour
         if (context.started && controlEnabled)
         {
             currentlyFacing = context.ReadValue<Vector2>().normalized;
-            UpdateLastInputX();
         }
     }
     
@@ -461,6 +467,10 @@ public void OnMove(InputAction.CallbackContext context)
                 dashDirectionX = -1;
             }
         }
+        else
+        {
+            inputDirection = Vector2.zero;
+        }
     }
 
     // Registers when player is pressing jump button
@@ -470,6 +480,7 @@ public void OnMove(InputAction.CallbackContext context)
         if (context.started && controlEnabled)
         {
             jumpInput = true;
+            alreadyJumped = false;
         }
         else if (context.canceled && controlEnabled)
         {

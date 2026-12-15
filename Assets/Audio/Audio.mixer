@@ -196,7 +196,7 @@ AudioMixerSnapshotController:
   m_SnapshotID: 358fe99cabae4c4419f7efc1ad6c22bd
   m_FloatValues:
     649c76408531b57488123fcad34700ab: -7.801756
-    2e0f765260b3beb4dbf5e93a4f6b0f53: 5.0500674
+    2e0f765260b3beb4dbf5e93a4f6b0f53: 4.2599573
     83bef296df28f8c479eb52dfa0bf36bc: -2.8115244
     07d5e50becc7ae745a133327464aca62: -0.057310402
     613f170ef3ab1d34cb0eeb09c10734e4: -0.37096673
@@ -229,8 +229,7 @@ AudioMixerGroupController:
   m_Name: Jump
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 439a473a58b319b4c86f9793a4d4a356
-  m_Children:
-  - {fileID: -7462799608317227452}
+  m_Children: []
   m_Volume: 2e0f765260b3beb4dbf5e93a4f6b0f53
   m_Pitch: 996847814ff0fcc49b1daca596e2658a
   m_Send: 00000000000000000000000000000000
@@ -264,6 +263,7 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: c9b8c6dd6ea076d4b8278773dfa36a92
   m_Children:
+  - {fileID: -7462799608317227452}
   - {fileID: 2338251021541708113}
   m_Volume: 07d5e50becc7ae745a133327464aca62
   m_Pitch: ff8761e4215e9ad4bbc9b23cccc0fbf6
