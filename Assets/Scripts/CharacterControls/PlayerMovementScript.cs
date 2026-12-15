@@ -19,7 +19,7 @@ public class PlayerMovementScript : MonoBehaviour
     private Vector2 inputDirection = Vector2.zero;
     public bool jumpInput = false;
     private bool sprintInput = false;
-    private bool dashInput = false;
+    private bool dashInput = true;
     public bool airDashed = false;
     public bool inAirStream = false;
 
