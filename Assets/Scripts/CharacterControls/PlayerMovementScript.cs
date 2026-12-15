@@ -164,13 +164,7 @@ public class PlayerMovementScript : MonoBehaviour
         //mainCamera.transform.position = Vector3.Lerp(mainCamera.transform.position,)
     }
 
-    private void UpdateLastInputX()
-    {
-        if (horizontalVelocity.x != 0)
-        {
-            lastInputX = horizontalVelocity.x;
-        }
-    }
+    
 
     private void FixedUpdate()
     {
@@ -282,10 +276,10 @@ public class PlayerMovementScript : MonoBehaviour
         {
             timeSinceMoveInput = 0;
             horizontalVelocity.x = math.lerp(horizontalVelocity.x, inputDirection.x * maxSprintSpeed, Time.deltaTime);
-            UpdateLastInputX();
+            lastInputX = horizontalVelocity.x;
         }
         
-        else if (inputDirection.x != 0) // If player moves horizontally, calculates and applies speed
+        else if (inputDirection.x != 0 && sprinting) // If player moves horizontally, calculates and applies speed
         {
             timeSinceMoveInput = 0;
             float actualSpeed = walkAcceleration;
@@ -300,7 +294,15 @@ public class PlayerMovementScript : MonoBehaviour
             horizontalVelocity =
                 Vector2.ClampMagnitude(horizontalVelocity + (actualSpeed * Time.deltaTime * inputDirection), // Changed "walkAcceleration" to "actualSpeed"
                     maxSpeed);
-            UpdateLastInputX();
+            lastInputX = horizontalVelocity.x;
+        }
+        
+        else if (inputDirection.x != 0)
+        {
+            print(inputDirection);
+            horizontalVelocity.x = inputDirection.x * maxWalkSpeed;
+            timeSinceMoveInput = 0;
+            lastInputX = horizontalVelocity.x;
         }
         
         else // If no horizontal player input is detected, velocity/ movement is decelerated
@@ -445,7 +447,6 @@ public class PlayerMovementScript : MonoBehaviour
         if (context.started && controlEnabled)
         {
             currentlyFacing = context.ReadValue<Vector2>().normalized;
-            UpdateLastInputX();
         }
     }
     
@@ -465,6 +466,10 @@ public void OnMove(InputAction.CallbackContext context)
             {
                 dashDirectionX = -1;
             }
+        }
+        else
+        {
+            inputDirection = Vector2.zero;
         }
     }
 
