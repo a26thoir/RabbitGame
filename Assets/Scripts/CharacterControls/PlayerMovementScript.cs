@@ -17,7 +17,7 @@ public class PlayerMovementScript : MonoBehaviour
     public bool hasBouncedOnWall = false;
 
     private Vector2 inputDirection = Vector2.zero;
-    private bool jumpInput = false;
+    public bool jumpInput = false;
     private bool sprintInput = false;
     private bool dashInput = false;
     public bool airDashed = false;

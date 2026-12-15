@@ -33,11 +33,12 @@ public class MushroomBounceScript : MonoBehaviour
         Debug.Log("huhs");
         if (other.gameObject.CompareTag("Player"))
         {
-            print("bro?");
+            
             PlayerMovementScript plrMoveScript = other.gameObject.GetComponent<PlayerMovementScript>();
 
-            if (plrMoveScript.jumping)
+            if (plrMoveScript.jumpInput)
             {
+                print("bro?");
                 plrMoveScript.verticalVelocity.y = 25;
             }
         }
