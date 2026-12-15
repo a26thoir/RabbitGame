@@ -122,7 +122,6 @@ public class EnemyDetection : MonoBehaviour
     private void Awake()
     {
         enemyBody = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
     }
 
     void Start()
@@ -171,6 +170,7 @@ public class EnemyDetection : MonoBehaviour
             if (!rayHit.collider)
             {
                 spotted = true;
+                lastKnownPosition = player.transform.position;
                 ChangeState(EnemyStates.Detect);
             }
             else spotted = false;
@@ -181,8 +181,14 @@ public class EnemyDetection : MonoBehaviour
     {
         Move(0);
         
+        animator.SetTrigger("Attack");
+        
         attackScript.TryAttackPlayer();
         
+    }
+
+    public void ContinueHunt()
+    {
         ChangeState(EnemyStates.Detect);
     }
 
@@ -242,86 +248,72 @@ public class EnemyDetection : MonoBehaviour
     private void Detect()
     {
         detectionholdupTime -= Time.deltaTime;
+
+        float distanceToPlayer = Vector3.Distance(player.transform.position, transform.position);
+
+        bool playerinRange = distanceToPlayer <= outerDetectionRadius;
         
-        if (Vector3.Distance(player.transform.position, transform.position) <= outerDetectionRadius
-            && detectionholdupTime >= 0)
+        if (detectionholdupTime >= 0)
         {
-            lastKnownPosition = player.transform.position;
+            if (playerinRange)
+            {
+                lastKnownPosition = player.transform.position;
+            }
             Move(0);
+            animator.SetBool("isDetect", true);
             return;
         }
+        animator.SetBool("isDetect", false);
+        animator.SetBool("isHunt", true);
+        
+        playerRaycast = true;
 
-        if (Vector3.Distance(player.transform.position, transform.position) <= outerDetectionRadius
-            && detectionholdupTime <= 0)
+        if (playerinRange && playerDetected)
         {
+            lastKnownPosition = player.transform.position;
 
-            playerRaycast = true;
-
-            if (playerDetected)
-            {
-                
-                lastKnownPosition = player.transform.position;
-                
-                Move(huntSpeed);
-
-                jumpCheckActive = true;
-
-                huntTime = 2.0f;
-
-                HasTarget = attackDetection.collidersDetected.Count > 0;
-            }
-            else
-            {
-                
-                if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
-                {
-                    Move(huntSpeed);
-                    jumpCheckActive = true;
-                }
-                else if (!isJumping && isGrounded)
-                {
-                    Move(0);
-                    jumpCheckActive = false;
-                }
-
-                huntTime -= Time.deltaTime;
-            }
+            huntTime = 2.0f;
         }
-        else if (detectionholdupTime <= 0)
+        
+        HasTarget = attackDetection.collidersDetected.Count > 0;
+        
+        if (HasTarget)
         {
-            if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.1f)
-            {
-                Move(huntSpeed);
-                jumpCheckActive = true;
-            }
-            else if (!isJumping && isGrounded)
-            {
-                Move(0);
-                jumpCheckActive = false;
-            }
+            Move(0);
+            detectionholdupTime = 0;
+            ChangeState(EnemyStates.Attack);
+            return;
+        }
+        
+        if (Mathf.Abs(lastKnownPosition.x - transform.position.x) > 0.2f)
+        {
+            Move(huntSpeed);
+            jumpCheckActive = true;
+        }
+        else if (!isJumping && isGrounded)
+        {
+            Move(0);
+            jumpCheckActive = false;
+        }
+
+        if (!playerDetected || !playerinRange)
+        {
             huntTime -= Time.deltaTime;
         }
 
-        if (huntTime <= 0)
+        if (huntTime <= 0 && isGrounded && !isJumping)
         {
             jumpCheckActive = false;
+            shouldJump = false;
             playerRaycast = false;
             
+            Move(0);
             
-            if (isGrounded && !isJumping)
-            {
-                Debug.Log("not detected");
-                ChangeState(EnemyStates.Idle);
-                spotted = false;
-                detectionholdupTime = 1.0f;
-                huntTime = 2.0f;
-            }
-        }
-
-        if (HasTarget)
-        {
-            detectionholdupTime = 0;
-            ChangeState(EnemyStates.Attack);
+            Debug.Log("not detected"); 
+            
+            spotted = false;
+            HasTarget = false;
+            ChangeState(EnemyStates.Idle);
         }
     }
     
@@ -329,6 +321,8 @@ public class EnemyDetection : MonoBehaviour
     private void Idle()
     {
         idleTimer -= Time.deltaTime;
+        
+        animator.SetBool("isIdle", true);
 
         Move(0);
 
@@ -346,6 +340,8 @@ public class EnemyDetection : MonoBehaviour
         if (raycastOffset < 0.1 && raycastOffset > 0) idleToPatroltimer -= Time.deltaTime;
 
         patrolRaycast = true;
+        
+        animator.SetBool("isPatrol", true);
         
         if (idleToPatroltimer <= 0 || (raycastOffset < 0.1 && raycastOffset > 0))
         {
@@ -369,6 +365,7 @@ public class EnemyDetection : MonoBehaviour
     {
         isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance,
             LayerMask.GetMask("Ground"));
+        animator.SetBool("isGrounded", isGrounded);
         
         if (patrolRaycast)
         {
@@ -455,11 +452,16 @@ public class EnemyDetection : MonoBehaviour
         bool wasPlayerBelow = lastKnownPosition.y < transform.position.y - playerBelowOffset;
 
         if (wasPlayerBelow) shouldJump = false;
+        if (!jumpCheckActive)
+        {
+            shouldJump = false;
+        }
         
+        // Movement
         enemyBody.linearVelocity = !shouldStop
             ? new Vector2(direction * currentspeed, enemyBody.linearVelocityY)
             : new Vector2(0, enemyBody.linearVelocity.y);
-        
+        //Jump
         if (shouldJump && isGrounded && !isJumping && coyoteCounter > 0f)
         {
             directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
@@ -469,7 +471,7 @@ public class EnemyDetection : MonoBehaviour
                     Vector2.up * jumpForce,
                     ForceMode2D.Impulse
                 );
-
+                
                 isJumping = true;
                 shouldJump = false;
                 coyoteCounter = 0f; 
@@ -486,18 +488,31 @@ public class EnemyDetection : MonoBehaviour
         switch (currentstate)
         {
             case EnemyStates.Idle:
+                animator.SetBool("isPatrol", false);
+                animator.SetBool("isHunt", false);
+                animator.SetBool("isDetect", false);
+                detectionholdupTime = 1.0f;
+                huntTime = 2.0f;
                 Idle();
                 break;
 
             case EnemyStates.Patrol:
+                animator.SetBool("isIdle", false);
+                animator.SetBool("isHunt", false);
+                animator.SetBool("isDetect", false);
                 Patrol();
                 break;
 
             case EnemyStates.Detect:
+                animator.SetBool("isPatrol", false);
+                animator.SetBool("isIdle", false);
                 Detect();
                 break;
             
             case EnemyStates.Attack:
+                animator.SetBool("isPatrol", false);
+                animator.SetBool("isHunt", false);
+                animator.SetBool("isDetect", false);
                 Attack();
                 break;
                 

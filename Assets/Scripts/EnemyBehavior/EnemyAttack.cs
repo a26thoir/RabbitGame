@@ -25,13 +25,7 @@ public class EnemyAttack : MonoBehaviour
 
     private void Awake()
     {   
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
-        else if (GetComponentInChildren<Animator>() == null)
-        {
-            gameObject.GetComponentInChildren<SpriteRenderer>().gameObject.GetComponent<Animator>();
-            animator = GetComponentInChildren<Animator>();
-        }
+        
         if (player == null)
             player = GameObject.FindWithTag("Player");
         if (detectionScript == null)
@@ -60,7 +54,6 @@ public class EnemyAttack : MonoBehaviour
     {
         if (attackCooldownTimer <= 0)
         {
-            animator.SetBool("Attack", true);
             attackCooldownTimer = attackCooldown;
         }
     }
@@ -84,6 +77,11 @@ public class EnemyAttack : MonoBehaviour
             playerAnimator.SetTrigger("Hurt");
         
             Destroy(hurtParticleSystem, 10);
+            
+            
         }
+        
+        animator.SetBool("isHunt", true);
+        
     }
 }
