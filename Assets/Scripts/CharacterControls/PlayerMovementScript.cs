@@ -32,6 +32,7 @@ public class PlayerMovementScript : MonoBehaviour
     private float lastInputX = 0.0f;
     private float dashDirectionX = 1.0f;
     private float timeSinceGrounded = 0.0f; // Allows for adjusting minimum Jump height
+    private bool alreadyJumped = false;
 
     private Vector3 lastPos = Vector3.zero;
 
@@ -335,11 +336,15 @@ public class PlayerMovementScript : MonoBehaviour
         }
         else if ((jumpInput && grounded) || (jumpInput && gravityScript.CoyoteTimeActive()))
         {
-            gravityScript.RemoveCoyoteTime();
-            verticalVelocity.y = jumpForce;
-            jumping = true;
-            grounded = false;
-            timeSinceGrounded = 0.0f; 
+            if (!alreadyJumped)
+            {
+                alreadyJumped = true;
+                gravityScript.RemoveCoyoteTime();
+                verticalVelocity.y = jumpForce;
+                jumping = true;
+                grounded = false;
+                timeSinceGrounded = 0.0f; 
+            }
             
             // THOR/ Nothing noteable changes when removed?
             //if (sprinting && inputDirection.x != 0) 
@@ -470,6 +475,7 @@ public void OnMove(InputAction.CallbackContext context)
         if (context.started && controlEnabled)
         {
             jumpInput = true;
+            alreadyJumped = false;
         }
         else if (context.canceled && controlEnabled)
         {
