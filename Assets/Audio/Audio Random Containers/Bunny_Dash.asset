@@ -6,8 +6,8 @@ AudioContainerElement:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SFX_Bunny_Dash_03_{-3880823895913482061}
-  m_AudioClip: {fileID: 8300000, guid: de8f259044b9ba34791c6a3b7fcd111f, type: 3}
+  m_Name: SFX_Bunny_Dash_01_{-3880823895913482061}
+  m_AudioClip: {fileID: 8300000, guid: 1947a8fc3119fb54cb788a95ee740dae, type: 3}
   m_Volume: 0
   m_Enabled: 1
 --- !u!1307931743 &6418180475301049370
