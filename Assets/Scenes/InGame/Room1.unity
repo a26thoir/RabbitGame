@@ -27125,7 +27125,7 @@ PrefabInstance:
     - target: {fileID: 3975411515518686517, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bc144a8439a505a418ca628f21f805ee, type: 2}
+      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     - target: {fileID: 5204824537248251658, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: m_Size.y
       value: 23
@@ -35437,7 +35437,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 728979058909559959, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1249831211451721829, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_Intensity
@@ -36085,7 +36085,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &389324483
 Transform:
   m_ObjectHideFlags: 0
@@ -38008,7 +38008,7 @@ PrefabInstance:
     - target: {fileID: 3975411515518686517, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bc144a8439a505a418ca628f21f805ee, type: 2}
+      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     - target: {fileID: 5204824537248251658, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: m_Size.x
       value: 276
@@ -43311,7 +43311,7 @@ PrefabInstance:
     - target: {fileID: 3975411515518686517, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bc144a8439a505a418ca628f21f805ee, type: 2}
+      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     - target: {fileID: 5204824537248251658, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: m_Size.x
       value: 155
@@ -46246,7 +46246,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bc144a8439a505a418ca628f21f805ee, type: 2}
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -228424,7 +228424,7 @@ PrefabInstance:
     - target: {fileID: 3975411515518686517, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bc144a8439a505a418ca628f21f805ee, type: 2}
+      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     - target: {fileID: 5204824537248251658, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: m_Size.x
       value: 337
@@ -247030,7 +247030,7 @@ PrefabInstance:
     - target: {fileID: 3975411515518686517, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bc144a8439a505a418ca628f21f805ee, type: 2}
+      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     - target: {fileID: 5204824537248251658, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: m_Size.x
       value: 175
@@ -250185,7 +250185,7 @@ PrefabInstance:
     - target: {fileID: 3975411515518686517, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bc144a8439a505a418ca628f21f805ee, type: 2}
+      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     - target: {fileID: 5204824537248251658, guid: abde546ef9035fe4aaf7336cac46aec1, type: 3}
       propertyPath: m_Color.b
       value: 0.7882353
