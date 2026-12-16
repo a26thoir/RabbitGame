@@ -26,7 +26,6 @@ public class DetectionZone : MonoBehaviour
     if (other.CompareTag("Player"))
     {
       collidersDetected.Remove(other);
-
     }
   }
 }
