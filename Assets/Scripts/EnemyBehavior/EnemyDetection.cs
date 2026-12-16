@@ -76,9 +76,10 @@ public class EnemyDetection : MonoBehaviour
 
     private Rigidbody2D enemyBody;
 
-    private bool isGrounded = true;
+    [Header("RÖR DU DÖR DU")]
+    [SerializeField] public bool isGrounded = true;
 
-    private bool isJumping;
+    public bool isJumping;
 
     private float idleTimer = 2.0f;
 
@@ -107,10 +108,6 @@ public class EnemyDetection : MonoBehaviour
     private bool changeDirection;
 
     private bool jumpCheckActive;
-
-    private const float CoyoteTimer = 0.2f;
-
-    private float coyoteCounter;
 
     public bool isAttacking = false;
 
@@ -363,14 +360,16 @@ public class EnemyDetection : MonoBehaviour
 
     private void FixedUpdate()
     {
-        isGrounded = (Physics2D.Raycast(groundCheck.position + new Vector3(1.2f,0), Vector2.down, groundCheckDistance,
+        isGrounded = Physics2D.Raycast(groundCheck.position + new Vector3(1.4f,0), Vector2.down, groundCheckDistance,
             LayerMask.GetMask("Ground")) 
                       || 
-                      Physics2D.Raycast(groundCheck.position - new Vector3(1.2f,0), Vector2.down, groundCheckDistance, 
-                          LayerMask.GetMask("Ground")));
+                      Physics2D.Raycast(groundCheck.position - new Vector3(1.4f,0), Vector2.down, groundCheckDistance, 
+                          LayerMask.GetMask("Ground"))
+                      || Physics2D.Raycast(groundCheck.position + new Vector3(0.1f,0), Vector2.down, groundCheckDistance, LayerMask.GetMask("Ground"));
         
-        Debug.DrawRay(groundCheck.position + new Vector3(1.2f,0), Vector2.down * groundCheckDistance, isGrounded ? Color.green : Color.red);
-        Debug.DrawRay(groundCheck.position - new Vector3(1.2f,0), Vector2.down * groundCheckDistance,isGrounded ? Color.green : Color.red);
+        Debug.DrawRay(groundCheck.position + new Vector3(1.4f,0), Vector2.down * groundCheckDistance, isGrounded ? Color.green : Color.red);
+        Debug.DrawRay(groundCheck.position - new Vector3(1.4f,0), Vector2.down * groundCheckDistance,isGrounded ? Color.green : Color.red);
+        Debug.DrawRay(groundCheck.position + new Vector3(0.1f,0), Vector2.down * groundCheckDistance, isGrounded ? Color.green :  Color.red);
         
         
         animator.SetBool("isGrounded", isGrounded);
@@ -433,9 +432,7 @@ public class EnemyDetection : MonoBehaviour
         if (isGrounded)
         {
             isJumping = false;
-            coyoteCounter = CoyoteTimer;
         }
-        else coyoteCounter -= Time.deltaTime;
 
         if (jumpCheckActive && !isJumping && isGrounded)
         {
@@ -470,10 +467,10 @@ public class EnemyDetection : MonoBehaviour
             ? new Vector2(direction * currentspeed, enemyBody.linearVelocityY)
             : new Vector2(0, enemyBody.linearVelocity.y);
         //Jump
-        if (shouldJump && isGrounded && !isJumping && coyoteCounter > 0f)
+        if (shouldJump && isGrounded && !isJumping)
         {
             directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
-            if (Mathf.Approximately(directionVector.x, direction))
+            if (Mathf.Approximately(directionVector.x, direction) && !isAttacking)
             {
                 enemyBody.AddForce(
                     Vector2.up * jumpForce,
@@ -482,7 +479,6 @@ public class EnemyDetection : MonoBehaviour
                 
                 isJumping = true;
                 shouldJump = false;
-                coyoteCounter = 0f; 
             }
         }
     }

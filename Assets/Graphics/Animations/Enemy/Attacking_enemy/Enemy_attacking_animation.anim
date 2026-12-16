@@ -26,7 +26,7 @@ AnimationClip:
       value: {fileID: 21300000, guid: 5000a2fe73bda0f4588d9b3e1f85cab5, type: 3}
     - time: 0.33333334
       value: {fileID: 21300000, guid: 5a8f3b732b3abdd49814083c8f97eaec, type: 3}
-    - time: 0.75
+    - time: 0.5
       value: {fileID: 21300000, guid: 1587106330f779146abdfc29dc86216c, type: 3}
     attribute: m_Sprite
     path: 
@@ -59,7 +59,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.8333333
+    m_StopTime: 0.5833333
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -79,7 +79,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.75
+  - time: 0.5
     functionName: AnimationTrigger
     data: 
     objectReferenceParameter: {fileID: 0}
