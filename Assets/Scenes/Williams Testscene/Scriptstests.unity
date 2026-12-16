@@ -1262,10 +1262,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1660271326}
-    - target: {fileID: 3639272999783830275, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
-      propertyPath: raycastOffset
-      value: 1.7
-      objectReference: {fileID: 0}
     - target: {fileID: 8167745954367733128, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
       propertyPath: health
       value: 
@@ -1274,10 +1270,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1660271326}
-    - target: {fileID: 8167745954367733128, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
-      propertyPath: attackCooldown
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 9123184964501459479, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11

@@ -56,7 +56,7 @@ public class EnemyAttack : MonoBehaviour
 
     public void TryAttackPlayer()
     {
-        if (attackCooldownTimer <= 0 &&  !detectionScript.isJumping && detectionScript.isAttacking)
+        if (attackCooldownTimer <= 0 && !detectionScript.isJumping && detectionScript.isAttacking)
         {
             animator.SetTrigger("Attack");
             detectionScript.Move(0);

@@ -472,6 +472,7 @@ public class EnemyDetection : MonoBehaviour
             directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
             if (Mathf.Approximately(directionVector.x, direction) && !isAttacking)
             {
+                enemyBody.linearVelocity = new Vector2(enemyBody.linearVelocity.x, 0f);
                 enemyBody.AddForce(
                     Vector2.up * jumpForce,
                     ForceMode2D.Impulse
@@ -504,6 +505,8 @@ public class EnemyDetection : MonoBehaviour
                 animator.SetBool("isIdle", false);
                 animator.SetBool("isHunt", false);
                 animator.SetBool("isDetect", false);
+                detectionholdupTime = 1.0f;
+                huntTime = 2.0f;
                 Patrol();
                 break;
 
