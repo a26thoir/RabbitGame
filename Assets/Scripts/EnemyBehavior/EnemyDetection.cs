@@ -179,11 +179,11 @@ public class EnemyDetection : MonoBehaviour
         if (!isAttacking)
         {
             isAttacking = true;
-            Debug.Log("im trying to attack");
+            
             attackScript.TryAttackPlayer();
             
         }
-        Debug.Log("i tried");
+        
         Debug.Log(isAttacking);
     }
 
@@ -290,7 +290,7 @@ public class EnemyDetection : MonoBehaviour
             Move(huntSpeed);
             jumpCheckActive = true;
         }
-        else if (!isJumping && isGrounded)
+        else if (!isJumping && isGrounded && !isAttacking)
         {
             Move(0);
             jumpCheckActive = false;
@@ -363,8 +363,16 @@ public class EnemyDetection : MonoBehaviour
 
     private void FixedUpdate()
     {
-        isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance,
-            LayerMask.GetMask("Ground"));
+        isGrounded = (Physics2D.Raycast(groundCheck.position + new Vector3(1.2f,0), Vector2.down, groundCheckDistance,
+            LayerMask.GetMask("Ground")) 
+                      || 
+                      Physics2D.Raycast(groundCheck.position - new Vector3(1.2f,0), Vector2.down, groundCheckDistance, 
+                          LayerMask.GetMask("Ground")));
+        
+        Debug.DrawRay(groundCheck.position + new Vector3(1.2f,0), Vector2.down * groundCheckDistance, isGrounded ? Color.green : Color.red);
+        Debug.DrawRay(groundCheck.position - new Vector3(1.2f,0), Vector2.down * groundCheckDistance,isGrounded ? Color.green : Color.red);
+        
+        
         animator.SetBool("isGrounded", isGrounded);
         
         if (patrolRaycast)

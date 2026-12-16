@@ -18,7 +18,11 @@ public class EnemyAttack : MonoBehaviour
 
     [SerializeField] private float attackCooldown = 1.5f;
 
-    //[SerializeField] private GameObject playerDamageZone;
+    [SerializeField] private Transform playerDamageZone;
+
+    [SerializeField] private float damageRadius = 2.0f;
+    
+    [SerializeField] private int damageAmount = 1;
 
     private float attackCooldownTimer;
 
@@ -54,7 +58,6 @@ public class EnemyAttack : MonoBehaviour
     {
         if (attackCooldownTimer <= 0)
         {
-            Debug.Log("i attacked");
             animator.SetTrigger("Attack");
             detectionScript.Move(0);
             attackCooldownTimer = attackCooldown;
@@ -66,25 +69,30 @@ public class EnemyAttack : MonoBehaviour
         }
     }
 
-    public void PlayerOnHit(int damage)
+    public void PlayerOnHit()
     {
-        if (Physics2D.OverlapCircle(transform.position, 1f, 7))
+        Debug.Log("tried to hit player, is it in the radius?");
+        Collider2D hit = Physics2D.OverlapCircle(playerDamageZone.position, damageRadius, LayerMask.GetMask("PlayerLayer"));
+        Debug.Log(hit);
+        if (hit != null)
         {
+            Debug.Log("Player Hit");
+            
             GameObject hurtParticleGameObject = Instantiate(hurtParticle, player.transform.position, Quaternion.identity);
 
             ParticleSystem hurtParticleSystem = hurtParticleGameObject.GetComponentInChildren<ParticleSystem>();
         
             hurtParticleSystem.Play();
         
-            hurtParticleSystem.GetComponent<AudioSource>().Play();
+            hurtParticleGameObject.GetComponent<AudioSource>().Play();
         
-            health.OnDamage(damage);
+            health.OnDamage(damageAmount);
 
             Animator playerAnimator = player.GetComponent<Animator>();
         
-            playerAnimator.SetTrigger("Hurt");
+            //playerAnimator.SetTrigger("Hurt");
         
-            Destroy(hurtParticleSystem, 10);
+            Destroy(hurtParticleGameObject, 10);
             
         }
         

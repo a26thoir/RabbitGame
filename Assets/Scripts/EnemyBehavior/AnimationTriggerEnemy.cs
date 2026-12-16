@@ -10,6 +10,6 @@ public class AnimationTriggerEnemy : MonoBehaviour
     public void AnimationTrigger()
     {
         detection.isAttacking = false;
-        enemyAttackscript.PlayerOnHit(1);
+        enemyAttackscript.PlayerOnHit();
     }
 }
