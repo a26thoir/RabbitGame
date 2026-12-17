@@ -56,6 +56,19 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    private void OnSubmit(InputAction.CallbackContext context)
+    {
+        if (!context.performed)
+        {
+            return;
+        }
+
+        if (context.performed)
+        {
+            pauseButtons[menyChoice].onClick.Invoke();
+        }
+    }
+
     public void OnPause(InputAction.CallbackContext context)
     {
         if (!context.performed)
