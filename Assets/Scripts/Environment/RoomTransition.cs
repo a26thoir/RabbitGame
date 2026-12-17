@@ -30,15 +30,30 @@ public class RoomTransition : MonoBehaviour
         animator.SetTrigger("FadeOut");
     }
 
-    public void NextScene()
+    public void AnimationtoQuit()
     {
+        animator.SetTrigger("Quit");
+    }
+
+    public void AnimationtoMain()
+    {
+        animator.SetTrigger("Main");
+    }
+
+    public void NextScene(string nextSceneName)
+    {
+        if (nextSceneName == null)
+        {
+            nextSceneName = targetSceneName;
+        }
+        
         int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
 
-        if (nextSceneIndex <= SceneManager.sceneCountInBuildSettings)
+        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
         {
-            if (SceneManager.GetActiveScene().name != targetSceneName && SceneManager.GetActiveScene().buildIndex < nextSceneIndex)
+            if (SceneManager.GetActiveScene().name != nextSceneName && SceneManager.GetActiveScene().buildIndex < nextSceneIndex)
             {
-                SceneManager.LoadScene(targetSceneName);
+                SceneManager.LoadScene(nextSceneName);
             }
             else if (SceneManager.GetActiveScene().buildIndex != targetSceneIndex)
             {

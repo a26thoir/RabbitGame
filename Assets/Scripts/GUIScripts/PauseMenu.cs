@@ -69,6 +69,11 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    public void Pause()
+    {
+            isPaused = !isPaused;
+    }
+
     public void OnPause(InputAction.CallbackContext context)
     {
         if (!context.performed)
@@ -86,6 +91,8 @@ public class PauseMenu : MonoBehaviour
     {
         isPaused = false;
         
+        animator.SetBool("isPaused", isPaused);
+        
         playerInput.SwitchCurrentActionMap("Player");
         
         Time.timeScale = 1;
@@ -95,6 +102,8 @@ public class PauseMenu : MonoBehaviour
     private void Paused()
     {
         isPaused = true;
+     
+        animator.SetBool("isPaused", isPaused);
         
         playerInput.SwitchCurrentActionMap("UI");
         
