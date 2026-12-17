@@ -42454,7 +42454,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6334251530443714380, guid: c059a4e5442350b42843f4e70cec2da9, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43332,7 +43332,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &389324483
 Transform:
   m_ObjectHideFlags: 0
@@ -51892,13 +51892,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1103409879}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.7679052, w: 0.64056355}
-  m_LocalPosition: {x: -110.55, y: 30.7, z: 0}
-  m_LocalScale: {x: 4.6452093, y: 5.1911592, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: 0.99998236, w: 0.005939593}
+  m_LocalPosition: {x: -107.75, y: 27.25, z: 0}
+  m_LocalScale: {x: 2.504179, y: 2.0858426, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 221110506}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 100.332}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 179.319}
 --- !u!212 &1103409881
 SpriteRenderer:
   serializedVersion: 2
@@ -51947,10 +51947,10 @@ SpriteRenderer:
   m_SortingLayerID: -1975258119
   m_SortingLayer: 1
   m_SortingOrder: 20
-  m_MaskInteraction: 1
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 6853316077166303748, guid: caec36c4a03951041b8d79c6b95bd7b6, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 5.71, y: 9.42}
@@ -238786,7 +238786,7 @@ SpriteRenderer:
   m_SortingLayerID: -1975258119
   m_SortingLayer: 1
   m_SortingOrder: 20
-  m_MaskInteraction: 1
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 6853316077166303748, guid: caec36c4a03951041b8d79c6b95bd7b6, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
@@ -614201,7 +614201,7 @@ SpriteRenderer:
   m_SortingLayerID: -1975258119
   m_SortingLayer: 1
   m_SortingOrder: 20
-  m_MaskInteraction: 1
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 6853316077166303748, guid: caec36c4a03951041b8d79c6b95bd7b6, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
@@ -614378,7 +614378,7 @@ SpriteRenderer:
   m_SortingLayerID: -1975258119
   m_SortingLayer: 1
   m_SortingOrder: 20
-  m_MaskInteraction: 1
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 6853316077166303748, guid: caec36c4a03951041b8d79c6b95bd7b6, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0
