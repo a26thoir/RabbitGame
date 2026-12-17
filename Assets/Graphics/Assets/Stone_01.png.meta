@@ -103,9 +103,9 @@ TextureImporter:
       name: Stone_01_0
       rect:
         serializedVersion: 2
-        x: 2
+        x: 0
         y: 0
-        width: 510
+        width: 512
         height: 283
       alignment: 0
       pivot: {x: 0, y: 0}
