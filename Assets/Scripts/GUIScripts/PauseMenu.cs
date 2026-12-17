@@ -1,11 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class PauseMenu : MonoBehaviour
 {
     
     [SerializeField] Animator animator;
     [SerializeField] PlayerInput playerInput;
+    
+    [SerializeField] private List <Button> pauseButtons = new List<Button>();
+
+    private int menyChoice = 0;
     
     
 
@@ -19,9 +25,35 @@ public class PauseMenu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
-        
-        
+        if (isPaused)
+        {
+            Paused();
+        }
+        else 
+        {
+            Resume();
+        }
+    }
+
+    private void OnNavigate(InputAction.CallbackContext context)
+    {
+        if (!context.performed)
+        {
+            return;
+        }
+
+        if (context.performed)
+        {
+            int trymeny = menyChoice;
+            Vector2 value = context.ReadValue<Vector2>().normalized;
+            if (value.y < 0) trymeny--;
+            if (value.y > 0) trymeny++;
+
+            if (trymeny < pauseButtons.Count || trymeny >= 0)
+            {
+                menyChoice = trymeny;
+            }
+        }
     }
 
     public void OnPause(InputAction.CallbackContext context)
@@ -41,7 +73,7 @@ public class PauseMenu : MonoBehaviour
     {
         isPaused = false;
         
-        playerInput.SwitchCurrentActionMap("Gameplay");
+        playerInput.SwitchCurrentActionMap("Player");
         
         Time.timeScale = 1;
     }
@@ -50,10 +82,9 @@ public class PauseMenu : MonoBehaviour
     private void Paused()
     {
         isPaused = true;
-     
         
-        playerInput.SwitchCurrentActionMap("Pa");
+        playerInput.SwitchCurrentActionMap("UI");
+        
         Time.timeScale = 0;
-        
     }
 }
