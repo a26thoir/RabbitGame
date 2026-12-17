@@ -245,7 +245,7 @@ public class PlayerMovementScript : MonoBehaviour
         {
             sprinting = false;
         }
-
+        
         DashFunction();
         
         //maxSpeed float controls the maximum speed of the character
