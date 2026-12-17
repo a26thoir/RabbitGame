@@ -52,7 +52,7 @@ MonoBehaviour:
   raycastOffset: 1.7
   rayDistance: 4
   patrolSpeed: 4
-  huntSpeed: 13
+  huntSpeed: 17
   direction: -1
   groundCheck: {fileID: 8787331124565983004}
   groundCheckDistance: 0.4
