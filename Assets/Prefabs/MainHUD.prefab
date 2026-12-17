@@ -119,7 +119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitPointUI
   healthScript: {fileID: 0}
   emptyHeart: {fileID: 0}
-  fullHeart: {fileID: -3826217083543352081, guid: 61019e77e50e8774598d2c3dcb18211d, type: 3}
+  fullHeart: {fileID: 2827738103819532348, guid: f0ecf00c6e5fa194f8cb6a37a1b78ccd, type: 3}
   hearts:
   - {fileID: 3195119548459239749}
   - {fileID: 4163067142080040124}
