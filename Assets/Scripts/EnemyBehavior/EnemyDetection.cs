@@ -145,7 +145,7 @@ public class EnemyDetection : MonoBehaviour
         else shouldStop = false;
     }
 
-    void RaycastPlayer(Collider2D other)
+    public void RaycastPlayer(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {

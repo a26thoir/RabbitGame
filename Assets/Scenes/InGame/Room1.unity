@@ -44451,11 +44451,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3220198373337695369, guid: 382e3039a8e7d464a8529951529ca4fd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -291
+      value: -289
       objectReference: {fileID: 0}
     - target: {fileID: 3220198373337695369, guid: 382e3039a8e7d464a8529951529ca4fd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2
+      value: -1.9013472
       objectReference: {fileID: 0}
     - target: {fileID: 3220198373337695369, guid: 382e3039a8e7d464a8529951529ca4fd, type: 3}
       propertyPath: m_LocalPosition.z
@@ -51709,6 +51709,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 174847920188753574, guid: 4772b006a916403439d83da635ed2905, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 174847920188753574, guid: 4772b006a916403439d83da635ed2905, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 174847920188753574, guid: 4772b006a916403439d83da635ed2905, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 472554436965139012, guid: 4772b006a916403439d83da635ed2905, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -51797,14 +51809,6 @@ PrefabInstance:
       propertyPath: exitCollider
       value: 
       objectReference: {fileID: 3760478485694937276}
-    - target: {fileID: 3822688797647340230, guid: 4772b006a916403439d83da635ed2905, type: 3}
-      propertyPath: targetSceneName
-      value: Room2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3822688797647340230, guid: 4772b006a916403439d83da635ed2905, type: 3}
-      propertyPath: targetSceneIndex
-      value: 2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -606641,7 +606645,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3220198373337695369, guid: 382e3039a8e7d464a8529951529ca4fd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -14
+      value: -14.105636
       objectReference: {fileID: 0}
     - target: {fileID: 3220198373337695369, guid: 382e3039a8e7d464a8529951529ca4fd, type: 3}
       propertyPath: m_LocalPosition.z
@@ -613125,7 +613129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2044127628}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: ThornTiles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -616977,6 +616981,10 @@ PrefabInstance:
     - target: {fileID: 2970930224579056139, guid: 3432df29b65ab624fb51edfe2ce4b904, type: 3}
       propertyPath: m_Name
       value: RoomExit
+      objectReference: {fileID: 0}
+    - target: {fileID: 2970930224579056139, guid: 3432df29b65ab624fb51edfe2ce4b904, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4314306257017390286, guid: 3432df29b65ab624fb51edfe2ce4b904, type: 3}
       propertyPath: m_LocalScale.x
