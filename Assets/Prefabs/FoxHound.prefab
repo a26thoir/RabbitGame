@@ -54,7 +54,7 @@ MonoBehaviour:
   huntSpeed: 13
   direction: -1
   groundCheck: {fileID: 8787331124565983004}
-  groundCheckDistance: 0.5
+  groundCheckDistance: 0.4
   wallRaycastCheckDistance: 1
   jumpRayCheckDistance: 3
   detectionZone: {fileID: 0}
@@ -63,9 +63,9 @@ MonoBehaviour:
   attackDetection: {fileID: 1348399766849190543}
   attackScript: {fileID: 8167745954367733128}
   animator: {fileID: 8624937044000768399}
-  jumpForce: 25
+  jumpForce: 35
   playerBelowOffset: 1.75
-  isGrounded: 1
+  isGrounded: 0
   isJumping: 0
   isAttacking: 0
 --- !u!50 &7370170963574138437
@@ -83,7 +83,7 @@ Rigidbody2D:
   m_Mass: 2
   m_LinearDamping: 0
   m_AngularDamping: 0
-  m_GravityScale: 3
+  m_GravityScale: 4
   m_Material: {fileID: 6200000, guid: 27c8297b2ad0ae24ab264136c963ecc0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -113,7 +113,7 @@ MonoBehaviour:
   detectZoneScript: {fileID: 1348399766849190543}
   health: {fileID: 0}
   hurtParticle: {fileID: 7469302409481432872, guid: e41b4d098b4871b49b61f27fe51a1ab6, type: 3}
-  attackCooldown: 1
+  attackCooldown: 1.5
   playerDamageZone: {fileID: 6907897026633343607}
   damageRadius: 3
   damageAmount: 1
@@ -797,7 +797,7 @@ GameObject:
   - component: {fileID: 8651430380934888778}
   - component: {fileID: 5604354553207304503}
   m_Layer: 9
-  m_Name: GameObject
+  m_Name: Wall_Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -852,7 +852,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 2.605472, y: 3.3424263}
+  m_Offset: {x: 2.5907216, y: 2.9771118}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -862,5 +862,5 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6.210946, y: 5.9746885}
+  m_Size: {x: 6.181445, y: 5.2440596}
   m_EdgeRadius: 0

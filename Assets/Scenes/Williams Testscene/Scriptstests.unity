@@ -1262,6 +1262,38 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1660271326}
+    - target: {fileID: 3639272999783830275, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: jumpForce
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 3639272999783830275, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: isGrounded
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3639272999783830275, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: groundCheckDistance
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604354553207304503, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: m_Size.x
+      value: 6.181445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604354553207304503, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: m_Size.y
+      value: 5.2440596
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604354553207304503, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: m_Offset.x
+      value: 2.5907216
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604354553207304503, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: m_Offset.y
+      value: 2.9771118
+      objectReference: {fileID: 0}
+    - target: {fileID: 7370170963574138437, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: m_GravityScale
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 8167745954367733128, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
       propertyPath: health
       value: 
@@ -1270,6 +1302,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1660271326}
+    - target: {fileID: 8167745954367733128, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: attackCooldown
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8923069846239879539, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
+      propertyPath: m_Name
+      value: Wall_Collider
+      objectReference: {fileID: 0}
     - target: {fileID: 9123184964501459479, guid: d1edba289ebc93645b347c3124b2d5ad, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11
