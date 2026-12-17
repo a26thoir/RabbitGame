@@ -1078,8 +1078,8 @@ MonoBehaviour:
   m_LightType: 3
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.3
-  m_Color: {r: 0.8962264, g: 0.6368571, b: 0.4438857, a: 1}
-  m_Intensity: 0.5
+  m_Color: {r: 0.9811321, g: 0.7336508, b: 0.5507298, a: 1}
+  m_Intensity: 0.65
   m_LightVolumeIntensity: 0.005
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000f9f3438a
@@ -1088,7 +1088,7 @@ MonoBehaviour:
   m_LightOrder: 0
   m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
-  m_NormalMapDistance: 3
+  m_NormalMapDistance: 15
   m_NormalMapQuality: 1
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
