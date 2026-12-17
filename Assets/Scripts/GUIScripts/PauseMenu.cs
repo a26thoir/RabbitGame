@@ -41,7 +41,7 @@ public class PauseMenu : MonoBehaviour
     {
         isPaused = false;
         
-        playerInput.SwitchCurrentActionMap("Pause");
+        playerInput.SwitchCurrentActionMap("Gameplay");
         
         Time.timeScale = 1;
     }
@@ -52,6 +52,7 @@ public class PauseMenu : MonoBehaviour
         isPaused = true;
      
         
+        playerInput.SwitchCurrentActionMap("Pa");
         Time.timeScale = 0;
         
     }
