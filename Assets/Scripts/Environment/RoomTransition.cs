@@ -42,7 +42,7 @@ public class RoomTransition : MonoBehaviour
 
     public void NextScene(string nextSceneName)
     {
-        if (nextSceneName == null)
+        if (targetSceneName != null)
         {
             nextSceneName = targetSceneName;
         }

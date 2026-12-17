@@ -56861,6 +56861,14 @@ PrefabInstance:
       propertyPath: exitCollider
       value: 
       objectReference: {fileID: 3760478485694937276}
+    - target: {fileID: 3822688797647340230, guid: 4772b006a916403439d83da635ed2905, type: 3}
+      propertyPath: targetSceneName
+      value: MainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3822688797647340230, guid: 4772b006a916403439d83da635ed2905, type: 3}
+      propertyPath: targetSceneIndex
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -627125,7 +627133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2970930224579056139, guid: 3432df29b65ab624fb51edfe2ce4b904, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4314306257017390286, guid: 3432df29b65ab624fb51edfe2ce4b904, type: 3}
       propertyPath: m_LocalScale.x
