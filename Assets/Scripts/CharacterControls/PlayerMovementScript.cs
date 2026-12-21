@@ -174,8 +174,8 @@ public class PlayerMovementScript : MonoBehaviour
             verticalVelocity.y = rigidbody.linearVelocity.y;
         }
         
-        timeSinceGrounded += Time.deltaTime; 
-        grounded = gravityScript.isGrounded();
+        timeSinceGrounded += Time.deltaTime;
+        grounded = gravityScript.IsGrounded();
         verticalVelocity =
             gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
 
@@ -217,7 +217,7 @@ public class PlayerMovementScript : MonoBehaviour
             jumping = false;
         }
 
-        if (touchingWall && !hasBouncedOnWall)
+        /*if (touchingWall && !hasBouncedOnWall)
         {
             if (Math.Abs(horizontalVelocity.magnitude) >= 15f) // Changed from "> initalSpeed + walkAcceleration" to ">= 15f"
             {
@@ -231,7 +231,7 @@ public class PlayerMovementScript : MonoBehaviour
             }
 
             hasBouncedOnWall = true;
-        }
+        }*/
 
         //Toggles sprinting and initiates dash
         if (sprintInput && !sprinting)
@@ -299,7 +299,7 @@ public class PlayerMovementScript : MonoBehaviour
         
         else if (inputDirection.x != 0)
         {
-            print(inputDirection);
+            //print(inputDirection);
             horizontalVelocity.x = inputDirection.x * maxWalkSpeed;
             timeSinceMoveInput = 0;
             lastInputX = horizontalVelocity.x;
@@ -344,7 +344,7 @@ public class PlayerMovementScript : MonoBehaviour
                 gravityScript.RemoveCoyoteTime();
                 verticalVelocity.y = jumpForce;
                 jumping = true;
-                grounded = false;
+                //grounded = false;
                 timeSinceGrounded = 0.0f; 
             }
             

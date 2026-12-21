@@ -10,6 +10,7 @@ public class Health : MonoBehaviour
     public Vector3 respawnPoint;
 
     [SerializeField] private float invFrame = 0.5f;
+    [SerializeField] private PlayerMovementScript movementScript;
 
     void Awake()
     {
@@ -26,6 +27,12 @@ public class Health : MonoBehaviour
         {
             health -= amount;
             invFrame = 0.5f;
+
+            if (movementScript)
+            {
+                movementScript.horizontalVelocity = Vector2.zero;
+                movementScript.verticalVelocity = Vector2.zero;
+            }
         }
     }
 

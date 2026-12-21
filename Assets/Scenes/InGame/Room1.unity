@@ -48911,7 +48911,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: W,A,S,D to move
+  m_text: A & D to move
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6db60f968ec2af8419a1260d9487fd6e, type: 2}
   m_sharedMaterial: {fileID: -6801964632938727452, guid: 6db60f968ec2af8419a1260d9487fd6e, type: 2}
