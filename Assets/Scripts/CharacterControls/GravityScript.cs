@@ -61,7 +61,7 @@ public class GravityScript : MonoBehaviour
     
     public bool isTouchingWall()
     {
-        return (false); //(characterCollider.IsTouching(wallContactFilter));
+        return (characterCollider.IsTouching(wallContactFilter));
     }
     
     // Calculates and applies gravity

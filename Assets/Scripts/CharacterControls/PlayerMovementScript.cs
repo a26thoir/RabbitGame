@@ -5,6 +5,7 @@ using Unity.Mathematics;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerMovementScript : MonoBehaviour
 {
@@ -58,6 +59,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     [Header("Movement Values")] [SerializeField]
     private float maxSprintSpeed = 20f;
+    public bool canWallJump = false;
 
     [SerializeField] private float maxWalkSpeed = 8f;
     [SerializeField] private float walkAcceleration = 15f;
@@ -85,6 +87,8 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void Awake()
     {
+        canWallJump = SceneManager.GetActiveScene().name == "Room2";
+        
         rigidbody = GetComponent<Rigidbody2D>();
         transform = GetComponent<Transform>();
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -176,10 +180,15 @@ public class PlayerMovementScript : MonoBehaviour
         
         timeSinceGrounded += Time.deltaTime;
         grounded = gravityScript.IsGrounded();
+        bool touchingWall = canWallJump && gravityScript.isTouchingWall() && !grounded;
         verticalVelocity =
-            gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
-
-        bool touchingWall = gravityScript.isTouchingWall();
+            gravityScript.ApplyGravity(grounded || touchingWall, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
+        if (touchingWall)
+        {
+            verticalVelocity.y = -5f;
+            horizontalVelocity.x = 0f;
+        }
+        
 
         if (grounded)
         {
