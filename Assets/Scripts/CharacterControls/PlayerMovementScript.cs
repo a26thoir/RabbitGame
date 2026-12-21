@@ -162,8 +162,9 @@ public class PlayerMovementScript : MonoBehaviour
             }
             else
             {
-                float verticalClamp = math.pow(math.clamp(verticalVelocity.y * -1f, -jumpForce, jumpForce), 1);
-                float verticalPercent = (verticalClamp + jumpForce) / (jumpForce * 2);
+                float span = 1f;
+                float verticalClamp = math.pow(math.clamp(verticalVelocity.y * -0.85f, -jumpForce * span, jumpForce * span), 1);
+                float verticalPercent = (verticalClamp + jumpForce) / (jumpForce * span * 2);
                 animator.Play("Jumping", 0, verticalPercent);
             }
         }
@@ -401,7 +402,7 @@ public class PlayerMovementScript : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D other)
     {
-        float xDelta = collider.bounds.center.x - other.GetContact(1).point.x;
+        float xDelta = collider.bounds.center.x - other.GetContact(0).point.x;
 
         tickReducedFloats["movementOverwrite"] = 0f;
         
