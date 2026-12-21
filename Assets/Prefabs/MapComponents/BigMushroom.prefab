@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4396702707228075510}
   - component: {fileID: 3055310193057280958}
   - component: {fileID: 7072593627122610258}
+  - component: {fileID: 8557846738918521121}
   m_Layer: 6
   m_Name: BigMushroom
   m_TagString: Untagged
@@ -150,6 +151,72 @@ PlatformEffector2D:
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
+--- !u!114 &8557846738918521121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7555010017403498209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 1
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 0.5
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0.008899927, y: 5.3726997, z: 0}
+    m_Extent: {x: 6.6331997, y: 3.0723, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 2
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -1.8721037, y: 4.301309, z: 0}
+  - {x: 2.7539413, y: 4.336347, z: 0}
+  - {x: 3.6905386, y: 4.3926296, z: 0}
+  - {x: 4.4234943, y: 4.823136, z: 0}
+  - {x: 4.642026, y: 5.495546, z: 0}
+  - {x: 4.2717204, y: 5.9908304, z: 0}
+  - {x: 3.0517547, y: 6.3702865, z: 0}
+  - {x: 2.0112197, y: 6.4453263, z: 0}
+  - {x: 0.5403362, y: 6.4033027, z: 0}
+  - {x: -1.1322814, y: 6.260415, z: 0}
+  - {x: -1.9055586, y: 6.428518, z: 0}
+  - {x: -3.1158984, y: 6.4201126, z: 0}
+  - {x: -3.4720259, y: 6.3450713, z: 0}
+  - {x: -4.350309, y: 5.9334273, z: 0}
+  - {x: -4.6256666, y: 5.4928536, z: 0}
+  - {x: -4.4493766, y: 5.2080703, z: 0}
+  - {x: -3.9097369, y: 4.868707, z: 0}
+  - {x: -3.1387358, y: 4.6300626, z: 0}
 --- !u!1 &9201331031641401383
 GameObject:
   m_ObjectHideFlags: 0

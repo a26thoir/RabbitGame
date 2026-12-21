@@ -69,6 +69,7 @@ public class EnemyDetection : MonoBehaviour
     //private Collider2D runHitBox;
 
     [SerializeField] private float jumpForce = 2.0f;
+    [SerializeField] private bool canJump = false;
 
     [SerializeField] private float playerBelowOffset = 0.5f;
 
@@ -434,7 +435,7 @@ public class EnemyDetection : MonoBehaviour
             isJumping = false;
         }
 
-        if (jumpCheckActive && !isJumping && isGrounded)
+        if (canJump && jumpCheckActive && !isJumping && isGrounded)
         {
             Vector2 rayOrigin = (Vector2)eyePosition.position;
 
@@ -467,7 +468,7 @@ public class EnemyDetection : MonoBehaviour
             ? new Vector2(direction * currentspeed, enemyBody.linearVelocityY)
             : new Vector2(0, enemyBody.linearVelocity.y);
         //Jump
-        if (shouldJump && isGrounded && !isJumping)
+        if (canJump && shouldJump && isGrounded && !isJumping)
         {
             directionVector = new Vector2(lastKnownPosition.x - transform.position.x, 0).normalized;
             if (Mathf.Approximately(directionVector.x, direction) && !isAttacking)

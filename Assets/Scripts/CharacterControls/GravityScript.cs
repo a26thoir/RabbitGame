@@ -8,9 +8,9 @@ public class GravityScript : MonoBehaviour
     private float timeSinceFalling = 0.0f;
     private float coyoteTime = 0.0f;
 
-    [Header("Fields")] [SerializeField] private LayerMask groundLayer = 6;
-    [SerializeField] private float hipHeight = 2.0f;
-    [SerializeField] private float characterWidth = 2.5f;
+    [Header("Fields")]
+    [SerializeField] private ContactFilter2D groundContactFilter = new ContactFilter2D();
+    [SerializeField] private ContactFilter2D wallContactFilter = new ContactFilter2D();
     [SerializeField] private float coyoteTimeDuration = 0f;
 
     [Header("Components")] 
@@ -30,34 +30,14 @@ public class GravityScript : MonoBehaviour
     }
 
     // Checks collision with ground
-    public bool isGrounded()
+    public bool IsGrounded()
     {
-        
-        Vector2 rayOrigin = characterCollider.transform.position;
-        Vector2 rayDir = Vector2.down;
-        
-        float relevantHipHeight = hipHeight;
-        if (hipHeight < 0)
-        {
-            relevantHipHeight = characterCollider.bounds.extents.y + 0.1f;
-            rayOrigin = characterCollider.bounds.center;
-        }
-
-        RaycastHit2D groundRay = Physics2D.Raycast(rayOrigin, rayDir, relevantHipHeight,groundLayer);
-        Debug.DrawRay(rayOrigin, rayDir * relevantHipHeight, groundRay.collider ? Color.green : Color.red);
-
-        if (groundRay.collider)
-        {
-            return (!groundRay.collider.gameObject.CompareTag("NotGround"));
-        }
-
-        return (false);
-
+        return (characterCollider.IsTouching(groundContactFilter));
     }
 
     private void FixedUpdate()
     {
-        if (isGrounded())
+        if (IsGrounded())
         {
             coyoteTime = coyoteTimeDuration;
         }
@@ -81,14 +61,7 @@ public class GravityScript : MonoBehaviour
     
     public bool isTouchingWall()
     {
-        Vector2 rayOrigin = transform.position;
-
-        RaycastHit2D rightRay = Physics2D.Raycast(rayOrigin, Vector2.right, 1,groundLayer);
-        RaycastHit2D leftRay = Physics2D.Raycast(rayOrigin, Vector2.left, 1,groundLayer);
-
-        return (rightRay.collider || leftRay.collider);
-
-        //return (false);
+        return (characterCollider.IsTouching(wallContactFilter));
     }
     
     // Calculates and applies gravity
