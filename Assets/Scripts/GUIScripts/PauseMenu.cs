@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System.Collections.Generic;
-
+using System.Collections;
 public class PauseMenu : MonoBehaviour
 {
     
@@ -12,6 +12,8 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private List <Button> pauseButtons = new List<Button>();
 
     private int menyChoice = 0;
+
+    private float lastToggleTime = -1f;
     
     
 
@@ -35,28 +37,25 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    private void OnNavigate(InputAction.CallbackContext context)
+    public void OnNavigate(InputAction.CallbackContext context)
     {
-        if (!context.performed)
-        {
-            return;
-        }
-
-        if (context.performed)
-        {
+        if (!context.performed || Time.unscaledTime - lastToggleTime < 0.1f) return;
+        
             int trymeny = menyChoice;
             Vector2 value = context.ReadValue<Vector2>().normalized;
-            if (value.y < 0) trymeny--;
-            if (value.y > 0) trymeny++;
+            if (value.y < 0) trymeny++;
+            if (value.y > 0) trymeny--;
 
-            if (trymeny < pauseButtons.Count || trymeny >= 0)
+            if (trymeny < pauseButtons.Count && trymeny >= 0)
             {
                 menyChoice = trymeny;
             }
-        }
+            pauseButtons[menyChoice].Select();
+        
+            if (!context.canceled) return;
     }
 
-    private void OnSubmit(InputAction.CallbackContext context)
+    public void OnSubmit(InputAction.CallbackContext context)
     {
         if (!context.performed)
         {
@@ -69,44 +68,55 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    public void Pause()
+    public void OnResume(InputAction.CallbackContext context)
     {
-            isPaused = !isPaused;
+        if (!context.started || Time.unscaledTime - lastToggleTime < 0.2f) return;
+        lastToggleTime = Time.unscaledTime;
+        Debug.Log("resume");
+        isPaused = false;
+        animator.SetTrigger("NotPause");
+        playerInput.SwitchCurrentActionMap("Player");
+        menyChoice = 0;
+    }
+
+    public void Continue()
+    {
+        if(Time.unscaledTime - lastToggleTime < 0.2f) return;
+        lastToggleTime = Time.unscaledTime;
+        Debug.Log("resume");
+        isPaused = false;
+        animator.SetTrigger("NotPause");
+        playerInput.SwitchCurrentActionMap("Player");
+        menyChoice = 0;
     }
 
     public void OnPause(InputAction.CallbackContext context)
     {
-        if (!context.performed)
+        if (!context.started || Time.unscaledTime - lastToggleTime < 0.2f) return;
+        
+        lastToggleTime = Time.unscaledTime;
+        Debug.Log("pause");
+        isPaused = true;
+        animator.SetTrigger("Pause");
+        playerInput.SwitchCurrentActionMap("UI");
+        
+        menyChoice = 0;
+        if (pauseButtons.Count > 0)
         {
-            return;
+            Debug.Log(pauseButtons[0].name);
         }
         
-        if (context.performed)
-        {
-            isPaused = !isPaused;
-        }
     }
 
     private void Resume()
     {
-        isPaused = false;
-        
-        animator.SetBool("isPaused", isPaused);
-        
-        playerInput.SwitchCurrentActionMap("Player");
-        
         Time.timeScale = 1;
     }
 
 
     private void Paused()
     {
-        isPaused = true;
-     
-        animator.SetBool("isPaused", isPaused);
-        
-        playerInput.SwitchCurrentActionMap("UI");
-        
         Time.timeScale = 0;
     }
+    
 }

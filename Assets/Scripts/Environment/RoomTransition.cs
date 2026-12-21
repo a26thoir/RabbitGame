@@ -53,10 +53,12 @@ public class RoomTransition : MonoBehaviour
         {
             if (SceneManager.GetActiveScene().name != nextSceneName && SceneManager.GetActiveScene().buildIndex < nextSceneIndex)
             {
+                Time.timeScale = 1;
                 SceneManager.LoadScene(nextSceneName);
             }
             else if (SceneManager.GetActiveScene().buildIndex != targetSceneIndex)
             {
+                Time.timeScale = 1;
                 SceneManager.LoadScene(nextSceneIndex);
             }  
         }
