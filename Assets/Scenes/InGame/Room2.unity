@@ -63528,17 +63528,17 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -27.83
       objectReference: {fileID: 0}
-    - target: {fileID: 1582385936869230356, guid: 8ab23c4df4db5d7439416e03995bc33a, type: 3}
-      propertyPath: transitionTime
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4921393974958034102, guid: 8ab23c4df4db5d7439416e03995bc33a, type: 3}
       propertyPath: m_Name
       value: FallingLog
       objectReference: {fileID: 0}
     - target: {fileID: 8757118950081448397, guid: 8ab23c4df4db5d7439416e03995bc33a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8757118950081448397, guid: 8ab23c4df4db5d7439416e03995bc33a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -129.13
+      value: -130.73
       objectReference: {fileID: 0}
     - target: {fileID: 8757118950081448397, guid: 8ab23c4df4db5d7439416e03995bc33a, type: 3}
       propertyPath: m_LocalPosition.y

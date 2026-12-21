@@ -78,7 +78,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aee8481748514974ca32fb8c5d6537e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallingLogScript
-  transitionTime: 0.5
+  transitionTime: 1
 --- !u!61 &9218474996576822242
 BoxCollider2D:
   m_ObjectHideFlags: 0
