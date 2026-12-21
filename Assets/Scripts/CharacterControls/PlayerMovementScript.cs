@@ -30,10 +30,12 @@ public class PlayerMovementScript : MonoBehaviour
     public Vector2 verticalVelocity = Vector2.zero;
     private Vector2 currentlyFacing = new(1, 0); // Dictates direction character faces
     private float timeSinceMoveInput = 1.0f;
+    private float wallJumpDir = 0f;
     private float lastInputX = 0.0f;
     private float dashDirectionX = 1.0f;
     private float timeSinceGrounded = 0.0f; // Allows for adjusting minimum Jump height
     private bool alreadyJumped = false;
+    private int wallJumpsLeft = 3;
 
     private Vector3 lastPos = Vector3.zero;
 
@@ -44,6 +46,7 @@ public class PlayerMovementScript : MonoBehaviour
 
     [SerializeField] private Transform transform;
     [SerializeField] private GravityScript gravityScript;
+    [SerializeField] private Collider2D collider;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Animator animator;
     [SerializeField] private Camera mainCamera;
@@ -65,6 +68,7 @@ public class PlayerMovementScript : MonoBehaviour
     [SerializeField] private float walkAcceleration = 15f;
     [SerializeField] private float initalSpeed = 5f;
     [SerializeField] private float jumpForce = 10f;
+    [SerializeField] private float wallJumpSpeed = 6f;
     [SerializeField] private float groundedDeceleration = 0.05f;
     [SerializeField] private float aerialDeceleration = 0.5f;
     [SerializeField] private float dashSpeed = 30f;
@@ -77,7 +81,8 @@ public class PlayerMovementScript : MonoBehaviour
         { "dashDur", 0f },
         { "dashCD", 0f },
         { "walkPressed", 0f}, // Currently Not Used
-        { "jumpPressed", 0f} // Currently Not Used
+        { "jumpPressed", 0f}, // Currently Not Used
+        { "movementOverwrite", 0f}
         //{"stepSoundDebounce",0f}
     };
 
@@ -90,6 +95,7 @@ public class PlayerMovementScript : MonoBehaviour
         canWallJump = SceneManager.GetActiveScene().name == "Room2";
         
         rigidbody = GetComponent<Rigidbody2D>();
+        collider = GetComponent<Collider2D>();
         transform = GetComponent<Transform>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
@@ -180,21 +186,30 @@ public class PlayerMovementScript : MonoBehaviour
         
         timeSinceGrounded += Time.deltaTime;
         grounded = gravityScript.IsGrounded();
-        bool touchingWall = canWallJump && gravityScript.isTouchingWall() && !grounded;
+        
+        if (grounded)
+        {
+            wallJumpsLeft = 3;
+        }
+        
+        
+        bool touchingWall = canWallJump && gravityScript.isTouchingWall() && !grounded && wallJumpsLeft > 0;
+
+        if (touchingWall || grounded)
+        {
+            airDashed = false;
+        }
+        
         verticalVelocity =
-            gravityScript.ApplyGravity(grounded || touchingWall, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
-        if (touchingWall)
+            gravityScript.ApplyGravity(grounded, verticalVelocity, jumping, tickReducedFloats["dashDur"] > 0);
+        if (touchingWall && !jumping)
         {
             verticalVelocity.y = -5f;
             horizontalVelocity.x = 0f;
         }
         
 
-        if (grounded)
-        {
-            hasBouncedOnWall = false;
-            airDashed = false;
-        }
+        
 
         var floatsList = tickReducedFloats.Keys.ToList();
 
@@ -277,7 +292,7 @@ public class PlayerMovementScript : MonoBehaviour
 
         }
 
-        if (tickReducedFloats["dashDur"] > 0)
+        if (tickReducedFloats["dashDur"] > 0 || tickReducedFloats["movementOverwrite"] > 0)
         {
             
         }
@@ -339,13 +354,14 @@ public class PlayerMovementScript : MonoBehaviour
             
         }
 
+        bool collisionAllowsJump = grounded || gravityScript.CoyoteTimeActive() || touchingWall;
 
         //Where jumping actually happens
         if (inAirStream)
         {
             jumping = false;
         }
-        else if ((jumpInput && grounded) || (jumpInput && gravityScript.CoyoteTimeActive()))
+        else if (jumpInput && collisionAllowsJump)
         {
             if (!alreadyJumped)
             {
@@ -353,8 +369,15 @@ public class PlayerMovementScript : MonoBehaviour
                 gravityScript.RemoveCoyoteTime();
                 verticalVelocity.y = jumpForce;
                 jumping = true;
-                //grounded = false;
-                timeSinceGrounded = 0.0f; 
+                grounded = false;
+                timeSinceGrounded = 0.0f;
+
+                if (touchingWall)
+                {
+                    horizontalVelocity.x = wallJumpDir * wallJumpSpeed;
+                    wallJumpsLeft--;
+                    tickReducedFloats["movementOverwrite"] = 0.2f;
+                }
             }
             
             // THOR/ Nothing noteable changes when removed?
@@ -375,8 +398,22 @@ public class PlayerMovementScript : MonoBehaviour
 
         lastPos = transform.position;
     }
+    
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        float xDelta = collider.bounds.center.x - other.GetContact(1).point.x;
 
-
+        tickReducedFloats["movementOverwrite"] = 0f;
+        
+        if (xDelta > 0)
+        {
+            wallJumpDir = 1f;
+        }
+        else
+        {
+            wallJumpDir = -1f;
+        }
+    }
 
 
     private void DashFunction()
