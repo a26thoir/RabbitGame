@@ -614563,7 +614563,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicTrigger
   firstMusic: {fileID: 2060813596}
   secondMusic: {fileID: 1279965737}
-  fadeDuration: 2
+  fadeDuration: 1.5
 --- !u!61 &1797830308
 BoxCollider2D:
   m_ObjectHideFlags: 0
