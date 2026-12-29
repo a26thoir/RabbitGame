@@ -18,6 +18,9 @@ public class FallingLogScript : MonoBehaviour
 
     private Quaternion startRot;
     private Quaternion endRot;
+
+    private Vector3 startScale;
+    private Vector3 endScale;
     
     private void Awake()
     {
@@ -29,6 +32,11 @@ public class FallingLogScript : MonoBehaviour
 
         startRot = woodenLog.transform.rotation;
         endRot = goalLog.transform.rotation;
+
+        startScale = woodenLog.transform.localScale;
+        endScale = goalLog.transform.localScale;
+        
+        goalLog.SetActive(false);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

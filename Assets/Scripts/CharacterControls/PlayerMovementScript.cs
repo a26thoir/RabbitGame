@@ -194,7 +194,7 @@ public class PlayerMovementScript : MonoBehaviour
         }
         
         
-        bool touchingWall = canWallJump && gravityScript.isTouchingWall() && !grounded && wallJumpsLeft > 0;
+        bool touchingWall = canWallJump && gravityScript.isTouchingWall() && !grounded && !inAirStream;
 
         if (touchingWall || grounded)
         {
@@ -432,7 +432,8 @@ public class PlayerMovementScript : MonoBehaviour
             {
                 airDashed = true;
             }
-
+            dashAudioSource.Play();
+            
         }
     }
 
@@ -448,13 +449,13 @@ public class PlayerMovementScript : MonoBehaviour
 
     
     // For audio 
-    public void OnDash()
+    /*public void OnDash()
     {
         if (!dashAudioSource.isPlaying)
         {
-            dashAudioSource.Play();
+            Debug.Log("Dash");
         }
-    }
+    }*/
     
     // For audio
 
