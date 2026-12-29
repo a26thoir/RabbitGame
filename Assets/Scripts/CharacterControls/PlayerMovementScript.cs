@@ -432,7 +432,8 @@ public class PlayerMovementScript : MonoBehaviour
             {
                 airDashed = true;
             }
-
+            dashAudioSource.Play();
+            Debug.Log("Dash");
         }
     }
 
@@ -448,13 +449,13 @@ public class PlayerMovementScript : MonoBehaviour
 
     
     // For audio 
-    public void OnDash()
+    /*public void OnDash()
     {
         if (!dashAudioSource.isPlaying)
         {
-            dashAudioSource.Play();
+            Debug.Log("Dash");
         }
-    }
+    }*/
     
     // For audio
 

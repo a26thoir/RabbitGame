@@ -946,6 +946,7 @@ MonoBehaviour:
   rigidbody: {fileID: 0}
   transform: {fileID: 0}
   gravityScript: {fileID: 0}
+  collider: {fileID: 0}
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   mainCamera: {fileID: 1226581619709462926}
@@ -956,10 +957,12 @@ MonoBehaviour:
   groundSplatAudioSource: {fileID: 0}
   driftAudioSource: {fileID: 0}
   maxSprintSpeed: 20
+  canWallJump: 0
   maxWalkSpeed: 10
   walkAcceleration: 15
   initalSpeed: 6.5
   jumpForce: 15
+  wallJumpSpeed: 6
   groundedDeceleration: 0.05
   aerialDeceleration: 0.3
   dashSpeed: 30
@@ -1045,6 +1048,7 @@ MonoBehaviour:
   health: 3
   respawnPoint: {x: 0, y: 0, z: 0}
   invFrame: 0.5
+  movementScript: {fileID: 0}
 --- !u!1 &6334251530443714380
 GameObject:
   m_ObjectHideFlags: 0
