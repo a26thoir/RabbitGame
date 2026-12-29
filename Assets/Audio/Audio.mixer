@@ -19,6 +19,23 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!245 &-7612991027925271972
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Music_01
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: d028fff766f2db24eb08dac420cf3cb1
+  m_FloatValues:
+    649c76408531b57488123fcad34700ab: -7.801756
+    2e0f765260b3beb4dbf5e93a4f6b0f53: 4.2599573
+    83bef296df28f8c479eb52dfa0bf36bc: -2.8115244
+    e3502d7a3978dfb41ac6a8c5462250e7: 2.850226
+    07d5e50becc7ae745a133327464aca62: -0.057310402
+    613f170ef3ab1d34cb0eeb09c10734e4: -0.37096673
+  m_TransitionOverrides: {}
 --- !u!243 &-7462799608317227452
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -71,6 +88,23 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!245 &-2784576632093938612
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Music_02
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: 9c3365de303cd9f44b88c6cd0505e9e1
+  m_FloatValues:
+    649c76408531b57488123fcad34700ab: -7.801756
+    2e0f765260b3beb4dbf5e93a4f6b0f53: 4.2599573
+    83bef296df28f8c479eb52dfa0bf36bc: -2.8115244
+    e3502d7a3978dfb41ac6a8c5462250e7: 2.850226
+    07d5e50becc7ae745a133327464aca62: -0.057310402
+    613f170ef3ab1d34cb0eeb09c10734e4: -0.37096673
+  m_TransitionOverrides: {}
 --- !u!243 &-2756446106031883678
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -129,6 +163,8 @@ AudioMixerController:
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
   - {fileID: 24500006}
+  - {fileID: -7612991027925271972}
+  - {fileID: -2784576632093938612}
   m_StartSnapshot: {fileID: 24500006}
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
@@ -146,7 +182,7 @@ AudioMixerController:
     - 7441a06c9d0f2d3409d14ee7736fcea7
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 24500006}
+  m_TargetSnapshot: {fileID: -7612991027925271972}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
