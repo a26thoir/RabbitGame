@@ -7,6 +7,10 @@ TagManager:
   - Enemy
   - JumpBoost
   - NotGround
+  - Herb
+  - Manager
+  - HerbScript
+  - Coin
   layers:
   - Default
   - TransparentFX
