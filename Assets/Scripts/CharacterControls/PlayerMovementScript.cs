@@ -194,7 +194,7 @@ public class PlayerMovementScript : MonoBehaviour
         }
         
         
-        bool touchingWall = canWallJump && gravityScript.isTouchingWall() && !grounded && wallJumpsLeft > 0;
+        bool touchingWall = canWallJump && gravityScript.isTouchingWall() && !grounded && !inAirStream;
 
         if (touchingWall || grounded)
         {
