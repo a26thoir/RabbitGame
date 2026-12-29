@@ -3,9 +3,7 @@ using UnityEngine;
 
 public class PickupScript : MonoBehaviour
 {
-   private Rigidbody2D rb;
-
-
+   
    private void OnTriggerEnter2D(Collider2D other)
    {
       switch (other.tag)
