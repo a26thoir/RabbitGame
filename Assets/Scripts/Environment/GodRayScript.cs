@@ -39,6 +39,6 @@ public class GodRayScript : MonoBehaviour
         
         light.intensity = math.lerp(light.intensity,intensity,Time.deltaTime * 5);
         Vector3 newScale = new Vector3(baseScale.x, (baseScale.y * 0.5f) + (intensity * (baseScale.y * 0.5f)), baseScale.z);
-        transform.localScale = Vector3.Lerp(transform.localScale,newScale,Time.deltaTime * 10);
+        //transform.localScale = Vector3.Lerp(transform.localScale,newScale,Time.deltaTime * 10);
     }
 }
