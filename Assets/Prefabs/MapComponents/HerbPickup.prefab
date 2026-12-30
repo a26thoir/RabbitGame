@@ -106,14 +106,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
   m_ComponentVersion: 2
-  m_LightType: 3
+  m_LightType: 1
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.57
-  m_Color: {r: 0.16642933, g: 0.50980395, b: 0.23529412, a: 1}
-  m_Intensity: 1
-  m_LightVolumeIntensity: 0.08
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 0.5
+  m_LightVolumeIntensity: 0.03
   m_LightVolumeEnabled: 1
-  m_ApplyToSortingLayers: 81515c9e00000000f9f3438a
+  m_ApplyToSortingLayers: 81515c9e00000000
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -129,8 +129,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: -0.00000011920929, z: 0}
-    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+    m_Center: {x: 0.009149969, y: 0.01880002, z: 0}
+    m_Extent: {x: 1.63785, y: 2.078, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.09
@@ -138,13 +138,20 @@ MonoBehaviour:
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffSize: 0.6
   m_ShapeLightFalloffOffset: {x: 0, y: 0}
   m_ShapePath:
-  - {x: -0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: 0.5, z: 0}
-  - {x: -0.5, y: 0.5, z: 0}
+  - {x: -1.0294477, y: -1.1312662, z: 0}
+  - {x: -0.41854462, y: -1.4606073, z: 0}
+  - {x: 0.2861857, y: -1.0599941, z: 0}
+  - {x: 0.1538205, y: -0.8149563, z: 0}
+  - {x: 0.5122113, y: 0.111913405, z: 0}
+  - {x: 1.0476199, y: 0.066647254, z: 0}
+  - {x: 0.74436104, y: 0.8054508, z: 0}
+  - {x: -0.7749057, y: 1.4978064, z: 0}
+  - {x: -0.64946574, y: 0.29728782, z: 0}
+  - {x: -0.98313886, y: -0.22175975, z: 0}
+  - {x: -0.64946574, y: -0.80259824, z: 0}
 --- !u!70 &8682938055211453407
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -465,6 +472,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7752953238716847181, guid: ed5427e8994234c49aaf59ff09ee675b, type: 3}
+      propertyPath: playOnAwake
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7752953238716847181, guid: ed5427e8994234c49aaf59ff09ee675b, type: 3}
       propertyPath: LightsModule.enabled
       value: 0
       objectReference: {fileID: 0}
@@ -539,7 +550,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.831
   m_Color: {r: 0.16144349, g: 0.3773585, b: 0.0729797, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.7
   m_LightVolumeIntensity: 0.62
   m_LightVolumeEnabled: 1
   m_ApplyToSortingLayers: 81515c9e00000000
