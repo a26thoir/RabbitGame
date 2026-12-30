@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,42 +10,77 @@ public class Health : MonoBehaviour
     
     public Vector3 respawnPoint;
 
-    [SerializeField] private float invFrame = 0.5f;
+    private SpriteRenderer sr;
+    
+    private Rigidbody2D rb;
+
+    private float time = 1f;
+    private float intervall = 0.2f;
+    
+    [SerializeField] private float invFrameDuration = 0.5f;
+    private float invFrame;
     [SerializeField] private PlayerMovementScript movementScript;
+
+
+    IEnumerator NullMovement(bool isEnemy)
+    {
+        if (isEnemy) yield break;
+        movementScript.controlEnabled = false;
+        movementScript.horizontalVelocity = Vector2.zero;
+        movementScript.verticalVelocity = Vector2.zero;
+        rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+        
+        yield return new WaitForSeconds(time);
+        movementScript.controlEnabled = true;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+    }
+
+    IEnumerator SpriteFlicker()
+    {
+        
+        for (float i = 0f; i <= time; i += intervall)
+        {
+            sr.enabled = !sr.enabled;
+            yield return new WaitForSeconds(intervall);
+        }
+
+        sr.enabled = true;
+    }
 
     void Awake()
     {
-        {
-            respawnPoint = transform.position;
-            
-            //health = maxHealth;
-        }
+        sr = GetComponent<SpriteRenderer>();
+        
+        movementScript = GetComponent<PlayerMovementScript>();
+        
+        respawnPoint = transform.position;
+        
+        rb = GetComponent<Rigidbody2D>();
     }
 
-    public void OnDamage(int amount)
+    public void OnDamage(int amount, bool isEnemy)
     {
         if (invFrame <= 0)
         {
             health -= amount;
-            invFrame = 0.5f;
-
-            if (movementScript)
-            {
-                movementScript.horizontalVelocity = Vector2.zero;
-                movementScript.verticalVelocity = Vector2.zero;
-            }
+            invFrame = invFrameDuration;
+            
+            StartCoroutine(NullMovement(isEnemy));
+            StartCoroutine(SpriteFlicker());
+            
+            if (health > 0) return;
+            health = 0;
+            Scene scene = SceneManager.GetActiveScene();
+            SceneManager.LoadScene(scene.name);
         }
     }
 
     public void OutofBounds()
     {
-        if (invFrame <= 0)
-        {
-            health--;
-            invFrame = 0.5f;
+            OnDamage(1, false);
             
             transform.position = respawnPoint;
-        }
+            
     }
 
 
@@ -52,24 +88,10 @@ public class Health : MonoBehaviour
     {
         health += amount;
     }
-    
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
     // Update is called once per frame
     void Update()
     {
         invFrame -= Time.deltaTime;
-        
-        if (health <= 0)
-        {
-            health = 0;
-            Scene scene = SceneManager.GetActiveScene();
-            SceneManager.LoadScene(scene.name);
-        }
     }
 }
