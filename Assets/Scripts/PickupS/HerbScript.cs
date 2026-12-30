@@ -26,7 +26,7 @@ public class HerbScript : MonoBehaviour
 
     public void Destroy()
     {
-        Destroy(gameObject, 0.5f);
+        Destroy(gameObject, 2f);
     }
     
     public void CollectSound()
