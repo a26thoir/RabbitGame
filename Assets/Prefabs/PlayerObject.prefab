@@ -963,7 +963,7 @@ MonoBehaviour:
   walkAcceleration: 15
   initalSpeed: 6.5
   jumpForce: 15
-  wallJumpSpeed: 6
+  wallJumpSpeed: 10
   groundedDeceleration: 0.05
   aerialDeceleration: 0.3
   dashSpeed: 30
