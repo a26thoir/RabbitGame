@@ -86,7 +86,7 @@ public class EnemyAttack : MonoBehaviour
         
             hurtParticleGameObject.GetComponent<AudioSource>().Play();
         
-            health.OnDamage(damageAmount);
+            health.OnDamage(damageAmount, true);
 
             Animator playerAnimator = player.GetComponent<Animator>();
         
